@@ -5,13 +5,15 @@ Example (Colab Pro L4/A100):
         --out-dir /content/drive/MyDrive/prosit3-m1/run1 \
         --epochs 20 --batch-size 32 --hidden-size 256 --num-layers 3 --subsample --spec-augment
 
-Example (local CPU overfit sanity check on 8 clips):
+Example (local CPU overfit check on 8 dev clips):
     uv run python -m models.rnn_ctc.train \
         --out-dir checkpoints/overfit-check \
-        --max-train-clips 8 --max-dev-clips 8 --epochs 40 --batch-size 4 --lr 3e-3
+        --train-split dev --max-train-files 1 --max-train-clips 8 --eval-on-train \
+        --epochs 40 --batch-size 4 --lr 3e-3 --num-workers 0
 """
 
 import argparse
+import csv
 import json
 import time
 from pathlib import Path
@@ -21,6 +23,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
+from common.runlog import RunLog, environment, save_json
 from models.rnn_ctc.data import AfriSpeechCTCDataset, BLANK_IDX, collate_ctc_batch
 from models.rnn_ctc.model import BiLSTMCTC, greedy_decode
 
@@ -85,29 +88,53 @@ def save_checkpoint(
     )
 
 
+def append_csv_row(path: Path, row: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_header = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(row.keys()))
+        if write_header:
+            writer.writeheader()
+        writer.writerow(row)
+
+
 def train(args: argparse.Namespace) -> None:
     torch.manual_seed(args.seed)
     device = pick_device()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    log_dir = Path(args.log_dir) if args.log_dir else out_dir
+    log = RunLog(log_dir / "train.log")
 
     subsample_factor = 4 if args.subsample else 1
-    print(f"Device: {device} | Loading AfriSpeech-200 train/dev splits...")
+    log(f"Device: {device} | Loading AfriSpeech-200 ({args.train_split})...")
     train_ds = AfriSpeechCTCDataset(
-        split="train",
+        split=args.train_split,
         max_clips=args.max_train_clips,
+        max_files=args.max_train_files,
         max_duration_s=args.max_duration,
         subsample_factor=subsample_factor,
         augment=args.spec_augment,
     )
-    dev_ds = AfriSpeechCTCDataset(
-        split="dev",
-        max_clips=args.max_dev_clips,
-        max_duration_s=args.max_duration,
-        subsample_factor=subsample_factor,
-        augment=False,
-    )
-    print(f"Loaded {len(train_ds)} train clips and {len(dev_ds)} dev clips.")
+    if args.eval_on_train:
+        dev_ds = AfriSpeechCTCDataset(
+            split=args.train_split,
+            max_clips=args.max_train_clips,
+            max_files=args.max_train_files,
+            max_duration_s=args.max_duration,
+            subsample_factor=subsample_factor,
+            augment=False,
+        )
+    else:
+        dev_ds = AfriSpeechCTCDataset(
+            split="dev",
+            max_clips=args.max_dev_clips,
+            max_files=args.max_dev_files,
+            max_duration_s=args.max_duration,
+            subsample_factor=subsample_factor,
+            augment=False,
+        )
+    log(f"Loaded {len(train_ds)} train clips and {len(dev_ds)} eval clips.")
 
     train_loader = DataLoader(
         train_ds,
@@ -127,6 +154,7 @@ def train(args: argparse.Namespace) -> None:
     )
 
     config = {
+        "train_split": args.train_split,
         "hidden_size": args.hidden_size,
         "num_layers": args.num_layers,
         "dropout": args.dropout,
@@ -135,7 +163,11 @@ def train(args: argparse.Namespace) -> None:
         "lr": args.lr,
         "batch_size": args.batch_size,
         "max_duration": args.max_duration,
+        "max_train_files": args.max_train_files,
+        "max_train_clips": args.max_train_clips,
+        "eval_on_train": args.eval_on_train,
     }
+    save_json(log_dir / "environment.json", {**environment(), "config": config})
     model = BiLSTMCTC(
         hidden_size=args.hidden_size,
         num_layers=args.num_layers,
@@ -143,7 +175,7 @@ def train(args: argparse.Namespace) -> None:
         subsample=args.subsample,
     ).to(device)
     param_count = sum(p.numel() for p in model.parameters())
-    print(f"BiLSTMCTC parameters: {param_count:,}")
+    log(f"BiLSTMCTC parameters: {param_count:,}")
 
     criterion = nn.CTCLoss(blank=BLANK_IDX, zero_infinity=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
@@ -158,7 +190,7 @@ def train(args: argparse.Namespace) -> None:
         optimizer.load_state_dict(state["optimizer_state"])
         start_epoch = int(state["epoch"]) + 1
         best_wer = float(state["best_wer"])
-        print(f"Resumed from {last_ckpt} at epoch {start_epoch} (best dev WER {best_wer:.4f})")
+        log(f"Resumed from {last_ckpt} at epoch {start_epoch} (best eval WER {best_wer:.4f})")
 
     history: list[dict] = []
     use_amp = device.type == "cuda"
@@ -206,13 +238,14 @@ def train(args: argparse.Namespace) -> None:
             "seconds": elapsed,
         }
         history.append(row)
-        print(
+        append_csv_row(log_dir / "train_log.csv", row)
+        log(
             f"Epoch {epoch:02d}/{args.epochs} | train_loss={train_loss:.4f} | "
-            f"dev_loss={dev_metrics['loss']:.4f} | dev_WER={dev_metrics['wer']:.4f} | "
-            f"dev_CER={dev_metrics['cer']:.4f} | {elapsed:.1f}s"
+            f"eval_loss={dev_metrics['loss']:.4f} | eval_WER={dev_metrics['wer']:.4f} | "
+            f"eval_CER={dev_metrics['cer']:.4f} | {elapsed:.1f}s"
         )
-        print(f"  ref: {dev_metrics['sample_ref']}")
-        print(f"  hyp: {dev_metrics['sample_hyp']}")
+        log(f"  ref: {dev_metrics['sample_ref']}")
+        log(f"  hyp: {dev_metrics['sample_hyp']}")
 
         save_checkpoint(last_ckpt, model, optimizer, epoch, best_wer, config)
         if dev_metrics["wer"] < best_wer:
@@ -225,6 +258,11 @@ def train(args: argparse.Namespace) -> None:
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Train M1 BiLSTM + CTC on AfriSpeech-200.")
     ap.add_argument("--out-dir", type=str, required=True, help="Directory for checkpoints and history (off-repo).")
+    ap.add_argument("--log-dir", type=str, default=None, help="Directory for train.log, train_log.csv, environment.json.")
+    ap.add_argument("--train-split", type=str, default="train", choices=["train", "dev"])
+    ap.add_argument("--max-train-files", type=int, default=None, help="Limit train parquet shards (each ~2 GB).")
+    ap.add_argument("--max-dev-files", type=int, default=None, help="Limit dev parquet shards.")
+    ap.add_argument("--eval-on-train", action="store_true", help="Evaluate on the train subset (for overfit checks).")
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)

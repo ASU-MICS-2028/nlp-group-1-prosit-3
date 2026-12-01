@@ -52,6 +52,32 @@ def test_dataset_rejects_test_split() -> None:
         AfriSpeechCTCDataset(split="test")
 
 
+def test_dataset_forwards_max_files_to_split_files(monkeypatch) -> None:
+    import models.rnn_ctc.data as rnn_data
+
+    seen = {}
+
+    def fake_split_files(split: str, limit: int | None = None) -> list[str]:
+        seen["split"] = split
+        seen["limit"] = limit
+        return []
+
+    monkeypatch.setattr(rnn_data, "split_files", fake_split_files)
+    ds = AfriSpeechCTCDataset(split="dev", max_files=1)
+    assert len(ds) == 0
+    assert seen == {"split": "dev", "limit": 1}
+
+
+def test_append_csv_row_writes_header_once(tmp_path) -> None:
+    from models.rnn_ctc.train import append_csv_row
+
+    csv_path = tmp_path / "train_log.csv"
+    append_csv_row(csv_path, {"epoch": 1, "train_loss": 2.5})
+    append_csv_row(csv_path, {"epoch": 2, "train_loss": 1.2})
+    lines = csv_path.read_text(encoding="utf-8").strip().splitlines()
+    assert lines == ["epoch,train_loss", "1,2.5", "2,1.2"]
+
+
 @pytest.mark.parametrize("subsample", [False, True])
 def test_bilstm_ctc_forward_shapes(subsample: bool) -> None:
     model = BiLSTMCTC(hidden_size=32, num_layers=2, dropout=0.1, subsample=subsample)

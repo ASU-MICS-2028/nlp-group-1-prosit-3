@@ -98,6 +98,7 @@ class AfriSpeechCTCDataset(Dataset):
         self,
         split: str,
         max_clips: int | None = None,
+        max_files: int | None = None,
         max_duration_s: float = 20.0,
         subsample_factor: int = 1,
         augment: bool = False,
@@ -107,7 +108,7 @@ class AfriSpeechCTCDataset(Dataset):
         self.augment = augment
         self.samples: list[dict] = []
 
-        for parquet_path in split_files(split):
+        for parquet_path in split_files(split, limit=max_files):
             table = pq.read_table(parquet_path, columns=["audio_id", "audio", "transcript", "duration"])
             for row in table.to_pylist():
                 duration = float(row.get("duration") or 0.0)
