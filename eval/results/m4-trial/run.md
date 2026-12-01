@@ -5,7 +5,7 @@ owner: Eric Sunu
 issue: "#7"
 wer: "none (no test set prediction; 0.369 dev WER on 20 clips is a pipeline check only)"
 gpu: Modal NVIDIA L40S (48 GB), 4 CPU cores, 32 GiB memory
-cost: "about 0.12 USD (estimated from timestamps)"
+cost: "0.10 USD (Modal billing report, app ap-MlriOu07VOVtu7gOeDIIfb)"
 date: 2026-12-01
 ai-use: Claude wrote the Modal app, ran the trial with the Modal command-line tool and wrote this record; Eric approved the hardware and the spend
 ---

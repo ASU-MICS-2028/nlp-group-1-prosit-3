@@ -5,7 +5,7 @@ owner: Eric Sunu
 issue: "#7"
 wer: "no test WER (dev only, by design); dev WER 0.2220 on 200 clips at step 1,000"
 gpu: Modal NVIDIA L40S (48 GB), 4 CPU cores, 32 GiB memory
-cost: "about 0.33 USD (estimated from timestamps)"
+cost: "0.34 USD (Modal billing report, app ap-CPHDIxCZ6lPNdIiE6IkYUR)"
 date: 2026-12-01
 ai-use: Claude ran the check with the Modal command-line tool and wrote this record; Eric approved the runs
 ---
