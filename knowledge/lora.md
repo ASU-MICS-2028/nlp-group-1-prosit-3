@@ -17,4 +17,4 @@ Freeze a weight matrix **W** (K×D) and learn a low-rank update **A** (K×R) × 
 - **We used it before:** Prosit 1 fine-tuned Qwen2.5-0.5B and SmolLM2-135M with LoRA, DoRA and full fine-tuning on health and agriculture text ([[prosit-1]]).
 - **For Ayamra (M4):** if Whisper + LoRA gets close to full fine-tuning's WER at a fraction of the GPU cost and storage, that is a strong practical argument for a hospital network.
 
-Related: [[encoder-decoder]], [[word-error-rate]]
+Related: [[encoder-decoder]], [[word-error-rate]], [[hu-2022-lora]] (the original paper)

@@ -7,6 +7,7 @@ One summary per lecture, paper or prosit. Raw transcripts are never committed (s
 | Title | source |
 |---|---|
 | [The course: topics, schedule, readings, grading, AI policy](course.md) | Graduate NLP 2026 course outline (summary carried over from the Prosit 2 repo) |
+| [Hu et al. 2022: LoRA freezes a big model and trains a small low-rank update beside chosen weight matrices](hu-2022-lora.md) | Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang and Weizhu Chen. 2022. LoRA: Low-Rank Adaptation of Large Language Models. In International Conference on Learning Representations (ICLR 2022). arXiv:2106.09685 (v2 read). https://openreview.net/forum?id=nZeVKeeFYf9 |
 | [Lecture 1: Introduction to NLP and Neural Networks](lecture-01.md) | Lecture 1 recording (summary carried over from the Prosit 2 repo) |
 | [Lecture 2: N-gram Language Modeling and Datasets / Deadlines and Report Guidelines](lecture-02.md) | Lecture 2 recording (summary carried over from the Prosit 2 repo) |
 | [Lecture 3 (part 1): AI Innovation and Language Models](lecture-03-part-1.md) | Lecture 3 part 1 recording (summary carried over from the Prosit 2 repo) |
