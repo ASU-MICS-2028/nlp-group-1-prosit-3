@@ -10,3 +10,6 @@ Every run on the shared GPU account gets one row, added by whoever ran it, in th
 | 2026-11-25 | Joseph (run by Claude) | #6 | Kaggle / Tesla T4 | 5.6 | 0 | Full fine-tune whisper-small, 8,000 steps + predict + score (`eval/results/m3-whisper-small-afrispeech-8k/`) |
 | 2026-12-01 | Eric (run by Claude) | #7 | Modal / CPU only (2 cores, 8 GiB) | 0 | about 0.02 | Copy AfriSpeech-200 (46 parquet files) and the 1,000 test clips as WAV to a Modal Volume, once for all M4 runs |
 | 2026-12-01 | Eric (run by Claude) | #7 | Modal / NVIDIA L40S | 0.05 | about 0.12 | Trial: 50 steps of M3's script and 60 of M4's on the same machine (`eval/results/m4-trial/`) |
+| 2026-12-01 | Eric (run by Claude) | #7 | Modal / NVIDIA L40S | 0.15 | about 0.37 | LoRA learning-rate check, 1e-3, 1,000 steps, dev only (`eval/results/m4-lora-lr1e-3/`) |
+| 2026-12-01 | Eric (run by Claude) | #7 | Modal / NVIDIA L40S | 0.16 | about 0.38 | LoRA learning-rate check, 5e-4, 1,000 steps, dev only (`eval/results/m4-lora-lr5e-4/`) |
+| 2026-12-01 | Eric (run by Claude) | #7 | Modal / NVIDIA L40S | 0.14 | about 0.33 | LoRA learning-rate check, 1e-4, 1,000 steps, dev only (`eval/results/m4-lora-lr1e-4/`) |
