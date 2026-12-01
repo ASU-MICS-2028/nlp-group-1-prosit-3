@@ -39,7 +39,7 @@ Where the sizes come from: LoRA adapters are measured files (`adapter-size.log`:
 Facts to draw on:
 - Accuracy: LoRA rank 32 is 1.86 WER points behind full fine-tuning and recovers 90% of its gain over zero-shot. Liu et al. (2024) saw 4.0 points on Whisper-large-v2.
 - Failures fixed just as well: loops 45 → 13 (M3: 10); spoken punctuation 347 → 10 (M3: 12).
-- Memory: on the same L40S, 11,974 MiB against 17,106 MiB at 16 clips per step (30% less).
+- Memory: on the same L40S, 11,974 MiB against 17,106 MiB at 16 clips per step (30% less), measured over a 50- to 60-step trial. The full LoRA run reached 12,828 MiB; M3's full-run peak on the L40S was not measured.
 - Storage: a 14 MB adapter instead of a 967 MB model; many clinics or specialties could share one base model.
 - Time: no faster here. Both scripts ran at 0.40 s per step on the same L40S, with the GPU idle about a third of the time; consistent with one CPU core preparing the audio (not profiled). The rank 32 run took 0.80 GPU hours and 1.92 USD in all.
 - Rank: rank 8 trains a quarter of the weights and loses 1.1 more points, mostly on clinical speech (0.238 against 0.218).

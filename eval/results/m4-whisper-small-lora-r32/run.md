@@ -35,7 +35,7 @@ ai-use: Claude wrote the LoRA wrapper and Modal app, ran the run with the Modal 
 | Dev WER every 500 steps | 0.2346, 0.2373, 0.2264, 0.2011, 0.2038, 0.1935, 0.1835, 0.1832 | `train_log.csv` |
 | Training | 2,224 s for 4,000 steps, including 8 dev checks | `train.log` |
 | Prediction, 1,000 test clips with fallback | 622 s | `predict.log` |
-| Peak GPU memory | 12,828 MiB (includes dev checks and prediction) | `gpu-*.csv` |
+| Peak GPU memory | 12,828 MiB, reached in the first minute of training and held to the end (PyTorch keeps freed GPU memory reserved); prediction, a separate process, used 2,842 MiB | `gpu-*.csv` |
 | GPU busy, whole run | 48% on average | `gpu-*.csv` |
 | GPU time and cost | 0.80 h, 1.92 USD | Modal billing report |
 

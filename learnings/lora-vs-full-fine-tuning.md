@@ -18,7 +18,7 @@ ai-use: "Claude ran the runs, filled in the measured numbers and wrote the promp
 | Full fine-tune (M3) | **0.1557** | 0.1998 | 0.1235 | 241,734,912 (all) | 926M | 17,106 MiB |
 | LoRA rank 32 (M4) | 0.1743 | 0.2185 | 0.1420 | 3,538,944 (1.46%) | 18M (adapter 14,176,064 bytes) | 11,974 MiB |
 
-Percentages are of whisper-small's own 241,734,912 weights (peft prints 1.44%, dividing by the model plus the adapters). Memory and folder sizes come from the same-machine trial (`eval/results/m4-trial/`). Loops (clips with WER above 1) and spoken punctuation: zero-shot 45 and 347, M3 10 and 12, LoRA 13 and 10 (`failure-checks.csv`).
+Percentages are of whisper-small's own 241,734,912 weights (peft prints 1.44%, dividing by the model plus the adapters). Memory and folder sizes come from the same-machine trial (`eval/results/m4-trial/`): 50 to 60 steps each, so the memory figures are short-window peaks (the full LoRA run reached 12,828 MiB; M3's full-run peak on the L40S was not measured). The folder size is from `du -h`, which counts MiB: 926M is the same 967 MB (966,939,648 bytes) quoted elsewhere. Loops (clips with WER above 1) and spoken punctuation: zero-shot 45 and 347, M3 10 and 12, LoRA 13 and 10 (`failure-checks.csv`).
 
 Time and money: LoRA's whole run (training, dev checks and prediction) took 0.80 GPU hours on the L40S, 1.92 USD. The trial ran both scripts at the same 0.40 s per step, so a full fine-tune on the same L40S would take about as long (see [[lora-is-not-faster-when-the-cpu-feeds-the-gpu]]). M3 itself took 2.8 GPU hours on a free Kaggle T4.
 

@@ -16,6 +16,8 @@ ai-use: "Claude ran the trial, filled in the measured numbers and wrote the prom
 |---|---|---|---|
 | Full fine-tune (M3 script), L40S | 0.40 | 69% | 17,106 MiB |
 | LoRA rank 32 (M4 script), L40S | 0.40 | 62% | 11,974 MiB |
+
+Memory here is the peak over the trial's 50 to 60 steps; the full LoRA run reached 12,828 MiB.
 | Full fine-tune (M3 script), Kaggle T4, for reference | 2.25 (9,015 s / 4,000) | not recorded | not recorded |
 
 **Winner and why:** [YOUR WORDS: which is faster, and why? Hints: for every step, `clips()` decodes and resamples 16 clips with `librosa` on one CPU core, and `make_batch` turns them into spectrograms. What is the GPU doing while that happens? Careful: we measured equal step times and an idle GPU, not the CPU itself, so say "consistent with", not "proved". What does LoRA save on the GPU, and why does that not make the step shorter?]

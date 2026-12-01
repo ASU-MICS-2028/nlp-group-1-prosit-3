@@ -40,7 +40,7 @@ On Kaggle's T4, M3 took about 2.25 s per step (9,015 s for 4,000 steps, `eval/re
 - **The saved model shrinks from 926M to 18M.** Most of the 18M is tokenizer files; the adapter itself is about 14 MB.
 - **Stay on the L40S.** Decision 0015 said to switch the main run to an A10 if the GPU sat idle more than half the time. It was idle about a third of the time.
 
-Limits: 50 and 60 steps only, with the first 10 left out (cold reads). nvidia-smi memory includes the CUDA context and PyTorch's cache, the same for both. Learning rates were still in warm-up, so the losses say nothing about learning.
+Limits: 50 and 60 steps only, with the first 10 left out (cold reads). nvidia-smi memory includes the CUDA context and PyTorch's cache, the same for both. These are short-window peaks: the full 4,000-step LoRA run reached 12,828 MiB (`m4-whisper-small-lora-r32/`), and M3's full-run peak on the L40S was not measured, so the 30% compares like with like but both numbers are lower bounds. Learning rates were still in warm-up, so the losses say nothing about learning.
 
 ## Harmless warnings in the logs
 
