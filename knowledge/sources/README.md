@@ -6,6 +6,7 @@ One summary per lecture, paper or prosit. Raw transcripts are never committed (s
 
 | Title | source |
 |---|---|
+| [Baevski et al. 2020: wav2vec 2.0 learns speech from unlabelled audio, then needs very little transcribed audio](baevski-2020-wav2vec2.md) | Alexei Baevski, Henry Zhou, Abdelrahman Mohamed and Michael Auli. 2020. wav2vec 2.0: A framework for self-supervised learning of speech representations. In Advances in Neural Information Processing Systems 33 (NeurIPS 2020). arXiv:2006.11477 (open access) |
 | [The course: topics, schedule, readings, grading, AI policy](course.md) | Graduate NLP 2026 course outline (summary carried over from the Prosit 2 repo) |
 | [Lecture 1: Introduction to NLP and Neural Networks](lecture-01.md) | Lecture 1 recording (summary carried over from the Prosit 2 repo) |
 | [Lecture 2: N-gram Language Modeling and Datasets / Deadlines and Report Guidelines](lecture-02.md) | Lecture 2 recording (summary carried over from the Prosit 2 repo) |
