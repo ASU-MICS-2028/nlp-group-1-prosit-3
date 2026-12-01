@@ -1,8 +1,8 @@
 ---
 title: The whole deck uses one analogy, a skilled nurse learning a new ward
-status: Proposed
+status: Accepted
 date: 2026-11-25
-decided-by: Joseph (proposed); the group signs off
+decided-by: Joseph (proposed 2026-11-25); the group accepted it (recorded 2026-12-01)
 ai-use: Claude suggested the analogy in the M3 slide draft; Joseph reviewed it and chose it for the whole deck
 ---
 
