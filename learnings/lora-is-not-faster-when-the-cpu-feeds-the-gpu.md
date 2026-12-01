@@ -18,7 +18,7 @@ ai-use: "Claude ran the trial, filled in the measured numbers and wrote the prom
 | LoRA rank 32 (M4 script), L40S | 0.40 | 62% | 11,974 MiB |
 | Full fine-tune (M3 script), Kaggle T4, for reference | 2.25 (9,015 s / 4,000) | not recorded | not recorded |
 
-**Winner and why:** [YOUR WORDS: which is faster, and why? Hints: for every step, `clips()` decodes and resamples 16 clips with `librosa` on one CPU core, and `make_batch` turns them into spectrograms. What is the GPU doing while that happens? What does LoRA save on the GPU, and why does that not make the step shorter?]
+**Winner and why:** [YOUR WORDS: which is faster, and why? Hints: for every step, `clips()` decodes and resamples 16 clips with `librosa` on one CPU core, and `make_batch` turns them into spectrograms. What is the GPU doing while that happens? Careful: we measured equal step times and an idle GPU, not the CPU itself, so say "consistent with", not "proved". What does LoRA save on the GPU, and why does that not make the step shorter?]
 
 **Limits:** [YOUR WORDS: what this does not show. Hints: only 50 and 60 steps; `nvidia-smi` memory includes PyTorch's cache; with more CPU workers preparing data in parallel, the GPU would become the limit and LoRA could pull ahead.]
 

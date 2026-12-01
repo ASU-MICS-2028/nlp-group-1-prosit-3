@@ -16,14 +16,14 @@ ai-use: "Claude ran the runs, filled in the measured numbers and wrote the promp
 |---|---|---|---|---|---|---|
 | whisper-small, zero-shot | 0.3502 | 0.3889 | 0.3220 | none | none | not measured |
 | Full fine-tune (M3) | **0.1557** | 0.1998 | 0.1235 | 241,734,912 (all) | 926M | 17,106 MiB |
-| LoRA rank 32 (M4) | 0.1743 | 0.2185 | 0.1420 | 3,538,944 (1.44%) | 18M (adapter 14,176,064 bytes) | 11,974 MiB |
+| LoRA rank 32 (M4) | 0.1743 | 0.2185 | 0.1420 | 3,538,944 (1.46%) | 18M (adapter 14,176,064 bytes) | 11,974 MiB |
 
-Memory and folder sizes come from the same-machine trial (`eval/results/m4-trial/`). Loops (clips with WER above 1) and spoken punctuation: zero-shot 45 and 347, M3 10 and 12, LoRA 13 and 10 (`failure-checks.csv`).
+Percentages are of whisper-small's own 241,734,912 weights (peft prints 1.44%, dividing by the model plus the adapters). Memory and folder sizes come from the same-machine trial (`eval/results/m4-trial/`). Loops (clips with WER above 1) and spoken punctuation: zero-shot 45 and 347, M3 10 and 12, LoRA 13 and 10 (`failure-checks.csv`).
 
 Time and money: LoRA's whole run (training, dev checks and prediction) took 0.80 GPU hours on the L40S, 1.92 USD. The trial ran both scripts at the same 0.40 s per step, so a full fine-tune on the same L40S would take about as long (see [[lora-is-not-faster-when-the-cpu-feeds-the-gpu]]). M3 itself took 2.8 GPU hours on a free Kaggle T4.
 
 **Winner and why:** [YOUR WORDS: which wins on accuracy, and by how much? Hints: LoRA is 1.86 WER points behind and recovers 90.4% of full fine-tuning's gain over zero-shot ((0.3502 - 0.1743) / (0.3502 - 0.1557)). What does LoRA win instead? When would a hospital pick it? Think of several clinics, or one model per accent or specialty: 14 MB each instead of 967 MB.]
 
-**Limits:** [YOUR WORDS: hints: one seed each; the learning rates differ on purpose; both trained 4,000 steps; M3's dev WER was still falling at step 4,000 (0.164 to 0.161), LoRA's had levelled off (0.1835 to 0.1832); speed here is set by one CPU core, so LoRA's speed advantage (5.6 times in Liu et al. 2024, on a larger model) did not show.]
+**Limits:** [YOUR WORDS: hints: one seed each; the learning rates differ on purpose; both trained 4,000 steps; M3's dev WER was still falling at step 4,000 (0.164 to 0.161), LoRA's had levelled off (0.1835 to 0.1832); both scripts ran at the same speed with the GPU often idle (consistent with one CPU core preparing the audio, not profiled), so LoRA's speed advantage (5.6 times in Liu et al. 2024, on a larger model) did not show.]
 
 Related: [[lora-needs-a-learning-rate-near-1e-3]], [[lora-rank-8-vs-32]], [[fine-tuning-whisper-small-halves-wer]], [[lora]]

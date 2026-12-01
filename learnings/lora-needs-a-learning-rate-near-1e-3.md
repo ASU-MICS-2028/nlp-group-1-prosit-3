@@ -8,7 +8,7 @@ ai-use: "Claude ran the three runs, filled in the measured numbers and wrote the
 
 # [YOUR WORDS: same sentence as the title]
 
-**Question:** [YOUR WORDS: why could M4 not simply copy M3's learning rate of 1e-5? Hint: LoRA's B matrices start at zero and only 1.44% of the weights train.]
+**Question:** [YOUR WORDS: why could M4 not simply copy M3's learning rate of 1e-5? Hint: LoRA's B matrices start at zero and only 1.46% of whisper-small's weights train.]
 
 **Options compared and how:** three LoRA runs (rank 32, alpha 64, on `q_proj`, `v_proj`), 1,000 steps each with 125 warm-up steps (M3's one-eighth ratio), 16 clips per step, on the same L40S. Judged on dev WER over the same 200 dev clips; the test set was not used, so it stays a fair final judge.
 

@@ -37,6 +37,8 @@ Two differences, on purpose:
 - **Where LoRA goes**: query and value only (`q_proj,v_proj`) against all four attention grids (more weights, slower).
 - **Hardware**: Modal L40S against Modal A10 and Kaggle's free T4 (decision 0015).
 
+What was actually run (1 Dec): rank 32 and 8, and the three learning rates (`eval/results/m4-*`). Not run: LoRA on all four attention grids, the A10 and the T4. The trial found the GPU busy 69% (M3's script) and 62% (LoRA) of the time, above the half-busy line, so every run stayed on the L40S (`eval/results/m4-trial/run.md`).
+
 ## Failure cases
 
 - **Torch cannot see the GPU** (the locked torch needs a CUDA 13 driver). M3's script would quietly fall back to the CPU, so `modal_app.py` checks first and stops the run.

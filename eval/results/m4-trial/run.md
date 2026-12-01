@@ -24,7 +24,7 @@ ai-use: Claude wrote the Modal app, ran the trial with the Modal command-line to
 
 | | probe-full (M3, all weights) | probe-lora (M4) | Proof |
 |---|---|---|---|
-| Weights trained | 241,734,912 (all) | 3,538,944 (1.44%) | `stdout-probe-lora.log` (peft's count: 245,273,856 with the adapters) |
+| Weights trained | 241,734,912 (all) | 3,538,944 (1.46% of 241,734,912) | `stdout-probe-lora.log` (peft prints 1.44%: it divides by 245,273,856, the model plus the adapters) |
 | Seconds per step, steps 10 to 40 | **0.40** | **0.40** | `train_log.csv` |
 | GPU busy while training | 69% (21 s sampled) | 62% (22 s sampled) | `gpu-probe-*.csv`, one sample a second |
 | Peak GPU memory | 17,106 MiB | 11,974 MiB | `gpu-probe-*.csv` |
@@ -35,8 +35,8 @@ On Kaggle's T4, M3 took about 2.25 s per step (9,015 s for 4,000 steps, `eval/re
 
 ## What it means
 
-- **LoRA is not faster per step here.** Both scripts take 0.40 s. The GPU is idle about a third of the time in both, and more so with LoRA, because one CPU core prepares the 16 clips for each step. LoRA lightens the GPU's work, but the GPU was already waiting for the CPU.
-- **LoRA needs 30% less GPU memory** at the same batch (11,974 against 17,106 MiB), because Adam keeps its two extra numbers only for the 3.5 million trained weights.
+- **LoRA is not faster per step here.** Both scripts take 0.40 s. The GPU is idle about a third of the time in both, and more so with LoRA. That is consistent with one CPU core preparing the 16 clips for each step (the script decodes and resamples audio in the main loop) and the GPU waiting for it; we did not profile the CPU to prove it. LoRA lightens the GPU's work, but that does not shorten a step the GPU spends partly waiting.
+- **LoRA needs 30% less GPU memory** at the same batch (11,974 against 17,106 MiB), consistent with Adam keeping its two extra numbers, and gradients, only for the 3.5 million trained weights (not measured separately; that alone does not account for the whole 5.1 GB gap).
 - **The saved model shrinks from 926M to 18M.** Most of the 18M is tokenizer files; the adapter itself is about 14 MB.
 - **Stay on the L40S.** Decision 0015 said to switch the main run to an A10 if the GPU sat idle more than half the time. It was idle about a third of the time.
 

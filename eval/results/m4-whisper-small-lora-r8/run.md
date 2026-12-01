@@ -29,7 +29,7 @@ ai-use: Claude wrote the LoRA wrapper and Modal app, ran the run with the Modal 
 | By accent (30 or more test clips) | Hausa 0.197, Igbo 0.190, Swahili 0.129, Yoruba 0.179, Zulu 0.154 | `scores.json` |
 | Clips with WER above 1 (loops) | 14 | `failure-checks.csv` |
 | Clips with spoken punctuation not in the reference | 6 | `failure-checks.csv` |
-| Weights trained | 884,736 (0.36% of 242,619,648, peft's count with the adapters) | `stdout-train.log` |
+| Weights trained | 884,736, which is 0.37% of whisper-small's 241,734,912 weights (peft prints 0.36% because it adds the adapters to the total: 242,619,648) | `stdout-train.log` |
 | Adapter file | 3,558,936 bytes | `adapter-size.log` |
 | Best dev WER | 0.185 at step 3,500 | `train.log` |
 | Dev WER every 500 steps | 0.2293, 0.2373, 0.2117, 0.1938, 0.1948, 0.1908, 0.1852, 0.1948 | `train_log.csv` |
