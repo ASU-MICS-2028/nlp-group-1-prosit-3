@@ -7,6 +7,7 @@ import torch.nn as nn
 
 from models.rnn_ctc.data import (
     AfriSpeechCTCDataset,
+    AfriSpeechCTCStreamDataset,
     BLANK_IDX,
     CHAR_TO_ID,
     N_MELS,
@@ -76,6 +77,36 @@ def test_append_csv_row_writes_header_once(tmp_path) -> None:
     append_csv_row(csv_path, {"epoch": 2, "train_loss": 1.2})
     lines = csv_path.read_text(encoding="utf-8").strip().splitlines()
     assert lines == ["epoch,train_loss", "1,2.5", "2,1.2"]
+
+
+def test_stream_dataset_reads_parquet_and_partitions_workers(monkeypatch, tmp_path) -> None:
+    import io
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    import soundfile as sf
+    import models.rnn_ctc.data as rnn_data
+
+    buf = io.BytesIO()
+    sf.write(buf, np.zeros(SAMPLE_RATE, dtype=np.float32), SAMPLE_RATE, format="WAV")
+    wav_bytes = buf.getvalue()
+
+    shard = tmp_path / "train-00000.parquet"
+    table = pa.table({
+        "audio_id": ["s1/c1", "s1/c2"],
+        "audio": [{"bytes": wav_bytes}, {"bytes": wav_bytes}],
+        "transcript": ["hello world", ""],
+        "duration": [1.0, 1.0],
+    })
+    pq.write_table(table, shard)
+
+    monkeypatch.setattr(rnn_data, "split_files", lambda split, limit=None: [str(shard)])
+    ds = AfriSpeechCTCStreamDataset(split="train", max_files=1, subsample_factor=4)
+    items = list(ds)
+    assert len(items) == 1
+    assert items[0]["audio_id"] == "s1/c1"
+    assert items[0]["transcript"] == "hello world"
+    assert ds._worker_files(["a", "b", "c", "d"], 0, 2) == ["a", "c"]
+    assert ds._worker_files(["a", "b", "c", "d"], 1, 2) == ["b", "d"]
 
 
 @pytest.mark.parametrize("subsample", [False, True])

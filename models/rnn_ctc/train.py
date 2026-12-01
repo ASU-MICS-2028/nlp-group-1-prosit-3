@@ -15,6 +15,7 @@ Example (local CPU overfit check on 8 dev clips):
 import argparse
 import csv
 import json
+import os
 import time
 from pathlib import Path
 
@@ -24,7 +25,12 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from common.runlog import RunLog, environment, save_json
-from models.rnn_ctc.data import AfriSpeechCTCDataset, BLANK_IDX, collate_ctc_batch
+from models.rnn_ctc.data import (
+    AfriSpeechCTCDataset,
+    AfriSpeechCTCStreamDataset,
+    BLANK_IDX,
+    collate_ctc_batch,
+)
 from models.rnn_ctc.model import BiLSTMCTC, greedy_decode
 
 
@@ -76,6 +82,7 @@ def save_checkpoint(
     config: dict,
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
     torch.save(
         {
             "epoch": epoch,
@@ -84,8 +91,9 @@ def save_checkpoint(
             "model_state": model.state_dict(),
             "optimizer_state": optimizer.state_dict(),
         },
-        path,
+        tmp_path,
     )
+    os.replace(tmp_path, path)
 
 
 def append_csv_row(path: Path, row: dict) -> None:
@@ -108,14 +116,26 @@ def train(args: argparse.Namespace) -> None:
 
     subsample_factor = 4 if args.subsample else 1
     log(f"Device: {device} | Loading AfriSpeech-200 ({args.train_split})...")
-    train_ds = AfriSpeechCTCDataset(
-        split=args.train_split,
-        max_clips=args.max_train_clips,
-        max_files=args.max_train_files,
-        max_duration_s=args.max_duration,
-        subsample_factor=subsample_factor,
-        augment=args.spec_augment,
-    )
+    streaming = args.max_train_clips is None and not args.eval_on_train
+    if streaming:
+        train_ds = AfriSpeechCTCStreamDataset(
+            split=args.train_split,
+            max_files=args.max_train_files,
+            max_duration_s=args.max_duration,
+            subsample_factor=subsample_factor,
+            augment=args.spec_augment,
+            seed=args.seed,
+        )
+    else:
+        train_ds = AfriSpeechCTCDataset(
+            split=args.train_split,
+            max_clips=args.max_train_clips,
+            max_files=args.max_train_files,
+            max_duration_s=args.max_duration,
+            subsample_factor=subsample_factor,
+            augment=args.spec_augment,
+        )
+
     if args.eval_on_train:
         dev_ds = AfriSpeechCTCDataset(
             split=args.train_split,
@@ -134,12 +154,15 @@ def train(args: argparse.Namespace) -> None:
             subsample_factor=subsample_factor,
             augment=False,
         )
-    log(f"Loaded {len(train_ds)} train clips and {len(dev_ds)} eval clips.")
+    if streaming:
+        log(f"Streaming {len(train_ds.files)} train shard(s) and {len(dev_ds)} eval clips.")
+    else:
+        log(f"Loaded {len(train_ds)} train clips and {len(dev_ds)} eval clips.")
 
     train_loader = DataLoader(
         train_ds,
         batch_size=args.batch_size,
-        shuffle=True,
+        shuffle=not streaming,
         num_workers=args.num_workers,
         collate_fn=collate_ctc_batch,
         pin_memory=(device.type == "cuda"),
@@ -195,8 +218,11 @@ def train(args: argparse.Namespace) -> None:
     history: list[dict] = []
     use_amp = device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    run_start = time.time()
 
     for epoch in range(start_epoch, args.epochs + 1):
+        if streaming:
+            train_ds.epoch = epoch
         t0 = time.time()
         model.train()
         running_loss = 0.0
@@ -254,6 +280,10 @@ def train(args: argparse.Namespace) -> None:
 
         (out_dir / "history.json").write_text(json.dumps(history, indent=2) + "\n")
 
+        if args.max_hours is not None and (time.time() - run_start) / 3600.0 >= args.max_hours:
+            log(f"Reached --max-hours {args.max_hours}; stopping cleanly after epoch {epoch}.")
+            break
+
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Train M1 BiLSTM + CTC on AfriSpeech-200.")
@@ -276,6 +306,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--max-train-clips", type=int, default=None, help="Limit train clips (for smoke/overfit checks).")
     ap.add_argument("--max-dev-clips", type=int, default=None, help="Limit dev clips (for smoke/overfit checks).")
     ap.add_argument("--num-workers", type=int, default=2)
+    ap.add_argument("--max-hours", type=float, default=None, help="Stop cleanly after N hours to resume later.")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--resume", action="store_true", help="Resume from <out-dir>/last.pt if present.")
     return ap.parse_args()

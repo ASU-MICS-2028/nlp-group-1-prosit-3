@@ -9,7 +9,7 @@ import numpy as np
 import pyarrow.parquet as pq
 import soundfile as sf
 import torch
-from torch.utils.data import Dataset
+from torch.utils.data import Dataset, IterableDataset, get_worker_info
 
 from common.data import split_files
 from common.score import normalize
@@ -91,8 +91,40 @@ def spec_augment(
     return augmented
 
 
+def _parse_row(row: dict, max_duration_s: float, subsample_factor: int) -> dict | None:
+    """Validate one Parquet row and return a sample dict, or None if unusable for CTC."""
+    duration = float(row.get("duration") or 0.0)
+    if duration <= 0.1 or duration > max_duration_s:
+        return None
+    target_ids = text_to_ids(row.get("transcript") or "")
+    if not target_ids:
+        return None
+    approx_frames = int(duration * SAMPLE_RATE / HOP_LENGTH) // subsample_factor
+    if approx_frames < len(target_ids) + 2:
+        return None
+    return {
+        "audio_id": row["audio_id"],
+        "audio_bytes": row["audio"]["bytes"],
+        "transcript": normalize(row["transcript"]),
+        "target_ids": target_ids,
+    }
+
+
+def _to_item(sample: dict, augment: bool) -> dict:
+    audio = decode_audio_bytes(sample["audio_bytes"])
+    features = waveform_to_log_mel(audio)
+    if augment:
+        features = spec_augment(features)
+    return {
+        "audio_id": sample["audio_id"],
+        "features": features,
+        "target_ids": torch.tensor(sample["target_ids"], dtype=torch.long),
+        "transcript": sample["transcript"],
+    }
+
+
 class AfriSpeechCTCDataset(Dataset):
-    """Loads AfriSpeech-200 train or dev clips from the pinned parquet mirror."""
+    """In-memory AfriSpeech-200 dataset for dev evaluation and small subsets."""
 
     def __init__(
         self,
@@ -111,22 +143,10 @@ class AfriSpeechCTCDataset(Dataset):
         for parquet_path in split_files(split, limit=max_files):
             table = pq.read_table(parquet_path, columns=["audio_id", "audio", "transcript", "duration"])
             for row in table.to_pylist():
-                duration = float(row.get("duration") or 0.0)
-                if duration <= 0.1 or duration > max_duration_s:
+                sample = _parse_row(row, max_duration_s, subsample_factor)
+                if sample is None:
                     continue
-                target_ids = text_to_ids(row.get("transcript") or "")
-                if not target_ids:
-                    continue
-                # Conservative frame check so CTC input length T >= target length U.
-                approx_frames = int(duration * SAMPLE_RATE / HOP_LENGTH) // subsample_factor
-                if approx_frames < len(target_ids) + 2:
-                    continue
-                self.samples.append({
-                    "audio_id": row["audio_id"],
-                    "audio_bytes": row["audio"]["bytes"],
-                    "transcript": normalize(row["transcript"]),
-                    "target_ids": target_ids,
-                })
+                self.samples.append(sample)
                 if max_clips is not None and len(self.samples) >= max_clips:
                     return
 
@@ -134,17 +154,59 @@ class AfriSpeechCTCDataset(Dataset):
         return len(self.samples)
 
     def __getitem__(self, idx: int) -> dict:
-        sample = self.samples[idx]
-        audio = decode_audio_bytes(sample["audio_bytes"])
-        features = waveform_to_log_mel(audio)
-        if self.augment:
-            features = spec_augment(features)
-        return {
-            "audio_id": sample["audio_id"],
-            "features": features,
-            "target_ids": torch.tensor(sample["target_ids"], dtype=torch.long),
-            "transcript": sample["transcript"],
-        }
+        return _to_item(self.samples[idx], self.augment)
+
+
+class AfriSpeechCTCStreamDataset(IterableDataset):
+    """Streams AfriSpeech-200 Parquet shards one batch at a time to keep RAM low."""
+
+    def __init__(
+        self,
+        split: str,
+        max_files: int | None = None,
+        max_duration_s: float = 20.0,
+        subsample_factor: int = 1,
+        augment: bool = False,
+        seed: int = 42,
+        batch_rows: int = 128,
+    ) -> None:
+        if split not in {"train", "dev"}:
+            raise ValueError(f"Training/validation split must be 'train' or 'dev', got {split!r}")
+        self.files = split_files(split, limit=max_files)
+        self.max_duration_s = max_duration_s
+        self.subsample_factor = subsample_factor
+        self.augment = augment
+        self.seed = seed
+        self.batch_rows = batch_rows
+        self.epoch = 0
+
+    def _worker_files(self, files: list[str], worker_id: int, num_workers: int) -> list[str]:
+        return files[worker_id::num_workers]
+
+    def __iter__(self):
+        rng = random.Random(self.seed + self.epoch)
+        files = list(self.files)
+        rng.shuffle(files)
+
+        worker = get_worker_info()
+        if worker is not None:
+            files = self._worker_files(files, worker.id, worker.num_workers)
+            rng = random.Random(self.seed + self.epoch * 100 + worker.id)
+
+        for parquet_path in files:
+            pf = pq.ParquetFile(parquet_path)
+            for batch in pf.iter_batches(
+                batch_size=self.batch_rows,
+                columns=["audio_id", "audio", "transcript", "duration"],
+            ):
+                rows = [
+                    sample
+                    for row in batch.to_pylist()
+                    if (sample := _parse_row(row, self.max_duration_s, self.subsample_factor)) is not None
+                ]
+                rng.shuffle(rows)
+                for sample in rows:
+                    yield _to_item(sample, self.augment)
 
 
 def collate_ctc_batch(batch: list[dict]) -> dict:

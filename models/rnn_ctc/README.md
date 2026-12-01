@@ -30,18 +30,20 @@ drive.mount("/content/drive")
 ```bash
 !uv run python -m models.rnn_ctc.train \
   --out-dir /content/drive/MyDrive/prosit3-m1/run1-bilstm3-h256-sub \
+  --log-dir eval/results/m1-bilstm3-h256-sub \
   --epochs 20 --batch-size 32 --lr 1e-3 \
   --hidden-size 256 --num-layers 3 --dropout 0.2 \
-  --subsample --resume
+  --subsample --max-hours 10 --resume
 ```
 
 ### Cell 3: Run 2 — Larger 4-layer BiLSTM + SpecAugment
 ```bash
 !uv run python -m models.rnn_ctc.train \
   --out-dir /content/drive/MyDrive/prosit3-m1/run2-bilstm4-h512-sub-specaug \
+  --log-dir eval/results/m1-bilstm4-h512-sub-specaug \
   --epochs 25 --batch-size 32 --lr 1e-3 \
   --hidden-size 512 --num-layers 4 --dropout 0.3 \
-  --subsample --spec-augment --resume
+  --subsample --spec-augment --max-hours 10 --resume
 ```
 
 ### Cell 4: Predict on the shared 1,000-clip test set and score
@@ -53,4 +55,8 @@ drive.mount("/content/drive")
 !uv run python -m common.score eval/results/m1-bilstm3-h256-sub/predictions.csv
 ```
 
-Copy `predictions.csv` and `scores.json` back into the repo (or commit directly from Colab), write `run.md`, and log the run in `docs/gpu-log.md`.
+Copy `eval/results/<run>/` (`train.log`, `train_log.csv`, `environment.json`, `predictions.csv`, `scores.json`) back into the repo, write `run.md`, and log the run in `docs/gpu-log.md`.
+
+## Running on Kaggle (Free T4 GPU, Decision 0012)
+
+Use the same commands above with `--out-dir /kaggle/working/checkpoints/<run>` and `--log-dir /kaggle/working/eval/results/<run>` (and `--max-hours 10` so the 12-hour session stops cleanly). Download `/kaggle/working/eval/results/<run>` into `eval/results/` after the run completes; never commit checkpoints.
