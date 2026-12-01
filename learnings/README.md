@@ -13,6 +13,8 @@ What we found while building, **one finding per file**: what was compared, the n
 | [Telling Whisper the speech is English beats letting it guess, by 11 WER points](force-english-for-accented-speech.md) | [M3, whisper, decoding] | Joseph Etse |
 | [[YOUR WORDS: one sentence: on the same L40S, how did LoRA's speed per step compare with full fine-tuning, and why?]](lora-is-not-faster-when-the-cpu-feeds-the-gpu.md) | [M4, whisper, lora, speed, gpu] | Eric Sunu |
 | [[YOUR WORDS: one sentence: which learning rate suits LoRA on whisper-small, and how far off was the lowest one?]](lora-needs-a-learning-rate-near-1e-3.md) | [M4, whisper, lora, learning-rate] | Eric Sunu |
+| [[YOUR WORDS: one sentence: what dropping LoRA from rank 32 to rank 8 cost in WER, and what it saved]](lora-rank-8-vs-32.md) | [M4, whisper, lora, rank] | Eric Sunu |
+| [[YOUR WORDS: one sentence with the headline: LoRA's test WER against full fine-tuning, and what it trains and saves]](lora-vs-full-fine-tuning.md) | [M4, whisper, lora, fine-tuning, cost] | Eric Sunu |
 | [[YOUR WORDS: one sentence: what a free rehearsal on the laptop caught before the paid Modal runs]](rehearse-a-cloud-run-on-the-laptop-first.md) | [M4, modal, gpu, debugging, cost] | Eric Sunu |
 | [Some AfriSpeech references contain text the speaker never said (page headers, glued words)](some-references-contain-text-nobody-said.md) | [data, scoring] | Joseph Etse |
 | [Doubling fine-tuning from 4,000 to 8,000 steps gains only 0.4 WER points](training-longer-gains-little.md) | [M3, whisper, fine-tuning] | Joseph Etse |
