@@ -3,7 +3,8 @@ Run from the repo root, after committing: each run records the git commit it use
 
     modal run models/whisper_lora/modal_app.py::copy_data    # once, CPU only: all three splits (about 63 GB) + test WAVs
     modal run models/whisper_lora/modal_app.py::trial        # 50 steps of M3's script and of M4's, same machine
-    modal run --detach models/whisper_lora/modal_app.py::train --name whisper-small-lora-r32 --flags "--lr 1e-3"
+    modal run --detach models/whisper_lora/modal_app.py::train --name lora-lr1e-3 --flags="--lr 1e-3 --steps 1000 --warmup 125" --no-predict
+    modal run --detach models/whisper_lora/modal_app.py::train --name whisper-small-lora-r32 --flags="--lr 1e-3"
     modal volume get afrispeech-m4 work/eval/results/m4-<run> eval/results/   # bring the proof files home
 
 Joseph's scripts write checkpoints/ and eval/results/m3-<name>/ under the working folder. Here that folder is on
@@ -83,7 +84,8 @@ def trial():
 
 
 @app.function(**L40S, timeout=3 * 3600)
-def train(name: str, flags: str = ""):
+def train(name: str, flags: str = "", predict: bool = True):
+    """Train LoRA, then (unless --no-predict, for runs that are only compared on dev) predict the test set and score."""
     import os
     import time
 
@@ -93,8 +95,9 @@ def train(name: str, flags: str = ""):
     sh(f"nvidia-smi; {GPU_CHECK}; nproc; grep -E 'MemTotal|MemAvailable' /proc/meminfo", f"{out}/machine.log")  # stop here if torch has no GPU
     smi = gpu_monitor(f"{out}/gpu-{int(time.time())}.csv", every=5)  # one file per restart
     sh(f"{PY} -m models.whisper_lora.finetune {SMALL} --name {name} {flags}", f"{out}/stdout-train.log")
-    sh(f"du -sb checkpoints/{name}/best/adapter_model.safetensors", f"{out}/adapter-size.log")
-    sh(f"{PY} -m models.whisper_full.zero_shot checkpoints/{name}/best --fallback", f"{out}/stdout-predict.log")
-    sh(f"{PY} -m common.score {out}/predictions.csv", f"{out}/stdout-score.log")
+    sh(f"wc -c checkpoints/{name}/best/adapter_model.safetensors", f"{out}/adapter-size.log")
+    if predict:
+        sh(f"{PY} -m models.whisper_full.zero_shot checkpoints/{name}/best --fallback", f"{out}/stdout-predict.log")
+        sh(f"{PY} -m common.score {out}/predictions.csv", f"{out}/stdout-score.log")
     smi.terminate()
     os.replace(f"{WORK}/{out}", f"{WORK}/eval/results/m4-{name}")

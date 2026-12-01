@@ -1,0 +1,11 @@
+=== session start 2026-12-01T15:10:39+00:00 on cuda: NVIDIA L40S (48 GB), commit 034c27c, fresh start
+settings: {'model': 'openai/whisper-small', 'train_split': 'train', 'train_files': None, 'steps': 60, 'batch': 16, 'accumulate': 1, 'lr': 0.001, 'warmup': 500, 'eval_every': 60, 'eval_clips': 20, 'max_hours': None, 'name': 'probe-lora', 'seed': 42}
+step 10  loss 1.449  lr 2.20e-05  8s
+step 20  loss 1.404  lr 4.20e-05  12s
+step 30  loss 1.333  lr 6.20e-05  16s
+step 40  loss 1.444  lr 8.20e-05  20s
+step 50  loss 1.341  lr 1.02e-04  23s
+step 60  dev WER 0.369 on 20 clips
+  saved best to checkpoints/probe-lora/best
+step 60  loss 0.997  lr 0.00e+00  58s
+=== done: step 60, 61s this session; best dev WER 0.369; checkpoint checkpoints/probe-lora/best

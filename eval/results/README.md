@@ -16,3 +16,4 @@ Every result we report, one folder per run: `<run-name>/predictions.csv` (`audio
 | [Whisper-small zero-shot, temperature fallback, language detected](m3-whisper-small-zeroshot-fallback-detect/run.md) | openai/whisper-small | Joseph Etse | 0.464 |
 | [Whisper-tiny zero-shot, temperature fallback](m3-whisper-tiny-zeroshot-fallback/run.md) | openai/whisper-tiny | Joseph Etse | 0.571 |
 | [Kaggle notebook: extra zero-shot runs (tiny, base, small with language detection)](m3-whisper-zeroshot-extra/run.md) |  | Joseph Etse |  |
+| [Modal trial: M3's script and M4's script, a few steps each on the same L40S](m4-trial/run.md) | openai/whisper-small (50 and 60 steps, effectively untrained) | Eric Sunu | none (no test set prediction; 0.369 dev WER on 20 clips is a pipeline check only) |
