@@ -48,7 +48,9 @@ def gpu_monitor(csv: str, every: int):
                              "--format=csv,nounits", "-l", str(every), "-f", f"{WORK}/{csv}"])
 
 
-@app.function(image=image, cpu=2, memory=8192, volumes={"/vol": vol}, timeout=2 * 3600)
+# Time limits cap each bill (Modal rates read 2026-12-01): 1 h of 2 CPUs + 8 GiB is about 0.16 USD;
+# on the L40S machine (about 2.40 USD an hour) 16 min is about 0.64 USD and 3 h about 7.19 USD.
+@app.function(image=image, cpu=2, memory=8192, volumes={"/vol": vol}, timeout=3600)  # cut off? run it again: it resumes
 def copy_data():
     import os
 
@@ -61,14 +63,14 @@ def copy_data():
     print(len(fetch_test_audio()), "test clips written as WAV", flush=True)
 
 
-@app.function(**L40S, timeout=30 * 60)
+@app.function(**L40S, timeout=16 * 60)
 def trial():
     import os
     import shutil
 
     os.makedirs(WORK, exist_ok=True)
     out = "eval/results/m4-trial"
-    sh(f"nvidia-smi; {GPU_CHECK}; nproc; free -g; df -h /vol", f"{out}/machine.log")  # stop here if torch has no GPU
+    sh(f"nvidia-smi; {GPU_CHECK}; nproc; grep -E 'MemTotal|MemAvailable' /proc/meminfo; df -h /vol", f"{out}/machine.log")  # stop here if torch has no GPU
     for name, cmd in (("probe-full", f"{PY} -m models.whisper_full.finetune {SMALL} --steps 50 --eval-clips 0"),
                       ("probe-lora", f"{PY} -m models.whisper_lora.finetune {SMALL} --lr 1e-3 --steps 60 "
                                      "--eval-every 60 --eval-clips 20")):
@@ -80,7 +82,7 @@ def trial():
         shutil.rmtree(f"{WORK}/checkpoints/{name}")  # trial weights are not kept
 
 
-@app.function(**L40S, timeout=6 * 3600)
+@app.function(**L40S, timeout=3 * 3600)
 def train(name: str, flags: str = ""):
     import os
     import time
@@ -88,7 +90,7 @@ def train(name: str, flags: str = ""):
     os.makedirs(WORK, exist_ok=True)
     out = f"eval/results/m3-{name}"  # where Joseph's scripts write; renamed m4-<name> at the end
     os.makedirs(f"{WORK}/{out}", exist_ok=True)
-    sh(f"nvidia-smi; {GPU_CHECK}; nproc; free -g", f"{out}/machine.log")  # stop here if torch has no GPU
+    sh(f"nvidia-smi; {GPU_CHECK}; nproc; grep -E 'MemTotal|MemAvailable' /proc/meminfo", f"{out}/machine.log")  # stop here if torch has no GPU
     smi = gpu_monitor(f"{out}/gpu-{int(time.time())}.csv", every=5)  # one file per restart
     sh(f"{PY} -m models.whisper_lora.finetune {SMALL} --name {name} {flags}", f"{out}/stdout-train.log")
     sh(f"du -sb checkpoints/{name}/best/adapter_model.safetensors", f"{out}/adapter-size.log")

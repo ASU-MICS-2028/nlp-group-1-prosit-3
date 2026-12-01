@@ -51,15 +51,15 @@ Two differences, on purpose:
 
 Modal, Eric's own account ($30 Starter credit, decision 0015). L40S 48 GB with 4 CPU cores and 32 GiB memory: about 2.40 USD an hour. Modal prices read on 2026-12-01.
 
-| Run | Time | USD | Ceiling (timeout) |
+| Run | Time (estimate) | USD (estimate) | Ceiling (time limit in the code) |
 |---|---|---|---|
-| Copy data (CPU only) | under 2 h | about 0.06 | 0.06 |
-| Trial | 12 to 18 min | 0.48 to 0.74 | 0.75 |
-| Main run, 4,000 steps + predict | 0.7 to 1.2 h | 1.76 to 2.83 | 7.00 |
+| Copy data (CPU only) | 20 to 40 min | 0.05 to 0.11 | 0.16 (1 h; it resumes if cut off) |
+| Trial | 6 to 12 min | 0.24 to 0.48 | 0.64 (16 min) |
+| Main run, 4,000 steps + predict | 0.7 to 1.2 h | 1.76 to 2.83 | 7.19 (3 h) |
 | Learning-rate check (optional) | 12 to 22 min | 0.50 to 0.90 | |
 | Rank 8 run (optional) | 0.7 to 1.2 h | 1.76 to 2.83 | |
 
-Must-do (copy, trial, main run): 2.30 to 3.63 USD. Everything: 4.57 to 7.36 USD. These are estimates until the trial measures real seconds per step; the main run is re-quoted after the trial. The Volume holds about 63 GB, inside Modal's free 1 TiB, and is deleted when M4 is done.
+Must-do (copy, trial, main run): 2.05 to 3.42 USD. Machine start-up (about a minute a run) comes on top of each ceiling. Everything: 4.31 to 7.15 USD. These are estimates until the trial measures real seconds per step; the main run is re-quoted after the trial. The Volume holds about 63 GB, inside Modal's free 1 TiB, and is deleted when M4 is done.
 
 ## Done when
 

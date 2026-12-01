@@ -29,7 +29,7 @@ Train M4 on a Modal L40S with 4 CPU cores and 32 GiB memory. AfriSpeech-200 is c
 
 ## Consequences
 
-- Costs real money: about 2.30 to 3.63 USD for the must-do runs, inside the 30 USD credit (estimates in `docs/plans/7-whisper-lora.md`).
+- Costs real money: about 2.05 to 3.42 USD for the must-do runs, inside the 30 USD credit (estimates in `docs/plans/7-whisper-lora.md`).
 - No queue, so a run starts within minutes.
 - M3 and M4 ran on different GPUs, so their times cannot be compared directly. The trial runs M3's unchanged script for 50 steps on the same L40S, which gives a fair speed and memory comparison.
 - If the trial shows the GPU idle more than half the time, the main run moves to the cheaper A10.
