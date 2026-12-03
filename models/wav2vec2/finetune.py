@@ -166,6 +166,11 @@ def main() -> None:
                 model.save_pretrained(best_dir)
                 processor.save_pretrained(best_dir)
                 log(f"  saved best to {best_dir}")
+            if step >= 1500 and wer >= 0.999:  # still only blanks (the CTC "blank plateau"): stop, don't burn GPU hours
+                save_state(last_dir, model, opt, sched, scaler, step, best)
+                log(f"=== stopped at step {step}: dev WER is still {wer:.3f}, the model outputs only blanks")
+                table.close()
+                return
         if step % 10 == 0 or wer != "":
             lr = sched.get_last_lr()[0]
             log(f"step {step}  loss {loss.item() * args.accumulate:.3f}  lr {lr:.2e}  {time.time() - start:.0f}s")
