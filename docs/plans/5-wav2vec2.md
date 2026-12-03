@@ -1,6 +1,6 @@
 ---
 title: "M2: wav2vec2 fine-tune (CTC)"
-owner: Alice Kara-Acquah
+owner: Alice Kare-Acquah
 issue: "#5"
 status: doing
 ai-use: Claude drafted this plan from the issue, the wav2vec 2.0 paper (#14), the M3 code and the M1 plan; Alice reviews each step before it runs
