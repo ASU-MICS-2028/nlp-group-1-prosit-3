@@ -47,6 +47,19 @@ def make_processor(model_name: str) -> Wav2Vec2Processor:
     return Wav2Vec2Processor(feature_extractor=Wav2Vec2FeatureExtractor.from_pretrained(model_name), tokenizer=tokenizer)
 
 
+def load_model(model_name: str, processor: Wav2Vec2Processor, device: str) -> Wav2Vec2ForCTC:
+    """The pre-trained model with a new output layer: one score per character in VOCAB."""
+    model = Wav2Vec2ForCTC.from_pretrained(
+        model_name,
+        vocab_size=len(VOCAB), pad_token_id=processor.tokenizer.pad_token_id,
+        ctc_loss_reduction="mean", ctc_zero_infinity=True,  # a transcript longer than the audio gives loss 0, not inf
+        mask_time_prob=0.05, layerdrop=0.05,  # the paper's guards against overfitting (Appendix B)
+        ignore_mismatched_sizes=True,  # a model already fine-tuned (e.g. base-960h) has a 32-letter layer: replace it
+    ).to(device)
+    model.freeze_feature_encoder()  # the CNN is not trained during fine-tuning (paper §4.3)
+    return model
+
+
 def clips(split: str, seed: int, limit: int | None = None):
     """Yield (audio, normalised transcript) forever, shuffled, one Parquet file at a time (train is 55 GB)."""
     rng = random.Random(seed)
@@ -111,14 +124,7 @@ def main() -> None:
 
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     processor = make_processor(args.model)
-    model = Wav2Vec2ForCTC.from_pretrained(
-        args.model,
-        vocab_size=len(VOCAB), pad_token_id=processor.tokenizer.pad_token_id,  # new output layer: one score per character
-        ctc_loss_reduction="mean", ctc_zero_infinity=True,  # a transcript longer than the audio gives loss 0, not inf
-        mask_time_prob=0.05, layerdrop=0.05,  # the paper's guards against overfitting (Appendix B)
-        ignore_mismatched_sizes=True,  # a model already fine-tuned (e.g. base-960h) has a 32-letter layer: replace it
-    ).to(device)
-    model.freeze_feature_encoder()  # the CNN is not trained during fine-tuning (paper §4.3)
+    model = load_model(args.model, processor, device)
 
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
     warm = max(1, args.warmup)
