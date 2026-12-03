@@ -16,3 +16,16 @@ Every reference marked "(check)" in `section-a.md` was looked up in a primary so
 Claims in the text that cite these were also read against what the papers are known for: LSTM gates keep information over long spans (the paper reports lags over 1,000 steps; we say "hundreds of frames", which is safe); CTC solves unaligned frame-to-letter training; wav2vec 2.0 pre-trains on unlabelled audio and fine-tunes with CTC; the Transformer replaces recurrence with attention; the Conformer adds convolution. No changes needed.
 
 DBLP and Semantic Scholar refused automated lookups (bot check, rate limit), so they were not used.
+
+## Added 2026-12-03 (A.1 RNN-T, A.2.1 architecture vs pre-training, A.2.4 what we did not test)
+
+Each new reference was looked up before it was cited, and the claim we make was checked against the paper's abstract.
+
+| Reference | Source used | Claim we cite it for | Checked against |
+|---|---|---|---|
+| Graves 2012 (RNN-T) | arXiv 1211.3711 | Introduces the RNN transducer | arXiv title and author |
+| He et al. 2019 | Crossref, doi:10.1109/ICASSP.2019.8682336 (20 authors, pp. 6381–6385); arXiv 1811.06621 | RNN-T used for streaming recognition on mobile devices | Abstract: "E2E speech recognizer using a recurrent neural network transducer", decoding "in a streaming fashion" on device |
+| Karita et al. 2019 | Crossref, doi:10.1109/ASRU46091.2019.9003750 (13 authors, pp. 449–456); arXiv 1909.06317 | Transformer beat RNN on 13 of 15 ASR benchmarks | Abstract: "superiority of Transformer in 13/15 ASR benchmarks in comparison with RNN" |
+| Babu et al. 2022 (XLS-R) | Crossref, doi:10.21437/Interspeech.2022-143 (13 authors, pp. 2278–2282); arXiv 2111.09296 | Nearly half a million hours, 128 languages | Abstract, same words |
+| Pratap et al. 2024 (MMS) | JMLR page v25/23-1318 citation metadata (16 authors, 25(97):1–52; no DOI); arXiv 2305.13516 | ASR model for 1,107 languages | Abstract: "a single multilingual automatic speech recognition model for 1,107 languages" |
+| Puvvada et al. 2024 (Canary) | Crossref, doi:10.21437/Interspeech.2024-2294 (12 authors, pp. 3964–3968); arXiv 2406.19674 | Beats Whisper on English with an order of magnitude less training data; FastConformer encoder-decoder | Abstract, same words |
