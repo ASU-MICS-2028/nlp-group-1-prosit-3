@@ -3,7 +3,7 @@ title: "[YOUR WORDS: one sentence: what dropping LoRA from rank 32 to rank 8 cos
 tags: [M4, whisper, lora, rank]
 source: "issue #7; eval/results/m4-whisper-small-lora-r32/, m4-whisper-small-lora-r8/"
 author: Eric Sunu
-ai-use: "Claude ran both runs, filled in the measured numbers and wrote the prompts; Eric wrote every sentence and checked each number against eval/results/"
+ai-use: "Claude ran both runs, filled in the measured numbers and wrote the prompts; Eric writes every sentence marked YOUR WORDS (still to come) and checks each number against eval/results/"
 ---
 
 # [YOUR WORDS: same sentence as the title]

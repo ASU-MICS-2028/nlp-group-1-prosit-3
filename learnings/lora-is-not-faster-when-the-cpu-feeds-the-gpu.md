@@ -3,7 +3,7 @@ title: "[YOUR WORDS: one sentence: on the same L40S, how did LoRA's speed per st
 tags: [M4, whisper, lora, speed, gpu]
 source: "issue #7; eval/results/m4-trial/"
 author: Eric Sunu
-ai-use: "Claude ran the trial, filled in the measured numbers and wrote the prompts; Eric wrote every sentence and checked each number against eval/results/m4-trial/"
+ai-use: "Claude ran the trial, filled in the measured numbers and wrote the prompts; Eric writes every sentence marked YOUR WORDS (still to come) and checks each number against eval/results/m4-trial/"
 ---
 
 # [YOUR WORDS: same sentence as the title]

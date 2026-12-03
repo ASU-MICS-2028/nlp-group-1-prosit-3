@@ -3,7 +3,7 @@ title: "[YOUR WORDS: one sentence with the headline: LoRA's test WER against ful
 tags: [M4, whisper, lora, fine-tuning, cost]
 source: "issue #7; eval/results/m4-whisper-small-lora-r32/, m3-whisper-small-afrispeech/, m3-whisper-small-zeroshot-fallback/, m4-trial/"
 author: Eric Sunu
-ai-use: "Claude ran the runs, filled in the measured numbers and wrote the prompts; Eric wrote every sentence and checked each number against eval/results/"
+ai-use: "Claude ran the runs, filled in the measured numbers and wrote the prompts; Eric writes every sentence marked YOUR WORDS (still to come) and checks each number against eval/results/"
 ---
 
 # [YOUR WORDS: same sentence as the title]

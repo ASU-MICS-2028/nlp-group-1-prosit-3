@@ -3,7 +3,7 @@ title: "[YOUR WORDS: one sentence: which learning rate suits LoRA on whisper-sma
 tags: [M4, whisper, lora, learning-rate]
 source: "issue #7; eval/results/m4-lora-lr1e-4/, m4-lora-lr5e-4/, m4-lora-lr1e-3/"
 author: Eric Sunu
-ai-use: "Claude ran the three runs, filled in the measured numbers and wrote the prompts; Eric wrote every sentence and checked each number against eval/results/"
+ai-use: "Claude ran the three runs, filled in the measured numbers and wrote the prompts; Eric writes every sentence marked YOUR WORDS (still to come) and checks each number against eval/results/"
 ---
 
 # [YOUR WORDS: same sentence as the title]

@@ -3,7 +3,7 @@ title: "[YOUR WORDS: one sentence: what a free rehearsal on the laptop caught be
 tags: [M4, modal, gpu, debugging, cost]
 source: "issue #7; models/whisper_lora/modal_app.py; commits 034c27c and 1b24bf3"
 author: Eric Sunu
-ai-use: "Claude wrote the Modal app, ran the rehearsals and listed what they caught; Eric wrote every sentence and checked each bug against the commits"
+ai-use: "Claude wrote the Modal app, ran the rehearsals and listed what they caught; Eric writes every sentence marked YOUR WORDS (still to come) and checks each bug against the commits"
 ---
 
 # [YOUR WORDS: same sentence as the title]
