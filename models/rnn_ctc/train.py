@@ -219,6 +219,7 @@ def train(args: argparse.Namespace) -> None:
     use_amp = device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     run_start = time.time()
+    stopped_early = False
 
     for epoch in range(start_epoch, args.epochs + 1):
         if streaming:
@@ -282,7 +283,11 @@ def train(args: argparse.Namespace) -> None:
 
         if args.max_hours is not None and (time.time() - run_start) / 3600.0 >= args.max_hours:
             log(f"Reached --max-hours {args.max_hours}; stopping cleanly after epoch {epoch}.")
+            stopped_early = True
             break
+
+    if not stopped_early:
+        log(f"=== done | best eval WER {best_wer:.4f} ===")
 
 
 def parse_args() -> argparse.Namespace:

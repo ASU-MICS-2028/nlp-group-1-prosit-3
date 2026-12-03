@@ -37,11 +37,12 @@ class BiLSTMCTC(nn.Module):
         self.subsample = subsample
 
         if subsample:
-            # Two stride-2 conv layers downsample time and frequency by 4x (80 mel -> 20).
             self.conv = nn.Sequential(
                 nn.Conv2d(1, 32, kernel_size=3, stride=2, padding=1),
+                nn.BatchNorm2d(32),
                 nn.ReLU(),
                 nn.Conv2d(32, 32, kernel_size=3, stride=2, padding=1),
+                nn.BatchNorm2d(32),
                 nn.ReLU(),
             )
             freq_out = ((n_mels + 2 - 3) // 2 + 1 + 2 - 3) // 2 + 1
@@ -58,6 +59,7 @@ class BiLSTMCTC(nn.Module):
             bidirectional=True,
             dropout=dropout if num_layers > 1 else 0.0,
         )
+        self.norm = nn.LayerNorm(hidden_size * 2)
         self.head = nn.Linear(hidden_size * 2, vocab_size)
 
     def output_lengths(self, input_lengths: torch.Tensor) -> torch.Tensor:
@@ -80,7 +82,7 @@ class BiLSTMCTC(nn.Module):
         packed = pack_padded_sequence(x, lengths.cpu(), batch_first=True, enforce_sorted=False)
         packed_out, _ = self.rnn(packed)
         out, _ = pad_packed_sequence(packed_out, batch_first=True)
-        logits = self.head(out)
+        logits = self.head(self.norm(out))
         log_probs = F.log_softmax(logits, dim=-1).transpose(0, 1)  # (time, batch, vocab)
         return log_probs, lengths
 
