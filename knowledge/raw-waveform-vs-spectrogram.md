@@ -2,7 +2,7 @@
 title: wav2vec2 reads the raw waveform with a CNN; Whisper reads a mel spectrogram
 tags: [asr, features, architectures, M2, M3]
 source: knowledge/sources/baevski-2020-wav2vec2.md (§2, §4.2)
-author: Alice Kara-Acquah
+author: Alice Kare-Acquah
 ai-use: Claude drafted from the paper; Alice checks it against §2 and §4.2 of the paper
 ---
 

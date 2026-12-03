@@ -1,6 +1,6 @@
 ---
 title: "Reading note: wav2vec 2.0 (Baevski et al., 2020)"
-owner: Alice Kara-Acquah
+owner: Alice Kare-Acquah
 issue: "#14"
 status: doing
 ai-use: Claude drafted this plan from the issue and the #15 plan; Alice reviewed it

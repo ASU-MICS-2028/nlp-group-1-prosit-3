@@ -2,7 +2,7 @@
 title: A CTC model trained on little labelled data leans heavily on a language model to spell words right
 tags: [asr, decoding, M1, M2]
 source: knowledge/sources/baevski-2020-wav2vec2.md (Tables 1 and 9)
-author: Alice Kara-Acquah
+author: Alice Kare-Acquah
 ai-use: Claude drafted from the paper's Tables 1 and 9; Alice checks the numbers against the PDF
 ---
 

@@ -2,7 +2,7 @@
 title: wav2vec2 pre-trains by hiding parts of the audio and picking the true hidden sound out of 100 decoys
 tags: [asr, pre-training, M2]
 source: knowledge/sources/baevski-2020-wav2vec2.md (§3.1–3.2)
-author: Alice Kara-Acquah
+author: Alice Kare-Acquah
 ai-use: Claude drafted from the paper; Alice checks it against §3 of the paper
 ---
 

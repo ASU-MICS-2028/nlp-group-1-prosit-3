@@ -26,9 +26,9 @@ New note: copy [`TEMPLATE.md`](TEMPLATE.md), then run `python3 scripts/build_ind
 | [Cite results and others' claims; general knowledge in your own words needs no citation](cite-claims-not-general-knowledge.md) | [rules, report] | Joseph Etse |
 | [A CNN slides a small kernel over the input; it is really cross-correlation](cnn-is-cross-correlation.md) | [asr, architectures] | Joseph Etse |
 | [Code is liability: submit the smallest code that does the job](code-is-liability.md) | [rules, viva] | Joseph Etse |
-| [wav2vec2 pre-trains by hiding parts of the audio and picking the true hidden sound out of 100 decoys](contrastive-pretraining-on-masked-audio.md) | [asr, pre-training, M2] | Alice Kara-Acquah |
+| [wav2vec2 pre-trains by hiding parts of the audio and picking the true hidden sound out of 100 decoys](contrastive-pretraining-on-masked-audio.md) | [asr, pre-training, M2] | Alice Kare-Acquah |
 | [Cross-entropy loss measures the gap between the predicted distribution and the one-hot truth](cross-entropy-loss.md) | [training, lecture-03-part-2] | NLP Group 1 |
-| [A CTC model trained on little labelled data leans heavily on a language model to spell words right](ctc-leans-on-a-language-model-when-labels-are-few.md) | [asr, decoding, M1, M2] | Alice Kara-Acquah |
+| [A CTC model trained on little labelled data leans heavily on a language model to spell words right](ctc-leans-on-a-language-model-when-labels-are-few.md) | [asr, decoding, M1, M2] | Alice Kare-Acquah |
 | [CTC lets a speech model learn without anyone marking which sound goes with which letter](ctc.md) | [asr, M1, M2] | Joseph Etse |
 | [Simpler models can win on small data; bigger models win once there is enough](data-size-decides-which-model-wins.md) | [modelling, prosit-1] | Joseph Etse |
 | [Greedy, top-k, top-p and temperature are ways to pick a token from the distribution at inference](decoding-strategies.md) | [language-models, lecture-03-part-2] | NLP Group 1 |
@@ -61,7 +61,7 @@ New note: copy [`TEMPLATE.md`](TEMPLATE.md), then run `python3 scripts/build_ind
 | [Transformers process all tokens at once, so they need positional embeddings to know word order](positional-embeddings.md) | [architectures, lecture-05] | NLP Group 1 |
 | [Preference data asks people to pick the better of two outputs, which is easier than writing good ones](preference-data.md) | [alignment, lecture-06] | NLP Group 1 |
 | [RAG retrieves relevant documents at answer time and has the model answer from them](rag.md) | [retrieval, lecture-04] | NLP Group 1 |
-| [wav2vec2 reads the raw waveform with a CNN; Whisper reads a mel spectrogram](raw-waveform-vs-spectrogram.md) | [asr, features, architectures, M2, M3] | Alice Kara-Acquah |
+| [wav2vec2 reads the raw waveform with a CNN; Whisper reads a mel spectrogram](raw-waveform-vs-spectrogram.md) | [asr, features, architectures, M2, M3] | Alice Kare-Acquah |
 | [Reinforcement learning trains an agent to choose actions that maximise reward in an environment](reinforcement-learning.md) | [learning, lecture-06] | NLP Group 1 |
 | [The Prosit 3 report follows the ACL paper format](report-format.md) | [report, prosit-3] | Joseph Etse |
 | [An RNN reads a sequence one step at a time, carrying a hidden state forward](rnn.md) | [asr, architectures, M1] | Joseph Etse |
