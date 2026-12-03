@@ -2,7 +2,7 @@
 title: "M4: Whisper-small + LoRA on a Modal L40S, rank 32 and rank 8"
 owner: Eric Sunu
 issue: "#7"
-pr: "#TBD (filled in when the PR is opened)"
+pr: "#24"
 ai-use: "[YOUR WORDS: one line, e.g. what Claude Code did and what you did and checked]"
 ---
 
