@@ -2,13 +2,11 @@
 title: "Baevski et al. 2020: wav2vec 2.0 learns speech from unlabelled audio, then needs very little transcribed audio"
 source: "Alexei Baevski, Henry Zhou, Abdelrahman Mohamed and Michael Auli. 2020. wav2vec 2.0: A framework for self-supervised learning of speech representations. In Advances in Neural Information Processing Systems 33 (NeurIPS 2020). arXiv:2006.11477 (open access)"
 author: Alice Kara-Acquah
-ai-use: Alice read the paper and wrote the one-line summary; Claude drafted the note from the PDF and checked every number against Tables 1, 2, 4, 6, 9 and 10; Alice reviews
+ai-use: Alice read the paper and Claude drafted the note from the PDF and checked every number against Tables 1, 2, 4, 6, 9 and 10; Alice reviews
 ---
 
 # Baevski et al. 2020: wav2vec 2.0
 
-## In one line (Alice)
-TODO(Alice): your one-line summary, in your own words.
 
 ## In one paragraph
 Speech recognisers usually need thousands of hours of transcribed audio, which most languages don't have. wav2vec 2.0 splits learning into two stages:
