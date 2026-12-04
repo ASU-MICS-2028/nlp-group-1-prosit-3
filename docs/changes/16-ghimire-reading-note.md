@@ -2,7 +2,7 @@
 title: "Reading note on Ghimire et al. 2024 (PEFT for low-resource ASR)"
 owner: Eric Sunu
 issue: "#16"
-pr: "to be added"
+pr: "#26"
 ai-use: "Claude Code downloaded the paper and drafted the note, plan and this file as stand-ins; Eric reads the paper and rewrites the note in his own words"
 ---
 
