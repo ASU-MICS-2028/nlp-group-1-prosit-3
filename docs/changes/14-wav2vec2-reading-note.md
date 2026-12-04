@@ -2,7 +2,7 @@
 title: Reading note on wav2vec 2.0 (Baevski et al., 2020), with three concept notes
 owner: Alice Kare-Acquah
 issue: "#14"
-pr: "#TBD"
+pr: "#29"
 ai-use: Claude drafted the source note and three atomic notes from the paper; Alice read the paper alongside, checked the notes and fixed details
 ---
 
