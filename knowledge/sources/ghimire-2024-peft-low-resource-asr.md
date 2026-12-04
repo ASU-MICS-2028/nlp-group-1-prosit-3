@@ -35,7 +35,7 @@ Whisper does badly on Nepali out of the box, so the authors improve it in three 
 | Adapter 3 on FT_base | LoRA only | 30.1% |
 | **Three adapters merged, on FT_base** | LoRA only | **27.9%** |
 
-- The merged model is 8.3 points better than FT_base and 19.2 points better than zero-shot. These are points, not percent of the old value. The paper calls them "more than 8%" and "more than 20%", and its conclusion uses 19.2% for the same gap, so read its percentages as rough.
+- The merged model is 8.3 points better than FT_base and 19.2 points better than zero-shot. These are points, not percent of the old value. The paper calls them "more than 8%" and, in the abstract, "more than 19% improvement" (the results section says "more than 20%"), so read its percentages as points.
 - Training more adapters stopped helping after three: the model began to overfit, because the data is small.
 - They compare with older Nepali systems: an HMM at 29.45% and a CNN-GRU at 37.50% WER. Those were scored on other data splits, so this is not a like-for-like comparison.
 
