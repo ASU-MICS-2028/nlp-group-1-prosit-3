@@ -38,7 +38,7 @@ The instructor's hint (Lecture 12): "don't blindly say yes"; either answer needs
   - Section B: 25% (implementation and results 20%, writing quality 5%)
 - Viva quiz: **35%**
 
-Joint vs individual report, and what counts toward the page limit, are still pending (decision 0006).
+One joint report per group with Section A and Section B (confirmed by the lecturer on 2026-12-03, decision 0006). What counts toward the page limit is still pending.
 
 ## Learning outcomes named in the brief
 
