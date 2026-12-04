@@ -3,7 +3,7 @@ title: "Reading note on Ghimire et al. 2024 (PEFT for low-resource ASR)"
 owner: Eric Sunu
 issue: "#16"
 pr: "#26"
-ai-use: "Claude Code downloaded the paper and drafted the note, plan and this file as stand-ins. Eric's own part: [ERIC'S ANSWER, written down from what Eric says]"
+ai-use: "Claude Code downloaded the paper, drafted the note and checked its numbers; Eric read the paper, checked the numbers against Table 1 and Section 4, and rewrote the note in his own words"
 ---
 
 # Reading note on Ghimire et al. 2024
@@ -16,9 +16,9 @@ ai-use: "Claude Code downloaded the paper and drafted the note, plan and this fi
 
 ## AI use in detail
 
-- **What AI did (Claude Code):** downloaded the open-access PDF from the ACL Anthology; drafted the source note; checked every number against the paper's Table 1 and Section 4; drafted the plan, this file and the issue comment.
-- **What Eric did himself:** [ERIC'S ANSWER: Claude asks, Eric answers, Claude writes down his words]
-- **How Eric checked the AI's part:** [ERIC'S ANSWER: what he read, ran or compared, in his own words]
+- **What AI did (Claude Code):** downloaded the open-access PDF from the ACL Anthology; drafted the source note, which Eric then rewrote; checked every number against the paper's Table 1 and Section 4; drafted the plan, this file and the issue comment.
+- **What Eric did himself:** Eric was in charge of this note. He read the paper and rewrote the note in his own words from Claude's draft.
+- **How Eric checked the AI's part:** Eric checked the note's numbers against the paper's Table 1 and Section 4. Joseph also checked every number (comment on PR #26).
 
 ## Produced
 

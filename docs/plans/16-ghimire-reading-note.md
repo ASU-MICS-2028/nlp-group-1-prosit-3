@@ -2,7 +2,7 @@
 title: "Reading note: Ghimire et al. 2024: PEFT for low-resource ASR"
 owner: Eric Sunu
 issue: "#16"
-status: in review
+status: done
 ai-use: "Claude drafted this plan; Eric reviews it"
 ---
 
@@ -35,5 +35,5 @@ None.
 
 ## Done when
 
-- [ ] Source note merged (atomic notes: none needed)
-- [ ] Short summary comment on the issue
+- [x] Source note written (merged when this PR merges; atomic notes: none needed)
+- [x] Short summary comment on the issue
