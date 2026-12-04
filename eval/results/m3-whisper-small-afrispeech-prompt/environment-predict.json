@@ -1,0 +1,19 @@
+{
+  "git_commit": "ec672857abfe7a9a1a05920cfbd69acfc3f76094",
+  "device": "cuda: Tesla T4 (16 GB)",
+  "host": "b8abcd5c1f1f",
+  "python": "3.13.16",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.24.0",
+  "started": "2026-12-03T22:28:16+00:00",
+  "model": "/kaggle/input/notebooks/josephetse/m3-whisper-small-afrispeech/checkpoints/whisper-small-afrispeech/best",
+  "generate_kwargs": {
+    "language": "en",
+    "task": "transcribe",
+    "temperature": "(0.0, 0.2, 0.4, 0.6, 0.8, 1.0)",
+    "compression_ratio_threshold": "1.35",
+    "logprob_threshold": "-1.0",
+    "prompt_ids": "tensor([50361, 47942,  5570, 12569,   770,   538,   257,  4631,    13,   440,\n         4537, 13533,   365, 18277,    11, 46172,    11, 13881,   385,   285,\n        30973,    11, 45182,    11, 43097,    11, 39847, 49379,    11, 34178,\n        14058,   293,   369,  1878,   271,    13,  8789,  4535,  8211,    11,\n          447,  4568,  8211,    11,  3390,  3321,    11,   324,   443, 45841,\n        13496,    11, 29099,   971,   326,   302,   335,   401,    11,   669,\n         5230,   299,   373,   259,    11,  1131,   837,   259,    11,  1769,\n          844,   470,  2797,   546,    13], device='cuda:0')"
+  },
+  "prompt": "Clinical notes dictated by a doctor. The patient presents with fever, hypertension, diabetes mellitus, malaria, pneumonia, tuberculosis, anaemia and sepsis. Diagnosis, prognosis, blood pressure, haemoglobin, prescribed paracetamol, amoxicillin, metformin, ceftriaxone."
+}

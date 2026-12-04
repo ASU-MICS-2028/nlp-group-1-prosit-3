@@ -17,6 +17,7 @@ Every result we report, one folder per run: `<run-name>/predictions.csv` (`audio
 | [Whisper-large-v3-turbo zero-shot, temperature fallback](m3-whisper-large-v3-turbo-zeroshot-fallback/run.md) | openai/whisper-large-v3-turbo | Joseph Etse | 0.293 |
 | [Whisper-small fully fine-tuned on AfriSpeech-200 (4,000 steps, Kaggle T4)](m3-whisper-small-afrispeech/run.md) | openai/whisper-small, all weights fine-tuned | Joseph Etse | 0.156 |
 | [Whisper-small fully fine-tuned on AfriSpeech-200 (8,000 steps, Kaggle T4)](m3-whisper-small-afrispeech-8k/run.md) | openai/whisper-small, all weights fine-tuned | Joseph Etse | 0.152 |
+| [M3 follow-up: medical-vocabulary prompt on the fine-tuned whisper-small (4,000 steps)](m3-whisper-small-afrispeech-prompt/run.md) | whisper-small fine-tuned 4,000 steps (the M3 headline model), decoded with a prompt | Joseph Etse | 0.160 |
 | [Whisper-small zero-shot, greedy](m3-whisper-small-zeroshot/run.md) | openai/whisper-small | Joseph Etse | 0.480 |
 | [Whisper-small zero-shot, temperature fallback](m3-whisper-small-zeroshot-fallback/run.md) | openai/whisper-small | Joseph Etse | 0.350 |
 | [Whisper-small zero-shot, temperature fallback, language detected](m3-whisper-small-zeroshot-fallback-detect/run.md) | openai/whisper-small | Joseph Etse | 0.464 |

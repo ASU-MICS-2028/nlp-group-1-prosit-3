@@ -6,6 +6,7 @@ What we found while building, **one finding per file**: what was compared, the n
 
 | Title | tags | author |
 |---|---|---|
+| [A generic medical-vocabulary prompt made the fine-tuned Whisper slightly worse](a-medical-prompt-does-not-help-the-fine-tuned-whisper.md) |  |  |
 | [Whisper-large-v3-turbo beats whisper-small zero-shot by about 6 WER points, at the same speed on a laptop](bigger-whisper-helps-zero-shot.md) | [M3, whisper, model-size] | Joseph Etse |
 | [The Whisper fine-tuning loop is correct; check any training loop by overfitting one fixed batch](check-a-training-loop-by-overfitting-one-batch.md) | [M3, whisper, training, debugging] | Joseph Etse |
 | [Fine-tuning whisper-small on the Mac crashed and restarted it, so training runs go to Kaggle](dont-fine-tune-on-the-laptop.md) | [M3, whisper, gpu] | Joseph Etse |
