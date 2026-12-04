@@ -7,6 +7,7 @@ One summary per lecture, paper or prosit. Raw transcripts are never committed (s
 | Title | source |
 |---|---|
 | [The course: topics, schedule, readings, grading, AI policy](course.md) | Graduate NLP 2026 course outline (summary carried over from the Prosit 2 repo) |
+| [Ghimire et al. 2024: LoRA adapters trained on Whisper's weak spots, then merged, cut Nepali WER from 36.2% to 27.9%](ghimire-2024-peft-low-resource-asr.md) | Rupak Raj Ghimire, Prakash Poudyal and Bal Krishna Bal. 2024. Improving on the Limitations of the ASR Model in Low-Resourced Environments Using Parameter-Efficient Fine-Tuning. In Proceedings of the 21st International Conference on Natural Language Processing (ICON), pages 408–415, Chennai, India. NLPAI. https://aclanthology.org/2024.icon-1.47/ (open access) |
 | [Lecture 1: Introduction to NLP and Neural Networks](lecture-01.md) | Lecture 1 recording (summary carried over from the Prosit 2 repo) |
 | [Lecture 2: N-gram Language Modeling and Datasets / Deadlines and Report Guidelines](lecture-02.md) | Lecture 2 recording (summary carried over from the Prosit 2 repo) |
 | [Lecture 3 (part 1): AI Innovation and Language Models](lecture-03-part-1.md) | Lecture 3 part 1 recording (summary carried over from the Prosit 2 repo) |
