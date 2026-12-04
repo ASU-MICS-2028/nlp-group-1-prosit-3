@@ -3,7 +3,7 @@ title: "M4: Whisper-small + LoRA on a Modal L40S, rank 32 and rank 8"
 owner: Eric Sunu
 issue: "#7"
 pr: "#24"
-ai-use: "Claude Code wrote the code, ran every Modal run and drafted all the text, including stand-ins for the learnings, Section B, the slide and this file. Eric's own part: [ERIC'S ANSWER, written down from what Eric says]"
+ai-use: "Claude Code wrote the code, ran every Modal run and wrote the text (Section B, the slide, the learnings, the decisions and this file), which Eric kept as written; Eric was in charge, made the choices in decisions 0014 and 0015, re-scored both LoRA runs and ran the tests himself"
 ---
 
 # M4: Whisper-small + LoRA
@@ -25,9 +25,9 @@ ai-use: "Claude Code wrote the code, ran every Modal run and drafted all the tex
 
 ## AI use in detail
 
-- **What AI did** (Claude Code): wrote the LoRA wrapper, its test and the Modal app; rehearsed the Modal functions on the Mac; ran every Modal run through the Modal command-line tool; wrote the plan, decisions 0014 and 0015, the run records and GPU-log rows; drafted the learnings, Section B, the slide and this change file as stand-ins (marked in each file's ai-use line) so the report is not blocked.
-- **What Eric did himself:** [ERIC'S ANSWER: Claude asks, Eric answers, Claude writes down his words]
-- **How Eric checked the AI's part:** [ERIC'S ANSWER: what he read, ran or compared, in his own words]
+- **What AI did** (Claude Code): wrote the LoRA wrapper, its test and the Modal app; rehearsed the Modal functions on the Mac; ran every Modal run through the Modal command-line tool; wrote the plan, decisions 0014 and 0015, the run records and GPU-log rows; wrote the learnings, Section B, the slide and this change file; Eric kept that text as written, and each file's ai-use line says so.
+- **What Eric did himself:** Eric was in charge of M4. The choices are in the decision files: he made the choices recorded in decisions 0014 (`peft`) and 0015 (train on a Modal L40S, paid from his own account).
+- **How Eric checked the AI's part:** Eric re-scored both LoRA runs (rank 32 and rank 8) with `common.score` and got the same numbers, ran the tests (37 passed), and read Section B and decisions 0014 and 0015.
 
 ## Produced
 

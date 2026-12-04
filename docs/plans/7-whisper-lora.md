@@ -2,7 +2,7 @@
 title: "M4: Whisper + LoRA"
 owner: Eric Sunu
 issue: "#7"
-status: doing
+status: done
 ai-use: Claude drafted the plan and the M4 scripts; Eric reviews every step
 ---
 
