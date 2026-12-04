@@ -3,7 +3,7 @@ title: "Dropping LoRA from rank 32 to rank 8 cost 1.1 WER points (0.174 to 0.185
 tags: [M4, whisper, lora, rank]
 source: "issue #7; eval/results/m4-whisper-small-lora-r32/, m4-whisper-small-lora-r8/"
 author: Eric Sunu
-ai-use: "Claude ran the runs, filled in the measured numbers and wrote every sentence as a stand-in so nobody is blocked; Eric rewrites them in his own words and checks each number against eval/results/"
+ai-use: "Claude ran both runs, measured the numbers and wrote this learning; Eric kept Claude's wording; Eric re-scored both LoRA runs himself with common.score and got the same numbers"
 ---
 
 # Dropping LoRA from rank 32 to rank 8 cost 1.1 WER points (0.174 to 0.185), mostly on clinical speech, and saved no time, money or memory

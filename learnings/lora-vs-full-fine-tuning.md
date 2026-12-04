@@ -3,7 +3,7 @@ title: "LoRA on whisper-small reaches test WER 0.174 against full fine-tuning's 
 tags: [M4, whisper, lora, fine-tuning, cost]
 source: "issue #7; eval/results/m4-whisper-small-lora-r32/, m3-whisper-small-afrispeech/, m3-whisper-small-zeroshot-fallback/, m4-trial/"
 author: Eric Sunu
-ai-use: "Claude ran the runs, filled in the measured numbers and wrote every sentence as a stand-in so nobody is blocked; Eric rewrites them in his own words and checks each number against eval/results/"
+ai-use: "Claude ran the runs, measured the numbers and wrote this learning; Eric kept Claude's wording; Eric re-scored both LoRA runs himself with common.score and got the same numbers"
 ---
 
 # LoRA on whisper-small reaches test WER 0.174 against full fine-tuning's 0.156, while training 1.5% of the weights and saving a 14 MB file

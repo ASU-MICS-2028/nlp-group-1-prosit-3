@@ -3,7 +3,7 @@ title: "LoRA on whisper-small needs a learning rate near 1e-3, 100 times M3's 1e
 tags: [M4, whisper, lora, learning-rate]
 source: "issue #7; eval/results/m4-lora-lr1e-4/, m4-lora-lr5e-4/, m4-lora-lr1e-3/"
 author: Eric Sunu
-ai-use: "Claude ran the runs, filled in the measured numbers and wrote every sentence as a stand-in so nobody is blocked; Eric rewrites them in his own words and checks each number against eval/results/"
+ai-use: "Claude ran the three runs, measured the numbers and wrote this learning; Eric kept Claude's wording"
 ---
 
 # LoRA on whisper-small needs a learning rate near 1e-3, 100 times M3's 1e-5; at 1e-4 it was 0.021 dev WER behind after 1,000 steps

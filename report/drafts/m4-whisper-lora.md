@@ -2,15 +2,11 @@
 title: "Section B draft: M4, Whisper + LoRA"
 owner: Eric Sunu
 issue: "#7"
-status: stand-in draft by Claude; Eric rewrites it in his own words
-ai-use: "Claude drafted the whole subsection and the slide from the committed run records as a stand-in, so Michael is not blocked; Eric rewrites it in his own words and checks every number against eval/results/ before it is final"
+status: final from Eric's side (Claude's text, kept by Eric)
+ai-use: "Claude wrote the subsection, Table 3 and the slide from the committed run records. Eric read it and kept Claude's wording; he re-scored both LoRA runs himself with common.score and got the numbers in Table 3"
 ---
 
 # Section B draft: M4, Whisper + LoRA
-
-> **Stand-in draft.** Claude wrote the text below so the report and the deck are not blocked. Eric rewrites it in his own words before it is final. Every number comes from `eval/results/m4-*` and M3's records. Length: half a page to a page (decision 0006, one joint report).
-
----
 
 ## B.x Whisper + LoRA: training a small part of Whisper
 
@@ -56,7 +52,7 @@ ai-use: "Claude drafted the whole subsection and the slide from the committed ru
 
 ---
 
-## Facts behind the draft (for checking and rewriting)
+## Facts behind the draft (for checking)
 
 **Model and setup.**
 Facts: Whisper-small stays frozen (241,734,912 weights). Beside each query and value weight grid (72 grids of 768 × 768, in every encoder and decoder attention block) LoRA adds two small matrices, A (768 × r) and B (r × 768), so the layer computes x·W + x·A·B × (alpha / r). B starts at zero, so training starts from exactly the original Whisper. Rank 32, alpha 64: 3,538,944 trained weights, 1.46% of whisper-small's 241,734,912 weights (peft prints 1.44% because it divides by the model plus the adapters; say which one you use). Settings from Liu et al., 2024 (`knowledge/sources/liu-2024-whisper-fine-tuning.md`). The original LoRA paper is Hu et al., 2022 (ICLR), summarised in `knowledge/sources/hu-2022-lora.md`: B starts at zero, the alpha / r scaling, and query plus value as the paper's best pair. Read the note (and ideally the paper) before citing it. Library: `peft` (decision 0014).

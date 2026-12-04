@@ -3,7 +3,7 @@ title: "A free rehearsal and review of the Modal app on the laptop caught four b
 tags: [M4, modal, gpu, debugging, cost]
 source: "issue #7; models/whisper_lora/modal_app.py; commits 034c27c and 1b24bf3"
 author: Eric Sunu
-ai-use: "Claude wrote the Modal app, ran the rehearsals, listed what they caught and wrote every sentence as a stand-in so nobody is blocked; Eric rewrites them in his own words and checks each bug against the commits"
+ai-use: "Claude wrote the Modal app, ran the rehearsals and wrote this learning; Eric kept Claude's wording"
 ---
 
 # A free rehearsal and review of the Modal app on the laptop caught four bugs before the paid GPU runs: two crashes, a gap in the logs and a silent fall back to the CPU

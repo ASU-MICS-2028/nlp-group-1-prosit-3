@@ -3,7 +3,7 @@ title: "On the same L40S, LoRA was no faster than full fine-tuning (0.40 seconds
 tags: [M4, whisper, lora, speed, gpu]
 source: "issue #7; eval/results/m4-trial/"
 author: Eric Sunu
-ai-use: "Claude ran the trial, filled in the measured numbers and wrote every sentence as a stand-in so nobody is blocked; Eric rewrites them in his own words and checks each number against eval/results/m4-trial/"
+ai-use: "Claude ran the trial, measured the numbers and wrote this learning; Eric kept Claude's wording"
 ---
 
 # On the same L40S, LoRA was no faster than full fine-tuning (0.40 seconds per step each), and the GPU sat idle about a third of the time
