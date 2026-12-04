@@ -43,20 +43,6 @@ These results support recommending Whisper over CTC models for Ayamra.
 
 ---
 
-## Not part of the report: slide segment (about 1 minute)
-
-**Title:** *The nurse who listened but never wrote: wav2vec2 halves its errors, but Whisper still wins*
-
-**In the deck's analogy (decision 0013):** wav2vec2 is a nurse who has listened to a great deal of speech but never written any of it down.
-- Hand her a blank notebook with new symbols (a new output layer) and she freezes: she writes nothing.
-- Let her keep the notebook she already knows, and after training on our ward she writes about two words in three correctly.
-
-**On the slide:**
-1. A bar chart of WER: zero-shot 0.759, new output layer 1.000 ("wrote nothing"), fine-tuned **0.373**, with a dashed line for Whisper-small zero-shot at 0.350.
-2. One line: "One-batch check: new output layer → stuck; original layer → learns."
-3. A footer: "1.9 GPU hours on a free Kaggle T4. Cost: 0 USD. No digits, no language model."
-
-**Speaker notes:** "Pre-training on speech helps: fine-tuning halved wav2vec2's errors. But it needed the right start: replace its output layer and it never learned to write. Even fine-tuned, it only matches Whisper before any training, which is why we recommend Whisper."
 
 ---
 
