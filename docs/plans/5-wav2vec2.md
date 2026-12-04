@@ -2,7 +2,7 @@
 title: "M2: wav2vec2 fine-tune (CTC)"
 owner: Alice Kare-Acquah
 issue: "#5"
-status: doing
+status: done
 ai-use: Claude drafted this plan from the issue, the wav2vec 2.0 paper (#14), the M3 code and the M1 plan; Alice reviews each step before it runs
 ---
 
@@ -56,8 +56,15 @@ All scored the same way: `uv run python -m common.score` on `common/test_set.csv
 
 ## Done when
 
-- [ ] `eval/results/<run>/predictions.csv` and `run.md` exist for every run you report, and `scores.json` was produced by `uv run python -m common.score`
-- [ ] Learnings written in `learnings/`, one finding per file, including the options that lost
-- [ ] Section B subsection drafted (about half a page; length still pending, decision 0006) and your slide segment added
-- [ ] Every GPU run logged in `docs/gpu-log.md`
+- [x] `eval/results/<run>/predictions.csv` and `run.md` exist for every run you report, and `scores.json` was produced by `uv run python -m common.score`
+- [x] Learnings written in `learnings/`, one finding per file, including the options that lost
+- [x] Section B subsection drafted (about half a page; length still pending, decision 0006) and your slide segment added
+- [x] Every GPU run logged in `docs/gpu-log.md`
 - [ ] Change file in `docs/changes/` and PR merged
+
+## Outcome (4 Dec)
+
+- Zero-shot base-960h: test WER 0.759.
+- Run 1 (base, new letter layer) and run 2 (base-960h, new letter layer) got stuck on the CTC blank plateau.
+- The one-batch check showed the new letter layer was the cause, not fp16 or the learning rate.
+- Run 3 kept base-960h's own letter layer: test WER 0.373. The xls-r-300m alternative was not run.
