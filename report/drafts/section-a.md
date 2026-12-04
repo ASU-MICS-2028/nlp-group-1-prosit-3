@@ -12,7 +12,6 @@ ai-use: Claude drafted the argument and literature review. The three course read
 - **[M1] [M2] [M4]** mark the numbers still to come from Bernard (RNN), Alice (wav2vec2) and Eric (LoRA), on the same 1,000-clip test set.
 - **The recommendation in A.3 is the M3 evidence so far.** The team must agree it as a decision record before anyone submits ([[team-agrees-on-one-recommendation]]).
 - **One joint report** (the lecturer confirmed it on 2026-12-03, decision 0006), so this is the group's Section A.
-- **[PROMPT]** marks the result of the medical-prompt follow-up, still running.
 - **Length:** about 2,000 words, or about 3 ACL pages with the table and references. Trim A.2.2 first if the page limit bites.
 
 ---
@@ -113,7 +112,7 @@ Our four models cover the RNN baseline and the two main pre-trained families. Fo
 - **A transformer or Conformer trained from scratch** would separate architecture from pre-training (A.2.1).
 - **Larger multilingual pre-trained encoders.** XLS-R learned from nearly half a million hours of speech in 128 languages (Babu et al., 2022), and MMS recognises 1,107 languages (Pratap et al., 2024). Hearing more languages may make them more robust to African accents than English-only wav2vec 2.0.
 - **Newer encoder-decoders.** NVIDIA's Canary, a Conformer-based model, beats Whisper on English while trained on an order of magnitude less data (Puvvada et al., 2024). We kept to Whisper-small and tested the larger Whisper only zero-shot, to stay within free GPU time.
-- **Help with clinical words at decoding time.** Whisper can be given a prompt of medical terms. On our fine-tuned model this changed test WER from 0.156 to [PROMPT]. A CTC model could instead use a language model trained on clinical text.
+- **Help with clinical words at decoding time.** Whisper can be given a prompt of medical terms. We tried a generic one on our fine-tuned model, and test WER rose slightly, from 0.156 to 0.160: fine-tuning had already taught the clinical words in AfriSpeech, and the prompt made the model write its own words where the doctor had not said them. A prompt built from one hospital's own drug list remains untested. A CTC model could instead use a language model trained on clinical text.
 
 ## A.3 Our recommendation
 
