@@ -2,7 +2,7 @@
 title: "M2: wav2vec2 fine-tuned with CTC on AfriSpeech-200, test WER 0.373 (zero-shot 0.759)"
 owner: Alice Kare-Acquah
 issue: "#5"
-pr: "#TBD"
+pr: "#30"
 ai-use: Alice and Claude built M2 together. Claude wrote most of the code, ran the later Kaggle runs and drafted the notes and report; Alice ran the first runs, chose what to try, read the code and the paper, listened to clips and checked the numbers
 ---
 
