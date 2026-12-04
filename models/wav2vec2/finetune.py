@@ -38,8 +38,11 @@ MAX_SECONDS = 20  # longer clips risk running out of memory on a 16 GB T4
 VOCAB = ["<pad>", "<unk>", "|", "'"] + list("0123456789abcdefghijklmnopqrstuvwxyz")
 
 
-def make_processor(model_name: str) -> Wav2Vec2Processor:
-    """Our character tokenizer plus the model's own audio settings (how it normalises the waveform)."""
+def make_processor(model_name: str, keep_head: bool = False) -> Wav2Vec2Processor:
+    """Our character tokenizer plus the model's own audio settings (how it normalises the waveform).
+    keep_head: use the model's own tokenizer instead (base-960h: capital letters, apostrophe, space; no digits)."""
+    if keep_head:
+        return Wav2Vec2Processor.from_pretrained(model_name)
     with tempfile.TemporaryDirectory() as d:
         vocab = Path(d) / "vocab.json"
         vocab.write_text(json.dumps({c: i for i, c in enumerate(VOCAB)}))
@@ -47,14 +50,18 @@ def make_processor(model_name: str) -> Wav2Vec2Processor:
     return Wav2Vec2Processor(feature_extractor=Wav2Vec2FeatureExtractor.from_pretrained(model_name), tokenizer=tokenizer)
 
 
-def load_model(model_name: str, processor: Wav2Vec2Processor, device: str) -> Wav2Vec2ForCTC:
-    """The pre-trained model with a new output layer: one score per character in VOCAB."""
+def load_model(model_name: str, processor: Wav2Vec2Processor, device: str, keep_head: bool = False) -> Wav2Vec2ForCTC:
+    """The pre-trained model with a new output layer (one score per character in VOCAB), or with its own layer kept.
+    A new, random layer must first learn to write at all; on AfriSpeech it never left the "blank plateau" (runs 1-2)."""
+    new_head = {} if keep_head else dict(
+        vocab_size=len(VOCAB), pad_token_id=processor.tokenizer.pad_token_id,
+        ignore_mismatched_sizes=True,  # a model already fine-tuned (e.g. base-960h) has a 32-letter layer: replace it
+    )
     model = Wav2Vec2ForCTC.from_pretrained(
         model_name,
-        vocab_size=len(VOCAB), pad_token_id=processor.tokenizer.pad_token_id,
         ctc_loss_reduction="mean", ctc_zero_infinity=True,  # a transcript longer than the audio gives loss 0, not inf
         mask_time_prob=0.05, layerdrop=0.05,  # the paper's guards against overfitting (Appendix B)
-        ignore_mismatched_sizes=True,  # a model already fine-tuned (e.g. base-960h) has a 32-letter layer: replace it
+        **new_head,
     ).to(device)
     model.freeze_feature_encoder()  # the CNN is not trained during fine-tuning (paper §4.3)
     return model
@@ -78,6 +85,8 @@ def clips(split: str, seed: int, limit: int | None = None):
 def make_batch(items, processor, device):
     """Pad the waveforms to the longest one; pad the labels with -100, which the CTC loss ignores."""
     audio, text = zip(*items)
+    if "e" not in processor.tokenizer.get_vocab():  # base-960h's own layer writes capitals
+        text = [t.upper() for t in text]
     inputs = processor(list(audio), sampling_rate=16000, padding=True, return_tensors="pt")
     labels = processor.tokenizer(list(text), padding=True, return_tensors="pt")
     labels = labels.input_ids.masked_fill(labels.attention_mask == 0, -100)
@@ -113,6 +122,7 @@ def main() -> None:
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--eval-clips", type=int, default=200)
     ap.add_argument("--max-hours", type=float, default=None, help="save and stop after this long (resume later)")
+    ap.add_argument("--keep-head", action="store_true", help="keep the model's own letter layer (base-960h: no digits)")
     ap.add_argument("--name", default=None)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
@@ -123,8 +133,8 @@ def main() -> None:
     best_dir, last_dir = Path("checkpoints") / name / "best", Path("checkpoints") / name / "last"
 
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-    processor = make_processor(args.model)
-    model = load_model(args.model, processor, device)
+    processor = make_processor(args.model, args.keep_head)
+    model = load_model(args.model, processor, device, args.keep_head)
 
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
     warm = max(1, args.warmup)
