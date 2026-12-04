@@ -11,11 +11,11 @@ What we found while building, **one finding per file**: what was compared, the n
 | [Fine-tuning whisper-small on the Mac crashed and restarted it, so training runs go to Kaggle](dont-fine-tune-on-the-laptop.md) | [M3, whisper, gpu] | Joseph Etse |
 | [Fully fine-tuning whisper-small on AfriSpeech cuts WER from 0.350 to 0.156, beating the 3× larger turbo zero-shot](fine-tuning-whisper-small-halves-wer.md) | [M3, whisper, fine-tuning] | Joseph Etse |
 | [Telling Whisper the speech is English beats letting it guess, by 11 WER points](force-english-for-accented-speech.md) | [M3, whisper, decoding] | Joseph Etse |
-| [[YOUR WORDS: one sentence: on the same L40S, how did LoRA's speed per step compare with full fine-tuning, and why?]](lora-is-not-faster-when-the-cpu-feeds-the-gpu.md) | [M4, whisper, lora, speed, gpu] | Eric Sunu |
-| [[YOUR WORDS: one sentence: which learning rate suits LoRA on whisper-small, and how far off was the lowest one?]](lora-needs-a-learning-rate-near-1e-3.md) | [M4, whisper, lora, learning-rate] | Eric Sunu |
-| [[YOUR WORDS: one sentence: what dropping LoRA from rank 32 to rank 8 cost in WER, and what it saved]](lora-rank-8-vs-32.md) | [M4, whisper, lora, rank] | Eric Sunu |
-| [[YOUR WORDS: one sentence with the headline: LoRA's test WER against full fine-tuning, and what it trains and saves]](lora-vs-full-fine-tuning.md) | [M4, whisper, lora, fine-tuning, cost] | Eric Sunu |
-| [[YOUR WORDS: one sentence: what a free rehearsal on the laptop caught before the paid Modal runs]](rehearse-a-cloud-run-on-the-laptop-first.md) | [M4, modal, gpu, debugging, cost] | Eric Sunu |
+| [On the same L40S, LoRA was no faster than full fine-tuning (0.40 seconds per step each), and the GPU sat idle about a third of the time](lora-is-not-faster-when-the-cpu-feeds-the-gpu.md) | [M4, whisper, lora, speed, gpu] | Eric Sunu |
+| [LoRA on whisper-small needs a learning rate near 1e-3, 100 times M3's 1e-5; at 1e-4 it was 0.021 dev WER behind after 1,000 steps](lora-needs-a-learning-rate-near-1e-3.md) | [M4, whisper, lora, learning-rate] | Eric Sunu |
+| [Dropping LoRA from rank 32 to rank 8 cost 1.1 WER points (0.174 to 0.185), almost all on clinical speech, and saved no time, money or memory](lora-rank-8-vs-32.md) | [M4, whisper, lora, rank] | Eric Sunu |
+| [LoRA on whisper-small reaches test WER 0.174 against full fine-tuning's 0.156, while training 1.5% of the weights and saving a 14 MB file](lora-vs-full-fine-tuning.md) | [M4, whisper, lora, fine-tuning, cost] | Eric Sunu |
+| [A free rehearsal of the Modal app on the laptop caught four bugs that would each have crashed or wasted a paid GPU run](rehearse-a-cloud-run-on-the-laptop-first.md) | [M4, modal, gpu, debugging, cost] | Eric Sunu |
 | [Some AfriSpeech references contain text the speaker never said (page headers, glued words)](some-references-contain-text-nobody-said.md) | [data, scoring] | Joseph Etse |
 | [Doubling fine-tuning from 4,000 to 8,000 steps gains only 0.4 WER points](training-longer-gains-little.md) | [M3, whisper, fine-tuning] | Joseph Etse |
 | [Speakers dictate punctuation ("comma", "full stop") in a third of the clips, and the references write the marks instead](whisper-writes-spoken-punctuation-as-words.md) | [M3, data, scoring, dictation] | Joseph Etse |

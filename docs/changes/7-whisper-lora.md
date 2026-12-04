@@ -3,7 +3,7 @@ title: "M4: Whisper-small + LoRA on a Modal L40S, rank 32 and rank 8"
 owner: Eric Sunu
 issue: "#7"
 pr: "#24"
-ai-use: "[YOUR WORDS: one line, e.g. what Claude Code did and what you did and checked]"
+ai-use: "Claude Code wrote the code, ran every Modal run and drafted all the text, including stand-ins for the learnings, Section B, the slide and this file; Eric chose the platform, approved each spend, and is rewriting the stand-ins in his own words"
 ---
 
 # M4: Whisper-small + LoRA
@@ -25,9 +25,9 @@ ai-use: "[YOUR WORDS: one line, e.g. what Claude Code did and what you did and c
 
 ## AI use in detail
 
-- **What AI did** (Claude Code): wrote the LoRA wrapper, its test and the Modal app; rehearsed the Modal functions on the Mac; ran every Modal run through the Modal command-line tool; wrote the plan, decisions 0014 and 0015, the run records and GPU-log rows; drafted skeletons for the learnings and Section B with the measured numbers and prompts.
-- **What Eric did himself:** [YOUR WORDS: e.g. chose Modal and the L40S, approved each spend, wrote the learnings, Section B and slide in your own words, ...]
-- **How Eric checked the AI's part:** [YOUR WORDS: e.g. which lines you read and can explain, which numbers you checked against `eval/results/`, what you re-ran]
+- **What AI did** (Claude Code): wrote the LoRA wrapper, its test and the Modal app; rehearsed the Modal functions on the Mac; ran every Modal run through the Modal command-line tool; wrote the plan, decisions 0014 and 0015, the run records and GPU-log rows; drafted the learnings, Section B, the slide and this change file as stand-ins (marked in each file's ai-use line) so the report is not blocked.
+- **What Eric did himself** (stand-in, Eric to confirm): chose to train on a Modal L40S after the Kaggle queue, paid from his own account (decision 0015); agreed the plan's choices (same base model and data as M3, rank 32 as the headline, rank 8 as the comparison); approved each run and its cost before it started; arranged with Joseph to keep the adapters on the team Drive. Still to do: rewrite the learnings, Section B and the slide in his own words.
+- **How Eric checked the AI's part** (stand-in, not yet done): Eric still has to read the code and decisions 0014 and 0015, check the numbers against `eval/results/`, and explain them back. Joseph re-scored the M4 predictions himself and got the same numbers (comment on PR #24).
 
 ## Produced
 

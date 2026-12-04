@@ -67,6 +67,6 @@ Must-do (copy, trial, main run): 2.05 to 3.42 USD. Machine start-up (about a min
 
 - `eval/results/<run>/predictions.csv` and `run.md` exist for every run you report, and `scores.json` was produced by `uv run python -m common.score`
 - Learnings written in `learnings/`, one finding per file, including the options that lost
-- Section B subsection drafted (about half a page; length still pending, decision 0006) and your slide segment added
+- Section B subsection drafted (half a page to a page, decision 0006) and your slide segment added
 - Every GPU run logged in `docs/gpu-log.md`
 - Change file in `docs/changes/` and PR merged
