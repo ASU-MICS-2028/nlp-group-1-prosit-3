@@ -6,6 +6,10 @@ Every result we report, one folder per run: `<run-name>/predictions.csv` (`audio
 
 | Title | model | owner | wer |
 |---|---|---|---|
+| [One-batch overfit check: a new letter layer cannot memorise 8 clips in 200 steps (set-ups A-C)](m2-overfit-check/run.md) | facebook/wav2vec2-base-960h, new 40-symbol letter layer | Alice Kare-Acquah | 1.000 on the batch for A, B and C |
+| [Run 2: wav2vec2-base-960h fine-tuned with a new letter layer: stopped at step 1,500, still blanks](m2-wav2vec2-base-960h-afrispeech/run.md) | facebook/wav2vec2-base-960h, its letter layer replaced by a new 40-symbol one, CTC | Alice Kare-Acquah | 1.000 (dev, 200 clips); not scored on test |
+| [wav2vec2-base-960h zero-shot on the test set (no AfriSpeech training)](m2-wav2vec2-base-960h-zeroshot/run.md) | facebook/wav2vec2-base-960h, as published (fine-tuned on 960 h of LibriSpeech audiobooks) | Alice Kare-Acquah | 0.759 |
+| [Run 1: wav2vec2-base fine-tuned with a new letter layer (5,000 steps): stuck on blanks](m2-wav2vec2-base-afrispeech/run.md) | facebook/wav2vec2-base (pre-trained only), new 40-symbol letter layer, CTC | Alice Kare-Acquah | 1.000 |
 | [Kaggle trial run: 20 training steps, then predict and score the test set](m3-kaggle-smoke/run.md) | openai/whisper-small (20 steps, effectively untrained) | Joseph Etse | 0.341 (not a fine-tuning result) |
 | [Whisper-base zero-shot, temperature fallback](m3-whisper-base-zeroshot-fallback/run.md) | openai/whisper-base | Joseph Etse | 0.464 |
 | [Whisper-large-v3-turbo zero-shot, temperature fallback](m3-whisper-large-v3-turbo-zeroshot-fallback/run.md) | openai/whisper-large-v3-turbo | Joseph Etse | 0.293 |
