@@ -1,0 +1,22 @@
+=== predicting with /kaggle/input/notebooks/josephetse/m3-whisper-small-afrispeech/checkpoints/whisper-small-afrispeech/best on cuda: Tesla T4 (16 GB), commit ec67285, fallback=True, detect=False, prompt=True
+50/1000  46s
+100/1000  93s
+150/1000  169s
+200/1000  233s
+250/1000  279s
+300/1000  320s
+350/1000  363s
+400/1000  405s
+450/1000  451s
+500/1000  496s
+550/1000  552s
+600/1000  598s
+650/1000  646s
+700/1000  690s
+750/1000  732s
+800/1000  775s
+850/1000  827s
+900/1000  871s
+950/1000  910s
+1000/1000  952s
+=== done in 952s on cuda: eval/results/m3-whisper-small-afrispeech-prompt/predictions.csv

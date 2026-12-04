@@ -15,3 +15,4 @@ Every run on the shared GPU account gets one row, added by whoever ran it, in th
 | 2026-12-01 | Eric (run by Claude) | #7 | Modal / NVIDIA L40S | 0.14 | 0.34 | LoRA learning-rate check, 1e-4, 1,000 steps, dev only (`eval/results/m4-lora-lr1e-4/`) |
 | 2026-12-01 | Eric (run by Claude) | #7 | Modal / NVIDIA L40S | 0.83 | 2.04 | LoRA rank 8, 4,000 steps + predict + score (`eval/results/m4-whisper-small-lora-r8/`) |
 | 2026-12-01 | Eric (run by Claude) | #7 | Modal / NVIDIA L40S | 0.80 | 1.92 | LoRA rank 32, 4,000 steps + predict + score (`eval/results/m4-whisper-small-lora-r32/`) |
+| 2026-12-03 | Joseph (run by Claude) | #6 follow-up | Kaggle / Tesla T4 | 0.33 | 0 | Fine-tuned whisper-small (4k) with a medical-vocabulary prompt: predict + score (`eval/results/m3-whisper-small-afrispeech-prompt/`); queued 17.5 h before starting |
