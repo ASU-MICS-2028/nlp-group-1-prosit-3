@@ -1,0 +1,21 @@
+hypotheses starting with prompt text: 0
+empty hypotheses: base 0 prompt 0
+clips whose output changed: 421
+word           ref base prompt   (clips containing the word)
+fever            6    6      7
+hypertension     0    0      1
+diabetes         1    1      1
+mellitus         0    0      0
+malaria          4    4      5
+pneumonia        1    1      2
+tuberculosis     1    1      1
+anaemia          0    0      0
+sepsis           0    0      2
+diagnosis        5    5      7
+prognosis        0    0      1
+pressure        10   13     13
+haemoglobin      0    0      0
+paracetamol      3    3      4
+amoxicillin      0    0      0
+metformin        0    0      0
+ceftriaxone      0    0      0
