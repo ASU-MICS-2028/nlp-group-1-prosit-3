@@ -32,7 +32,8 @@ def transcribe(audio, model, processor, device) -> str:
     inputs = processor(audio, sampling_rate=16000, return_tensors="pt").input_values.to(device)
     with torch.no_grad():
         logits = model(inputs).logits
-    return processor.batch_decode(logits.argmax(dim=-1))[0]
+    text = processor.batch_decode(logits.argmax(dim=-1))[0]
+    return text.replace(processor.tokenizer.unk_token, "")  # "<unk>" marks a symbol the model cannot write (digits): not text
 
 
 def main() -> None:

@@ -28,4 +28,4 @@ The expected text of clip 1 is "be prepared to call a code and institute cardiop
 
 **Reading:** neither half precision (A against B) nor the learning rate (B against C) is the cause. The same loop, run on the laptop with a tiny random model, did leave the plateau after about 175 steps and memorised its batch (WER 0.0). So the loop works, and the new letter layer is what keeps the real model stuck.
 
-**Next:** set-up D keeps base-960h's own trained letter layer. It runs at the start of run 3 (`aliceiris/wav2vec` version 4).
+**Set-up D** (run at the start of run 3, `aliceiris/wav2vec` version 4, commit `07cf6de`, `check-D.log`): fp16, lr 1e-4, keeping base-960h's own trained letter layer. The loss went 0.30 → 0.08, and the model wrote clip 1 exactly: **batch WER 0.056**. So the new layer was the problem.
