@@ -20,7 +20,7 @@ ai-use: "Claude ran the trial, filled in the measured numbers and wrote every se
 
 Memory here is the peak over the trial's 50 to 60 steps; the full LoRA run reached 12,828 MiB.
 
-**Winner and why:** Neither is faster: both took 0.40 seconds per step. The GPU was busy only 62 to 69% of the time. For every step, `clips()` decodes and resamples 16 clips with `librosa` on one CPU core, and `make_batch` turns them into spectrograms, while the GPU waits. Equal step times plus an idle GPU are consistent with the CPU setting the pace, but we did not measure the CPU, so this is not proved. LoRA does save GPU work and memory (11,974 against 17,106 MiB, 30% less), because it keeps no gradients or optimizer state for the frozen weights. But a shorter GPU part cannot shorten the step while the GPU is already waiting for data.
+**Winner and why:** Neither is faster: both took 0.40 seconds per step. The GPU was busy only 62 to 69% of the time. For every step, `clips()` decodes and resamples 16 clips with `librosa` on one CPU core, and `make_batch` turns them into spectrograms, while the GPU waits. Equal step times plus an idle GPU are consistent with the CPU setting the pace, but we did not measure the CPU, so this is not proved. LoRA does save GPU work and memory (11,974 against 17,106 MiB, 30% less), most likely because it keeps no gradients or optimizer state for the frozen weights. But a shorter GPU part cannot shorten the step while the GPU is already waiting for data.
 
 **Limits:** Only 50 and 60 steps were timed. `nvidia-smi` memory includes PyTorch's cache, so it overstates what the model needs. With several CPU workers preparing audio in parallel, the GPU would become the limit and LoRA could pull ahead; we did not test that.
 

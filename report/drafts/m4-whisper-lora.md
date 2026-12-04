@@ -30,12 +30,12 @@ ai-use: "Claude drafted the whole subsection and the slide from the committed ru
 *Table 3: Results on the shared 1,000-clip test set. Every run forces English and uses temperature fallback. Saved size is the file a hospital would store: the whole model for M3, only the adapter for LoRA.*
 
 **What LoRA buys, and what it costs.**
-- **Accuracy:** LoRA rank 32 is 1.9 WER points behind full fine-tuning (0.174 against 0.156), so it keeps 90% of full fine-tuning's gain over zero-shot. The gap is the same on clinical and general speech. Liu et al. (2024) saw a 4.0-point gap on Whisper-large-v2.
+- **Accuracy:** LoRA rank 32 is 1.9 WER points behind full fine-tuning (0.1743 against 0.1557), so it keeps 90% of full fine-tuning's gain over zero-shot (90.4%, from the unrounded scores). The gap is the same on clinical and general speech. Liu et al. (2024) saw a 4.0-point gap on Whisper-large-v2.
 - **Failures:** it fixes Whisper's two typical failures almost as well as M3. Repetition loops fell from 45 clips to 13 (M3: 10), and spoken punctuation (writing the word *comma*) from 347 clips to 10 (M3: 12).
 - **Storage:** the trained file is 14 MB instead of 967 MB. A hospital network could keep one base model and a small adapter for each clinic or specialty.
 - **Memory:** in a short trial on the same GPU, LoRA used 30% less GPU memory (11,974 against 17,106 MiB).
 - **Time:** not faster on our setup. Both methods took 0.40 s per step on the same GPU, which sat idle about a third of the time, consistent with one CPU core preparing the audio. The full rank-32 run took 0.80 GPU hours and cost 1.92 USD.
-- **Rank:** rank 8 trains a quarter of the weights but loses 1.1 more points, almost all on clinical speech (0.238 against 0.218).
+- **Rank:** rank 8 trains a quarter of the weights but loses 1.1 more points, mostly on clinical speech (0.238 against 0.218).
 
 **Limits.** One training run per setting, a 200-clip dev set, and a learning rate chosen at rank 32 on short runs. M3 trained on a different GPU, so we compare speed only through the same-machine trial.
 
@@ -52,7 +52,7 @@ ai-use: "Claude drafted the whole subsection and the slide from the committed ru
 2. Two side-by-side numbers: weights trained 241.7M against 3.5M; saved size 967 MB against 14 MB.
 3. Footer: LoRA rank 32: 0.80 GPU hours and 1.92 USD on one rented L40S. M3: 2.8 hours on a free Kaggle T4.
 
-**Speaker notes:** LoRA keeps Whisper frozen and trains a small add-on, 1.5% of the weights. It recovers 90% of what full fine-tuning gained and fixes the same failures, loops and spoken punctuation. It gives up 1.9 WER points, spread evenly over clinical and general speech. A hospital network would choose it to keep one base model and swap in a 14 MB adapter per clinic, not to train faster: on our setup it was not faster.
+**Speaker notes:** LoRA keeps Whisper frozen and trains a small add-on, 1.5% of the weights. It recovers 90% of what full fine-tuning gained and fixes the same failures, loops and spoken punctuation. It gives up 1.9 WER points (0.1743 against 0.1557), spread evenly over clinical and general speech. A hospital network would choose it to keep one base model and swap in a 14 MB adapter per clinic, not to train faster: on our setup it was not faster.
 
 ---
 

@@ -21,6 +21,6 @@ ai-use: "Claude ran the runs, filled in the measured numbers and wrote every sen
 
 **Winner and why:** 1e-3 went into the 4,000-step runs, but it was not a clear win over 5e-4: at step 1,000 they differ by 0.0003, about one word in the 200 dev clips. The clear finding is the 1e-4 row: it ended 0.021 behind 1e-3 (0.2220 against 0.2008), so a rate that is too low costs real accuracy. At 1e-3, LoRA was about level with M3 at the same step (0.2008 against 0.1995), though M3 was on its longer schedule.
 
-**Limits:** These were 1,000-step runs with their own short schedule, not the 4,000-step one, so the order could change on a longer run. One seed each and only 200 dev clips, so the 5e-4 against 1e-3 difference is noise. The rank 8 run reused the rate chosen at rank 32 without its own check.
+**Limits:** These were 1,000-step runs with their own short schedule, not the 4,000-step one, so the order could change on a longer run. One seed each and only 200 dev clips, so the 5e-4 against 1e-3 difference could be noise. The rank 8 run reused the rate chosen at rank 32 without its own check.
 
 Related: [[lora-vs-full-fine-tuning]], [[lora]]
