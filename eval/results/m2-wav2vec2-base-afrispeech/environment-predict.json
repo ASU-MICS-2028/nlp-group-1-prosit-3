@@ -1,0 +1,11 @@
+{
+  "git_commit": "a0fce1cbf69a6bf3ceded1ca82b157ef5d941e18",
+  "device": "cuda: Tesla T4 (16 GB)",
+  "host": "bc09d47a16f9",
+  "python": "3.13.16",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.24.0",
+  "started": "2026-12-03T05:22:41+00:00",
+  "model": "checkpoints/wav2vec2-base-afrispeech/best",
+  "decoding": "greedy CTC, no language model"
+}

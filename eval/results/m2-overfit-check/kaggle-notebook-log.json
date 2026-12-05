@@ -1,0 +1,152 @@
+[{"stream_name":"stderr","time":6.6340481350000005,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.634093891,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.476389801,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.476420058,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.476426051,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.476430239,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.074463124,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.074493667,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.074499145,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.074503305,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.32509471,"data":"Thu Dec  3 06:05:25 PM UTC 2026\r\n"}
+,{"stream_name":"stdout","time":9.325136771,"data":"Thu Dec  3 18:05:25 2026       \r\n"}
+,{"stream_name":"stdout","time":9.325143371,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":9.325148746,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":9.325154174,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":9.325159753,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":9.325165302,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":9.325170903,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":9.325176499,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":9.375649751,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":9.375672721,"data":"| N/A   58C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":9.37567862,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":9.375683793,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":9.375689182,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":9.37569461,"data":"| N/A   58C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":9.375711818,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":9.375716688,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":9.375722263,"data":"\r\n"}
+,{"stream_name":"stdout","time":9.375728049,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":9.375732254,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":9.375739096,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":9.375744555,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":9.375749932,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":9.375755362,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":9.375760811,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":9.687293626,"data":"Filesystem      Size  Used Avail Use% Mounted on\r\n"}
+,{"stream_name":"stdout","time":9.687318532,"data":"/dev/loop2       20G  124K   20G   1% /kaggle/working\r\n"}
+,{"stream_name":"stdout","time":9.68732298,"data":"overlay         8.0T  5.6T  2.5T  70% /\r\n"}
+,{"stream_name":"stdout","time":15.464852329,"data":"commit 6c751f60fddffbf45729078e8b36441d8896a0d0 M2: one-batch overfit check (fp16 vs fp32, two learning rates) after run 2 also stuck on blanks; notebook CHECK switch skips training\r\n"}
+,{"stream_name":"stdout","time":200.956874846,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\r\n"}
+,{"stream_name":"stdout","time":200.956907729,"data":"ModuleNotFoundError: No module named 'wrapt'\r\n"}
+,{"stream_name":"stdout","time":205.369494657,"data":"cuda True 2.15.0+cu132\r\n"}
+,{"stream_name":"stdout","time":207.202143301,"data":"lrwxrwxrwx  1 root root   24 Dec  3 18:08 m2-smoke -\u003e /kaggle/working/m2-smoke\r\n"}
+,{"stream_name":"stdout","time":207.202168733,"data":"lrwxrwxrwx  1 root root   48 Dec  3 18:08 m2-wav2vec2-base-960h-afrispeech -\u003e /kaggle/working/m2-wav2vec2-base-960h-afrispeech\r\n"}
+,{"stream_name":"stdout","time":207.202174587,"data":"lrwxrwxrwx  1 root root   46 Dec  3 18:08 m2-wav2vec2-base-960h-zeroshot -\u003e /kaggle/working/m2-wav2vec2-base-960h-zeroshot\r\n"}
+,{"stream_name":"stdout","time":207.202179783,"data":"drwxr-xr-x  2 root root 4096 Dec  3 18:05 m2-wav2vec2-base-afrispeech\r\n"}
+,{"stream_name":"stdout","time":207.446104641,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\r\n"}
+,{"stream_name":"stdout","time":207.446129945,"data":"ModuleNotFoundError: No module named 'wrapt'\r\n"}
+,{"stream_name":"stdout","time":218.258906677,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\r\n"}
+,{"stream_name":"stdout","time":241.510386596,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files:  17%|█▋        | 1/6 [00:21\u003c01:45, 21.10s/it]\rFetching 6 files:  33%|███▎      | 2/6 [00:23\u003c00:39,  9.85s/it]\rFetching 6 files: 100%|██████████| 6/6 [00:23\u003c00:00,  3.85s/it]\r\n"}
+,{"stream_name":"stdout","time":243.494537154,"data":"one fixed batch: 8 dev clips, 200 steps each, model facebook/wav2vec2-base-960h\r\n"}
+,{"stream_name":"stdout","time":243.494591671,"data":"=== A fp16 lr 1e-4 (as run 2)\r\n"}
+,{"stream_name":"stdout","time":246.847807285,"data":"\rLoading weights:   0%|          | 0/212 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 212/212 [00:00\u003c00:00, 2823.25it/s]\r\n"}
+,{"stream_name":"stdout","time":246.949581517,"data":"[transformers] \u001b[1mWav2Vec2ForCTC LOAD REPORT\u001b[0m from: facebook/wav2vec2-base-960h\r\n"}
+,{"stream_name":"stdout","time":246.949610573,"data":"Key                        | Status   |                                                                                         \r\n"}
+,{"stream_name":"stdout","time":246.949615187,"data":"---------------------------+----------+-----------------------------------------------------------------------------------------\r\n"}
+,{"stream_name":"stdout","time":246.949618993,"data":"wav2vec2.masked_spec_embed | MISSING  |                                                                                         \r\n"}
+,{"stream_name":"stdout","time":246.949622799,"data":"lm_head.weight             | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32, 768]) vs model:torch.Size([40, 768])\r\n"}
+,{"stream_name":"stdout","time":246.94962633,"data":"lm_head.bias               | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32]) vs model:torch.Size([40])          \r\n"}
+,{"stream_name":"stdout","time":246.949629827,"data":"\r\n"}
+,{"stream_name":"stdout","time":246.949632947,"data":"Notes:\r\n"}
+,{"stream_name":"stdout","time":246.949636182,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\r\n"}
+,{"stream_name":"stdout","time":246.949639877,"data":"- MISMATCH:\tckpt weights were loaded, but they did not match the original empty weight shapes.\r\n"}
+,{"stream_name":"stdout","time":254.091479797,"data":"  step 25  loss 10.503\r\n"}
+,{"stream_name":"stdout","time":260.062293368,"data":"  step 50  loss 7.233\r\n"}
+,{"stream_name":"stdout","time":266.036249332,"data":"  step 75  loss 5.733\r\n"}
+,{"stream_name":"stdout","time":272.061546425,"data":"  step 100  loss 3.351\r\n"}
+,{"stream_name":"stdout","time":278.030145272,"data":"  step 125  loss 3.145\r\n"}
+,{"stream_name":"stdout","time":284.101162621,"data":"  step 150  loss 3.083\r\n"}
+,{"stream_name":"stdout","time":290.274655852,"data":"  step 175  loss 3.010\r\n"}
+,{"stream_name":"stdout","time":296.49828615,"data":"  step 200  loss 3.294\r\n"}
+,{"stream_name":"stdout","time":296.750856343,"data":"  wrote:    ''\r\n"}
+,{"stream_name":"stdout","time":296.750889187,"data":"  expected: 'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'\r\n"}
+,{"stream_name":"stdout","time":296.750905659,"data":"=== A fp16 lr 1e-4 (as run 2): WER on the batch 1.000\r\n"}
+,{"stream_name":"stdout","time":296.750908674,"data":"=== B fp32 lr 1e-4\r\n"}
+,{"stream_name":"stdout","time":297.005924972,"data":"\rLoading weights:   0%|          | 0/212 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 212/212 [00:00\u003c00:00, 2753.03it/s]\r\n"}
+,{"stream_name":"stdout","time":297.107534651,"data":"[transformers] \u001b[1mWav2Vec2ForCTC LOAD REPORT\u001b[0m from: facebook/wav2vec2-base-960h\r\n"}
+,{"stream_name":"stdout","time":297.10758593,"data":"Key                        | Status   |                                                                                         \r\n"}
+,{"stream_name":"stdout","time":297.107594161,"data":"---------------------------+----------+-----------------------------------------------------------------------------------------\r\n"}
+,{"stream_name":"stdout","time":297.10761843,"data":"wav2vec2.masked_spec_embed | MISSING  |                                                                                         \r\n"}
+,{"stream_name":"stdout","time":297.107624031,"data":"lm_head.weight             | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32, 768]) vs model:torch.Size([40, 768])\r\n"}
+,{"stream_name":"stdout","time":297.107628389,"data":"lm_head.bias               | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32]) vs model:torch.Size([40])          \r\n"}
+,{"stream_name":"stdout","time":297.107632477,"data":"\r\n"}
+,{"stream_name":"stdout","time":297.107636353,"data":"Notes:\r\n"}
+,{"stream_name":"stdout","time":297.107641268,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\r\n"}
+,{"stream_name":"stdout","time":297.107646529,"data":"- MISMATCH:\tckpt weights were loaded, but they did not match the original empty weight shapes.\r\n"}
+,{"stream_name":"stdout","time":314.865194296,"data":"  step 25  loss 7.784\r\n"}
+,{"stream_name":"stdout","time":333.372534543,"data":"  step 50  loss 5.777\r\n"}
+,{"stream_name":"stdout","time":352.291021237,"data":"  step 75  loss 5.579\r\n"}
+,{"stream_name":"stdout","time":371.100816155,"data":"  step 100  loss 5.527\r\n"}
+,{"stream_name":"stdout","time":389.003831008,"data":"  step 125  loss 5.753\r\n"}
+,{"stream_name":"stdout","time":407.16451518,"data":"  step 150  loss 5.521\r\n"}
+,{"stream_name":"stdout","time":425.689881585,"data":"  step 175  loss 5.519\r\n"}
+,{"stream_name":"stdout","time":444.386761024,"data":"  step 200  loss 5.514\r\n"}
+,{"stream_name":"stdout","time":444.690830035,"data":"  wrote:    'n'\r\n"}
+,{"stream_name":"stdout","time":444.690862649,"data":"  expected: 'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'\r\n"}
+,{"stream_name":"stdout","time":444.690869223,"data":"=== B fp32 lr 1e-4: WER on the batch 1.000\r\n"}
+,{"stream_name":"stdout","time":444.690874137,"data":"=== C fp32 lr 3e-5\r\n"}
+,{"stream_name":"stdout","time":444.945148472,"data":"\rLoading weights:   0%|          | 0/212 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 212/212 [00:00\u003c00:00, 2838.83it/s]\r\n"}
+,{"stream_name":"stdout","time":445.046916761,"data":"[transformers] \u001b[1mWav2Vec2ForCTC LOAD REPORT\u001b[0m from: facebook/wav2vec2-base-960h\r\n"}
+,{"stream_name":"stdout","time":445.046952054,"data":"Key                        | Status   |                                                                                         \r\n"}
+,{"stream_name":"stdout","time":445.04695888,"data":"---------------------------+----------+-----------------------------------------------------------------------------------------\r\n"}
+,{"stream_name":"stdout","time":445.046964296,"data":"wav2vec2.masked_spec_embed | MISSING  |                                                                                         \r\n"}
+,{"stream_name":"stdout","time":445.046969471,"data":"lm_head.weight             | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32, 768]) vs model:torch.Size([40, 768])\r\n"}
+,{"stream_name":"stdout","time":445.046974399,"data":"lm_head.bias               | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32]) vs model:torch.Size([40])          \r\n"}
+,{"stream_name":"stdout","time":445.046983365,"data":"\r\n"}
+,{"stream_name":"stdout","time":445.046986339,"data":"Notes:\r\n"}
+,{"stream_name":"stdout","time":445.046989267,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\r\n"}
+,{"stream_name":"stdout","time":445.047005479,"data":"- MISMATCH:\tckpt weights were loaded, but they did not match the original empty weight shapes.\r\n"}
+,{"stream_name":"stdout","time":463.557435934,"data":"  step 25  loss 18.532\r\n"}
+,{"stream_name":"stdout","time":482.111807278,"data":"  step 50  loss 10.090\r\n"}
+,{"stream_name":"stdout","time":500.432327193,"data":"  step 75  loss 7.207\r\n"}
+,{"stream_name":"stdout","time":519.087889469,"data":"  step 100  loss 6.181\r\n"}
+,{"stream_name":"stdout","time":537.294864089,"data":"  step 125  loss 5.860\r\n"}
+,{"stream_name":"stdout","time":555.749161937,"data":"  step 150  loss 4.867\r\n"}
+,{"stream_name":"stdout","time":574.255351285,"data":"  step 175  loss 4.467\r\n"}
+,{"stream_name":"stdout","time":592.806109644,"data":"  step 200  loss 4.328\r\n"}
+,{"stream_name":"stdout","time":593.110216741,"data":"  wrote:    'n n n n'\r\n"}
+,{"stream_name":"stdout","time":593.110248572,"data":"  expected: 'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'\r\n"}
+,{"stream_name":"stdout","time":593.110254886,"data":"=== C fp32 lr 3e-5: WER on the batch 1.000\r\n"}
+,{"stream_name":"stdout","time":594.483200998,"data":"training finished: False\n"}
+,{"stream_name":"stdout","time":594.511228168,"data":"/kaggle/working/m2-overfit-check:\r\n"}
+,{"stream_name":"stdout","time":594.511251327,"data":"total 16\r\n"}
+,{"stream_name":"stdout","time":594.511256494,"data":"drwxr-xr-x 2 root root 4096 Dec  3 18:08 .\r\n"}
+,{"stream_name":"stdout","time":594.511261067,"data":"drwxr-xr-x 7 root root 4096 Dec  3 18:08 ..\r\n"}
+,{"stream_name":"stdout","time":594.511266246,"data":"-rw-r--r-- 1 root root 5020 Dec  3 18:15 check.log\r\n"}
+,{"stream_name":"stdout","time":594.511271614,"data":"\r\n"}
+,{"stream_name":"stdout","time":594.51127609,"data":"/kaggle/working/m2-smoke:\r\n"}
+,{"stream_name":"stdout","time":594.511281345,"data":"total 8\r\n"}
+,{"stream_name":"stdout","time":594.51128571,"data":"drwxr-xr-x 2 root root 4096 Dec  3 18:08 .\r\n"}
+,{"stream_name":"stdout","time":594.511290146,"data":"drwxr-xr-x 7 root root 4096 Dec  3 18:08 ..\r\n"}
+,{"stream_name":"stdout","time":594.511294499,"data":"\r\n"}
+,{"stream_name":"stdout","time":594.511298735,"data":"/kaggle/working/m2-wav2vec2-base-960h-afrispeech:\r\n"}
+,{"stream_name":"stdout","time":594.511303128,"data":"total 12\r\n"}
+,{"stream_name":"stdout","time":594.511307359,"data":"drwxr-xr-x 2 root root 4096 Dec  3 18:05 .\r\n"}
+,{"stream_name":"stdout","time":594.511311729,"data":"drwxr-xr-x 7 root root 4096 Dec  3 18:08 ..\r\n"}
+,{"stream_name":"stdout","time":594.511316126,"data":"-rw-r--r-- 1 root root 2232 Dec  3 18:05 machine-20261203T180525.log\r\n"}
+,{"stream_name":"stdout","time":594.51132061,"data":"\r\n"}
+,{"stream_name":"stdout","time":594.511324829,"data":"/kaggle/working/m2-wav2vec2-base-960h-zeroshot:\r\n"}
+,{"stream_name":"stdout","time":594.511329231,"data":"total 8\r\n"}
+,{"stream_name":"stdout","time":594.511333536,"data":"drwxr-xr-x 2 root root 4096 Dec  3 18:08 .\r\n"}
+,{"stream_name":"stdout","time":594.51133813,"data":"drwxr-xr-x 7 root root 4096 Dec  3 18:08 ..\r\n"}
+,{"stream_name":"stdout","time":594.511345868,"data":"tail: cannot open '/kaggle/working/m2-wav2vec2-base-960h-afrispeech/train.log' for reading: No such file or directory\r\n"}
+,{"stream_name":"stderr","time":597.203118283,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":597.203146926,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":597.338316895,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":597.338341448,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":598.077904177,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":598.162626933,"data":"[NbConvertApp] Writing 23936 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":600.753662338,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":601.29237425,"data":"[NbConvertApp] Writing 307148 bytes to __results__.html\n"}
+]

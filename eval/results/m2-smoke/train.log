@@ -1,0 +1,15 @@
+=== session start 2026-12-03T03:11:33+00:00 on cuda: Tesla T4 (16 GB), commit a0fce1c, fresh start
+settings: {'model': 'facebook/wav2vec2-base', 'train_split': 'dev', 'train_files': 1, 'steps': 100, 'batch': 4, 'accumulate': 1, 'lr': 0.0001, 'warmup': 20, 'eval_every': 100, 'eval_clips': 20, 'max_hours': None, 'name': 'smoke', 'seed': 42}
+step 10  loss 20.805  lr 5.50e-05  16s
+step 20  loss 13.132  lr 1.00e-04  19s
+step 30  loss 3.456  lr 8.75e-05  23s
+step 40  loss 3.532  lr 7.50e-05  26s
+step 50  loss 3.399  lr 6.25e-05  29s
+step 60  loss 3.201  lr 5.00e-05  33s
+step 70  loss 3.195  lr 3.75e-05  37s
+step 80  loss 3.282  lr 2.50e-05  40s
+step 90  loss 3.528  lr 1.25e-05  44s
+step 100  dev WER 1.000 on 20 clips
+  saved best to checkpoints/smoke/best
+step 100  loss 3.124  lr 0.00e+00  63s
+=== done: step 100, 66s this session; best dev WER 1.000; checkpoint checkpoints/smoke/best

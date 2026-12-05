@@ -1,0 +1,26 @@
+{
+  "git_commit": "07cf6dea839ca05bdba647b287533bf368e5940e",
+  "device": "cuda: Tesla T4 (16 GB)",
+  "host": "a7c3065a57ea",
+  "python": "3.13.16",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.24.0",
+  "started": "2026-12-04T17:41:44+00:00",
+  "command_args": {
+    "model": "facebook/wav2vec2-base-960h",
+    "train_split": "train",
+    "train_files": null,
+    "steps": 5000,
+    "batch": 8,
+    "accumulate": 2,
+    "lr": 0.0001,
+    "warmup": 500,
+    "eval_every": 500,
+    "eval_clips": 200,
+    "max_hours": 10.0,
+    "keep_head": true,
+    "name": "wav2vec2-base-960h-keephead",
+    "seed": 42
+  },
+  "resumed_from_step": 0
+}
