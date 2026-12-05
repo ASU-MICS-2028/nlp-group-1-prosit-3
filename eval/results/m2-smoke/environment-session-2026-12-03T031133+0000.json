@@ -1,0 +1,25 @@
+{
+  "git_commit": "a0fce1cbf69a6bf3ceded1ca82b157ef5d941e18",
+  "device": "cuda: Tesla T4 (16 GB)",
+  "host": "bc09d47a16f9",
+  "python": "3.13.16",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.24.0",
+  "started": "2026-12-03T03:11:33+00:00",
+  "command_args": {
+    "model": "facebook/wav2vec2-base",
+    "train_split": "dev",
+    "train_files": 1,
+    "steps": 100,
+    "batch": 4,
+    "accumulate": 1,
+    "lr": 0.0001,
+    "warmup": 20,
+    "eval_every": 100,
+    "eval_clips": 20,
+    "max_hours": null,
+    "name": "smoke",
+    "seed": 42
+  },
+  "resumed_from_step": 0
+}

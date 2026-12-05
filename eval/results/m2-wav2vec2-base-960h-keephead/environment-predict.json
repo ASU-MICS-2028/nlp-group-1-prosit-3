@@ -1,0 +1,11 @@
+{
+  "git_commit": "07cf6dea839ca05bdba647b287533bf368e5940e",
+  "device": "cuda: Tesla T4 (16 GB)",
+  "host": "a7c3065a57ea",
+  "python": "3.13.16",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.24.0",
+  "started": "2026-12-04T19:30:53+00:00",
+  "model": "checkpoints/wav2vec2-base-960h-keephead/best",
+  "decoding": "greedy CTC, no language model"
+}

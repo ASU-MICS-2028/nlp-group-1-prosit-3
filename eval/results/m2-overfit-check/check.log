@@ -1,0 +1,74 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:21<01:45, 21.10s/it]Fetching 6 files:  33%|███▎      | 2/6 [00:23<00:39,  9.85s/it]Fetching 6 files: 100%|██████████| 6/6 [00:23<00:00,  3.85s/it]
+one fixed batch: 8 dev clips, 200 steps each, model facebook/wav2vec2-base-960h
+=== A fp16 lr 1e-4 (as run 2)
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 2823.25it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key                        | Status   |                                                                                         
+---------------------------+----------+-----------------------------------------------------------------------------------------
+wav2vec2.masked_spec_embed | MISSING  |                                                                                         
+lm_head.weight             | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32, 768]) vs model:torch.Size([40, 768])
+lm_head.bias               | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32]) vs model:torch.Size([40])          
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  step 25  loss 10.503
+  step 50  loss 7.233
+  step 75  loss 5.733
+  step 100  loss 3.351
+  step 125  loss 3.145
+  step 150  loss 3.083
+  step 175  loss 3.010
+  step 200  loss 3.294
+  wrote:    ''
+  expected: 'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'
+=== A fp16 lr 1e-4 (as run 2): WER on the batch 1.000
+=== B fp32 lr 1e-4
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 2753.03it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key                        | Status   |                                                                                         
+---------------------------+----------+-----------------------------------------------------------------------------------------
+wav2vec2.masked_spec_embed | MISSING  |                                                                                         
+lm_head.weight             | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32, 768]) vs model:torch.Size([40, 768])
+lm_head.bias               | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32]) vs model:torch.Size([40])          
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  step 25  loss 7.784
+  step 50  loss 5.777
+  step 75  loss 5.579
+  step 100  loss 5.527
+  step 125  loss 5.753
+  step 150  loss 5.521
+  step 175  loss 5.519
+  step 200  loss 5.514
+  wrote:    'n'
+  expected: 'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'
+=== B fp32 lr 1e-4: WER on the batch 1.000
+=== C fp32 lr 3e-5
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 2838.83it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key                        | Status   |                                                                                         
+---------------------------+----------+-----------------------------------------------------------------------------------------
+wav2vec2.masked_spec_embed | MISSING  |                                                                                         
+lm_head.weight             | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32, 768]) vs model:torch.Size([40, 768])
+lm_head.bias               | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([32]) vs model:torch.Size([40])          
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  step 25  loss 18.532
+  step 50  loss 10.090
+  step 75  loss 7.207
+  step 100  loss 6.181
+  step 125  loss 5.860
+  step 150  loss 4.867
+  step 175  loss 4.467
+  step 200  loss 4.328
+  wrote:    'n n n n'
+  expected: 'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'
+=== C fp32 lr 3e-5: WER on the batch 1.000
