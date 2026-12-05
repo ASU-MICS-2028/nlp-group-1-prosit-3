@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 8648.94it/s]
+=== session start 2026-12-01T15:09:34+00:00 on cuda: NVIDIA L40S (48 GB), commit 034c27c, fresh start
+settings: {'model': 'openai/whisper-small', 'train_split': 'train', 'train_files': None, 'steps': 50, 'batch': 16, 'accumulate': 1, 'lr': 1e-05, 'warmup': 500, 'eval_every': 500, 'eval_clips': 0, 'max_hours': None, 'name': 'probe-full', 'seed': 42}
+Fetching 28 files:   0%|          | 0/28 [00:00<?, ?it/s]Fetching 28 files: 100%|██████████| 28/28 [00:00<00:00, 1445.15it/s]
+/repo/models/whisper_full/finetune.py:173: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step 10  loss 1.456  lr 2.20e-07  33s
+step 20  loss 1.434  lr 4.20e-07  37s
+step 30  loss 1.392  lr 6.20e-07  41s
+step 40  loss 1.531  lr 8.20e-07  45s
+step 50  loss 1.499  lr 0.00e+00  50s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.66s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.66s/it]
+=== done: step 50, 56s this session; best dev WER inf; checkpoint checkpoints/probe-full/best

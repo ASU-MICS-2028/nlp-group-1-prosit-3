@@ -63,7 +63,7 @@ This document sets up **how the team works**, not the model details. The aims ar
 - Python through `uv`, as in Prosit 1 and 2. Few dependencies; each new one gets a decision record.
 - Dataset: `intronhealth/afrispeech-200` on Hugging Face (accented English, clinical and general domains, about 120 accents).
 - Deadline: not yet set; the course outline's Nov 20 date is out of date.
-- Five members, the same as in Prosit 2: Michael Boadi, Joseph Etse, Alice Kara-Acquah, Bernard Marfo, Eric Sunu.
+- Five members, the same as in Prosit 2: Michael Boadi, Joseph Etse, Alice Kare-Acquah, Bernard Marfo, Eric Sunu.
 
 ## Approaches considered (for splitting the work)
 

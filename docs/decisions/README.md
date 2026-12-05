@@ -19,3 +19,5 @@ Numbered decision records (ADRs). Never edit a decision away: write a new one an
 | [torch and transformers for the transformer models](0011-torch-and-transformers.md) | Accepted | 2026-11-23 |
 | [Train on Kaggle's free T4 GPUs, with logs saved as proof](0012-kaggle-free-gpus.md) | Accepted | 2026-11-23 |
 | [The whole deck uses one analogy, a skilled nurse learning a new ward](0013-deck-analogy-nurse-learning-the-ward.md) | Accepted | 2026-11-25 |
+| [peft for M4's LoRA adapters](0014-peft-for-lora.md) | Accepted | 2026-12-01 |
+| [Train M4 on a Modal L40S, paid from Eric's own account](0015-m4-on-modal-l40s.md) | Accepted | 2026-12-01 |

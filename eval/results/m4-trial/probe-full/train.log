@@ -1,0 +1,8 @@
+=== session start 2026-12-01T15:09:34+00:00 on cuda: NVIDIA L40S (48 GB), commit 034c27c, fresh start
+settings: {'model': 'openai/whisper-small', 'train_split': 'train', 'train_files': None, 'steps': 50, 'batch': 16, 'accumulate': 1, 'lr': 1e-05, 'warmup': 500, 'eval_every': 500, 'eval_clips': 0, 'max_hours': None, 'name': 'probe-full', 'seed': 42}
+step 10  loss 1.456  lr 2.20e-07  33s
+step 20  loss 1.434  lr 4.20e-07  37s
+step 30  loss 1.392  lr 6.20e-07  41s
+step 40  loss 1.531  lr 8.20e-07  45s
+step 50  loss 1.499  lr 0.00e+00  50s
+=== done: step 50, 56s this session; best dev WER inf; checkpoint checkpoints/probe-full/best
