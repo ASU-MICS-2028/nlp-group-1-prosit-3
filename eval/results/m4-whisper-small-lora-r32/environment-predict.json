@@ -1,0 +1,17 @@
+{
+  "git_commit": "1b24bf37188546dd8973bdeda6c3cb6c2e556d04",
+  "device": "cuda: NVIDIA L40S (48 GB)",
+  "host": "modal",
+  "python": "3.13.3",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.24.0",
+  "started": "2026-12-01T16:25:07+00:00",
+  "model": "checkpoints/whisper-small-lora-r32/best",
+  "generate_kwargs": {
+    "language": "en",
+    "task": "transcribe",
+    "temperature": "(0.0, 0.2, 0.4, 0.6, 0.8, 1.0)",
+    "compression_ratio_threshold": "1.35",
+    "logprob_threshold": "-1.0"
+  }
+}
