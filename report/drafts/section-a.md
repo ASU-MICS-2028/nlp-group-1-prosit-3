@@ -9,7 +9,7 @@ ai-use: Claude drafted the argument and literature review. The three course read
 # Section A draft: the scholarly case
 
 **Before this is final:**
-- **[M1] [M2]** mark the numbers still to come from Bernard (RNN) and Alice (wav2vec2), on the same 1,000-clip test set.
+- **[M1]** marks the number still to come from Bernard (RNN), on the same 1,000-clip test set.
 - **The recommendation in A.3 is the M3 evidence so far.** The team must agree it as a decision record before anyone submits ([[team-agrees-on-one-recommendation]]).
 - **One joint report** (the lecturer confirmed it on 2026-12-03, decision 0006), so this is the group's Section A.
 - **Length:** about 2,000 words, or about 3 ACL pages with the table and references. Trim A.2.2 first if the page limit bites.
@@ -89,7 +89,7 @@ Table A1 weighs a BiLSTM-CTC trained from scratch against the pre-trained altern
 
 | Criterion | BiLSTM + CTC from scratch (M1) | wav2vec 2.0 + CTC (M2) | Whisper fine-tuned (M3, M4) |
 |---|---|---|---|
-| Accuracy on our test set (WER) | [M1] | [M2] | 0.156 full fine-tune; 0.174 LoRA (3.5 million weights trained, 1.5% of the model) |
+| Accuracy on our test set (WER) | [M1] | 0.373 fine-tuned (0.759 zero-shot) | 0.156 full fine-tune; 0.174 LoRA (3.5 million weights trained, 1.5% of the model) |
 | Knowledge before seeing our data | None: learns sounds, spelling and accents from 173 h | Sounds, from unlabelled audio | Sounds, language and spelling, from 680,000 h |
 | Clinical vocabulary | Learned only from training sentences; CTC has no built-in language model, so rare drug names are misspelled | Same CTC limitation | The decoder is a language model, which helps with spelling; clinical WER is still 0.200 vs 0.123 for general speech |
 | Training cost | Small model, but recurrence is sequential, so it is slow per hour of audio | Moderate | 2.8 h on one free GPU (full fine-tune); LoRA no faster per step on the same GPU (0.40 s each), but 30% less GPU memory and a 14 MB file instead of 967 MB |
