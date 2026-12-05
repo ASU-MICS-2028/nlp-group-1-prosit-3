@@ -1,0 +1,8 @@
+overall  WER 0.174  CER 0.080  n=1000
+domain   clinical             WER 0.218  CER 0.098  n=500
+domain   general              WER 0.142  CER 0.065  n=500
+accent   hausa                WER 0.180  CER 0.073  n=35
+accent   igbo                 WER 0.180  CER 0.095  n=49
+accent   swahili              WER 0.134  CER 0.055  n=90
+accent   yoruba               WER 0.193  CER 0.084  n=100
+accent   zulu                 WER 0.145  CER 0.073  n=34
