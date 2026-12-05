@@ -2,7 +2,7 @@
 title: Drop the per-PR viva check
 owner: Joseph Etse
 issue: "#31"
-pr: "#TBD"
+pr: "#32"
 ai-use: "Claude removed the two lines at Joseph's request"
 ---
 
