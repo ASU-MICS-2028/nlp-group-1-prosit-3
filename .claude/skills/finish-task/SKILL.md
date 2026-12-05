@@ -22,5 +22,4 @@ description: Use when a member believes their issue is done (e.g. "#4 is finishe
    Write it honestly; the course AI policy depends on it.
 4. **Mark the plan done** (`status: done`). Run `python3 scripts/build_indexes.py` and `uv run pytest -q`. Both must pass. Commit: `Finish #N: <title>`.
 5. **Open the PR:** `git push`, then `gh pr create --fill`. Put `Closes #N` and the change file path in the body, following `.github/pull_request_template.md`.
-   While creating it, ask your member once: "Can you explain every line of this PR without AI (viva)?" Put their answer in the body as one line, `Viva check: yes` or `Viva check: not yet (<which parts>)`. It is a reminder, not a gate: open the PR either way.
 6. **Say what is next:** comment on any issue that was waiting on this one (`gh issue comment M --body "#N is merged: …"`) once it merges.
