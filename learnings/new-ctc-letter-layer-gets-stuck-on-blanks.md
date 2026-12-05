@@ -21,7 +21,7 @@ ai-use: Claude wrote the code, ran the checks and drafted this note from the log
 | Check C: same, fp32, lr 3e-5 | 200 | batch WER 1.000 (writes `n n n n`) |
 | Control: tiny random model on the laptop, fp32, lr 1e-3, 2 noise clips | 600 | left the plateau at about step 175; batch WER 0.0 |
 | **Check D: base-960h keeping its own letter layer, fp16, lr 1e-4** | 200 | **batch WER 0.056**: writes clip 1 exactly |
-| **Run 3: same as D, full training** | 5,000 (1.8 h) | **dev WER 0.406; test WER 0.421, or 0.373 with `<unk>` removed** |
+| **Run 3: same as D, full training** | 5,000 (1.8 h) | **dev WER 0.406; test WER 0.421, or 0.373 with `<unk>` replaced by spaces** |
 
 In every real run, the loss fell fast to about 3 and then stayed flat. This is the CTC **blank plateau** ([[ctc]]): predicting the blank symbol everywhere is the quickest way to lower the loss early on, and the model never got past it.
 

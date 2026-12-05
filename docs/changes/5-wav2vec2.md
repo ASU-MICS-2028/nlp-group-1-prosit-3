@@ -20,7 +20,7 @@ The team now has M2, a pre-trained transformer that writes letter by letter (CTC
 | **Run 3, base-960h fine-tuned, its own letter layer kept** | **0.373** (0.421 before dropping the `<unk>` mark) |
 
 - **Code** (`models/wav2vec2/`):
-  - `predict.py`: greedy CTC on the test set; drops `<unk>`.
+  - `predict.py`: greedy CTC on the test set; replaces `<unk>` with a space.
   - `finetune.py`: CTC fine-tuning, with `--keep-head`, a stuck-run guard, resume and logs as proof.
   - `overfit_check.py`: the one-batch check that found the cause.
   - `kaggle_m2.ipynb`: the Kaggle notebook.

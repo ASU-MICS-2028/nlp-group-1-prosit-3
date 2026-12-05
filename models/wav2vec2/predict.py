@@ -33,7 +33,9 @@ def transcribe(audio, model, processor, device) -> str:
     with torch.no_grad():
         logits = model(inputs).logits
     text = processor.batch_decode(logits.argmax(dim=-1))[0]
-    return text.replace(processor.tokenizer.unk_token, "")  # "<unk>" marks a symbol the model cannot write (digits): not text
+    # "<unk>" marks a symbol the model cannot write (mostly digits): not text. A space, not "",
+    # so "A<unk>B" does not glue two words together; split/join then removes the extra spaces.
+    return " ".join(text.replace(processor.tokenizer.unk_token, " ").split())
 
 
 def main() -> None:

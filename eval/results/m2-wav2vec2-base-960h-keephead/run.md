@@ -3,7 +3,7 @@ title: "Run 3: wav2vec2-base-960h fine-tuned on AfriSpeech, keeping its own lett
 model: facebook/wav2vec2-base-960h, its own 32-symbol letter layer kept, CTC, all Transformer weights fine-tuned
 owner: Alice Kare-Acquah
 issue: "#5"
-wer: "0.421 as decoded; 0.373 with the <unk> marks removed (m2-wav2vec2-base-960h-keephead-nounk)"
+wer: "0.421 as decoded; 0.373 with the <unk> marks replaced by spaces (m2-wav2vec2-base-960h-keephead-nounk)"
 gpu: Kaggle Tesla T4 (16 GB), free
 cost: "0 USD"
 date: 2026-12-04
@@ -33,13 +33,15 @@ The best checkpoint is step 4,500. Dev WER was still falling slowly, so more ste
 
 ## Results on the 1,000-clip test set
 
-The model writes `<unk>` where it hears something it cannot spell, mostly digits (320 of the 1,000 predictions contain it). The scorer keeps the letters `unk` as a word, so each mark counts as an error. `<unk>` is not text, so the second row removes it: `sed 's/<unk>//g' predictions.csv`, scored with the same `common.score` (folder `m2-wav2vec2-base-960h-keephead-nounk/`). `predict.py` now drops it too.
+The model writes `<unk>` where it hears something it cannot spell, mostly digits (320 of the 1,000 predictions contain it). The scorer keeps the letters `unk` as a word, so each mark counts as an error. `<unk>` is not text, so the second row removes it: `sed 's/<unk>/ /g' predictions.csv` (a space, so that `A<unk>B` does not become one word), scored with the same `common.score` (folder `m2-wav2vec2-base-960h-keephead-nounk/`).
+
+**Reproducing:** `predict.py` was changed after this run and now replaces `<unk>` with a space itself. Re-running it on this checkpoint therefore gives the `-nounk` predictions, not this folder's `predictions.csv`, which keeps the raw output with `<unk>`.
 
 | | WER | CER | Clinical | General | Hausa | Igbo | Swahili | Yoruba | Zulu |
 |---|---|---|---|---|---|---|---|---|---|
 | Zero-shot base-960h (`m2-wav2vec2-base-960h-zeroshot`) | 0.759 | 0.412 | 0.857 | 0.688 | 0.733 | 0.822 | 0.599 | 0.760 | 0.603 |
 | Run 3, as decoded (`scores.json`) | 0.421 | 0.185 | 0.484 | 0.375 | 0.399 | 0.461 | 0.362 | 0.418 | 0.424 |
-| **Run 3, `<unk>` removed** | **0.373** | **0.157** | **0.412** | **0.345** | 0.349 | 0.405 | 0.323 | 0.371 | 0.382 |
+| **Run 3, `<unk>` replaced by spaces** | **0.373** | **0.157** | **0.412** | **0.345** | 0.349 | 0.407 | 0.323 | 0.371 | 0.382 |
 
 Limits:
 - The `<unk>` fix was found by looking at the test predictions, not on dev. It changes no model weights or settings, only drops a symbol that is not a word.

@@ -14,7 +14,7 @@ ai-use: Claude wrote the smoke test and drafted this note from the logs; Alice r
 
 | Rule | What the smoke test showed | Verdict |
 |---|---|---|
-| The loss must fall by 30% (the rule we used) | loss 12.46 → 3.31 | pass |
+| The loss must fall by 30% (the rule we used) | loss 12.46 → 3.31 (average of the first three and of the last three logged losses; single values 20.81 → 3.12, `m2-smoke/train_log.csv`) | pass |
 | The model must write real words (dev WER below 1.000) | dev WER 1.000 on 20 clips | **fail** |
 
 The run that followed used 2.2 GPU hours and ended at WER 1.000 (`eval/results/m2-wav2vec2-base-afrispeech/`).

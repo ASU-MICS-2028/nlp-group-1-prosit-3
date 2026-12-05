@@ -29,4 +29,4 @@ ai-use: Claude wrote finetune.py and the notebook, downloaded the outputs with t
 
 This is the CTC "blank plateau": the cheapest way to lower the loss early is to predict the blank symbol almost everywhere, and the model never left it.
 
-The smoke test before the run passed (loss 12.46 → 3.31 in 100 steps), because it only checked that the loss fell. See `m2-smoke/`.
+The smoke test before the run passed because it only checked that the loss fell: the average of the first three logged losses was 12.46 and of the last three 3.31, in 100 steps (single values 20.81 at step 10 → 3.12 at step 100). The averages are what the notebook printed (`kaggle-run1-with-outputs.ipynb`, cell 5); the single values are in `m2-smoke/train_log.csv`.
