@@ -7,6 +7,7 @@ One file per merged PR: what changed, who was in charge, the issue, and **how AI
 | Title | owner | issue | ai-use |
 |---|---|---|---|
 | [Repo setup - guards, generated indexes, workflow templates, skills, decisions 0001-0008](1-repo-setup.md) | Joseph Etse | #1 | Claude Code wrote the scaffold, scripts, templates and skills from Joseph's design; Joseph reviewed them |
+| [Reading note on wav2vec 2.0 (Baevski et al., 2020), with three concept notes](14-wav2vec2-reading-note.md) | Alice Kare-Acquah | #14 | Claude drafted the source note and three atomic notes from the paper; Alice read the paper alongside, checked the notes and fixed details |
 | [Reading note on Liu et al. 2024 (Whisper fine-tuning strategies for low-resource ASR)](15-liu-reading-note.md) | Joseph Etse | #15 | Claude Code downloaded the paper and drafted the three notes from the PDF and Joseph's summary; Joseph read the paper and the notes |
 | [Reading note on Ghimire et al. 2024 (PEFT for low-resource ASR)](16-ghimire-reading-note.md) | Eric Sunu | #16 | Claude Code downloaded the paper, drafted the note and checked its numbers; Eric read the paper, checked the numbers against Table 1 and Section 4, and rewrote the note in his own words |
 | [Knowledge folder - lectures 1-12, prosits, course, 61 atomic notes](2-knowledge-folder.md) | Joseph Etse | #2 | Claude Code summarised lectures 9-12 from the transcripts and wrote the atomic notes; Joseph reviewed samples. Lectures 1-8 were carried over from Prosit 2 |

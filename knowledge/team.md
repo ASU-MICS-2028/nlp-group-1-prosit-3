@@ -11,7 +11,7 @@ ai-use: none
 | Person | GitHub | Slot |
 |---|---|---|
 | Bernard Marfo | `adjeibernardmarfo` | M1: RNN baseline (BiLSTM + CTC) |
-| Alice Kara-Acquah | `thealiceiris` | M2: wav2vec2 fine-tune |
+| Alice Kare-Acquah | `thealiceiris` | M2: wav2vec2 fine-tune |
 | Joseph Etse | `josetseph` | M3: Whisper zero-shot + full fine-tune; also setup and S0 (test set and scorer) |
 | Eric Sunu | `ElikplimSunu` | M4: Whisper + LoRA |
 | Michael Boadi | `1realMicheal` | M5: demo, error analysis, report assembly, slides |
