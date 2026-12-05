@@ -26,7 +26,7 @@ With only **10 minutes** of transcribed speech (plus a language model) it reache
 Two sizes: **Base**, 12 blocks, width 768, **95M** parameters; **Large**, 24 blocks, width 1,024, **317M** parameters.
 
 ## Stage 1: Pre-training, with no labels (§3.1–3.2, §4.2)
-1. **Mask** about **49%** of the CNN vectors, in spans of 10 steps (about 300 ms).
+1. **Mask** about **49%** of the CNN vectors. Each masked span starts as 10 steps (M = 10, about 200 ms); because spans overlap, the masked stretches average about 15 steps (about 300 ms).
 2. For each masked step, the Transformer must pick the **true sound code** out of the true one plus **100 decoys** taken from other masked steps of the same clip. This is the **contrastive loss**.
 3. A small **diversity loss** (weight 0.1) pushes the model to use all its codes.
 4. **Data:** 960 h of LibriSpeech audio (LS-960) or 53.2k h of LibriVox audio (LV-60k), transcripts thrown away.
@@ -34,7 +34,7 @@ Two sizes: **Base**, 12 blocks, width 768, **95M** parameters; **Large**, 24 blo
 
 ## Stage 2: Fine-tuning, with labels (§3.3, §4.3, Appendix B)
 - Add one **randomly initialised linear layer** that outputs characters (29 tokens plus a word boundary). Train with **CTC**.
-- The **CNN stays frozen**. For the first 10k updates only the output layer trains, then the Transformer too.
+- The **CNN stays frozen**; the paper does not say why. For the first 10k updates only the output layer trains, then the Transformer too.
 - Adam, learning rate 2e-5 or 3e-5 (1e-4 for Base on 960 h). Warm up for 10% of updates, hold for 40%, decay linearly for the rest.
 - SpecAugment-style **masking of time steps and channels** during fine-tuning, plus LayerDrop, both to delay overfitting.
 - Updates (Table 6): from 12k (10 min) to 320k (960 h).
@@ -54,6 +54,8 @@ Two sizes: **Base**, 12 blocks, width 768, **95M** parameters; **Large**, 24 blo
 
 **Base model** (pre-trained on LS-960), the size we can afford, without an LM (Table 9): 46.9 / 50.9 at 10 min, 24.5 / 29.7 at 1 h, 11.1 / 17.6 at 10 h, 6.1 / 13.3 at 100 h.
 
+**Base fine-tuned on all 960 h, without an LM** (Table 10): **3.4 / 8.5**. This is the published `wav2vec2-base-960h` checkpoint that M2 starts from.
+
 **Key comparisons:**
 - **100 h labelled:** previous best (noisy student) 4.2 / 8.6, against 2.3 / 5.0 for Large pre-trained on LS-960, a like-for-like setup. That is a 45% / 42% relative cut.
 - **1 h labelled** (Large, LS-960) scores 3.9 / 7.6, still better than that 100-hour system.
@@ -70,12 +72,12 @@ Two sizes: **Base**, 12 blocks, width 768, **95M** parameters; **Large**, 24 blo
 ## Limits (ours, reading it)
 - **Clean audiobooks only:** LibriSpeech is read American and British English. No accented, clinical or noisy hospital speech.
 - **English-only pre-training:** the model has never heard African-accented English before fine-tuning.
-- **The headline numbers need an LM:** without one, small-data results are 5–10 times worse (Table 9).
+- **The headline numbers need an LM:** without one, results are 5–10 times worse at 10 min and 1 h of labels, but the gap shrinks as labels grow: 2.4 times at 10 h and 1.5 times at 100 h (Large, test-clean, Tables 1 and 9).
 - **Settings chosen on dev-other**, which is fair, but the compute (8–24 V100s for fine-tuning) is far beyond ours.
 
 ## What it means for us
-- **M2 (Alice):** this paper is the M2 recipe. Download a pre-trained checkpoint, which we can't pre-train ourselves. Freeze the CNN, add a character layer, and fine-tune with CTC. **Base** (95M) fits a Kaggle T4; Large (317M) may not.
-- **Expect no-LM numbers:** M2 will most likely decode greedily without an LM. Use Table 9, not Table 1, as the guide, and expect AfriSpeech to be harder than LibriSpeech.
+- **M2 (Alice):** this paper is the M2 recipe. M2 starts from `wav2vec2-base-960h`, the Base model already fine-tuned with CTC on all 960 h of LibriSpeech, so it **keeps that letter layer** instead of adding a new one: M2's run 2 showed that a new layer stalls on blanks. Freeze the CNN and fine-tune with CTC. **Base** (95M) fits a Kaggle T4; Large (317M) may not.
+- **Expect no-LM numbers:** M2 will most likely decode greedily without an LM. Use Table 10 (BASE, LS-960 labelled, no LM: 3.4 / 8.5) as the guide, not Table 1, and expect AfriSpeech to be harder than LibriSpeech.
 - **Options to compare in #5:** Base against Large, and an English-only checkpoint against a multilingual one. The multilingual XLS-R comes from a later paper, not this one.
 - **M1 against M2:** both use CTC, so the comparison isolates what **pre-training plus a Transformer** adds over a BiLSTM trained from scratch.
 - **Section A:** with [[fine-tuning-whisper-small-halves-wer]] and the Liu et al. note, this is evidence that pre-trained models adapt with hours, not thousands of hours, of labels.
