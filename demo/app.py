@@ -275,6 +275,9 @@ def main() -> None:
     import gradio as gr
 
     fns, hardware = load_models()
+    import numpy as np
+    for fn in fns.values():  # warm-up: the first Whisper call on CPU is several times slower than the rest
+        fn(np.zeros(16000, dtype=np.float32))
     build_ui(fns, hardware).queue().launch(
         server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)),
         share=os.environ.get("SHARE") == "1",  # https gradio.live link: phone browsers only allow the mic over https
