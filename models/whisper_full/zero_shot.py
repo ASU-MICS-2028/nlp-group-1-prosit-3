@@ -98,7 +98,10 @@ def main() -> None:
     turn MEDICAL_PROMPT into prompt token ids; record the environment and settings; transcribe each clip and write
     one row per clip (prompt text removed), logging progress every 50 clips.
     """
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = []  # the command-line words that are not --options
+    for a in sys.argv[1:]:
+        if not a.startswith("--"):
+            args.append(a)
     name = args[0] if args else "openai/whisper-small"
     fallback = "--fallback" in sys.argv
     detect = "--detect" in sys.argv

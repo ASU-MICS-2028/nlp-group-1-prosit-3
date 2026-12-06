@@ -33,16 +33,21 @@ def count(predictions_csv: str) -> tuple[int, int]:
         spoken punctuation word (PUNCT) that the reference does not. Both texts are normalised as the scorer does.
     """
     refs = {r["audio_id"]: normalize(r["transcript"]) for r in load_test_set()}
-    loops = punct = 0
+    loops = 0
+    punct = 0
     with open(predictions_csv, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            ref, hyp = refs[row["audio_id"]], normalize(row["hypothesis"])
-            loops += bool(ref) and jiwer.wer(ref, hyp) > 1
-            punct += bool(PUNCT.search(hyp)) and not PUNCT.search(ref)
+            ref = refs[row["audio_id"]]
+            hyp = normalize(row["hypothesis"])
+            if ref and jiwer.wer(ref, hyp) > 1:  # an empty reference is skipped
+                loops += 1
+            if PUNCT.search(hyp) and not PUNCT.search(ref):
+                punct += 1
     return loops, punct
 
 
 if __name__ == "__main__":
     print("predictions,clips_wer_over_1,spoken_punctuation_not_in_reference")
     for path in sys.argv[1:]:
-        print(path, *count(path), sep=",")
+        loops, punct = count(path)
+        print(path, loops, punct, sep=",")

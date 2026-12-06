@@ -114,7 +114,9 @@ def clips(split: str, seed: int, limit: int | None = None):
         for f in files:
             batch = []
             for part in pq.ParquetFile(f).iter_batches(batch_size=64, columns=["audio", "transcript", "duration"]):
-                batch += [r for r in part.to_pylist() if r["duration"] <= MAX_SECONDS and r["transcript"].strip()]
+                for r in part.to_pylist():
+                    if r["duration"] <= MAX_SECONDS and r["transcript"].strip():  # skip long clips and empty transcripts
+                        batch.append(r)
             rng.shuffle(batch)
             for r in batch:
                 audio, _ = librosa.load(io.BytesIO(r["audio"]["bytes"]), sr=16000, mono=True)
