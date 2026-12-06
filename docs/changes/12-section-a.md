@@ -2,7 +2,7 @@
 title: "Section A draft: the case against RNNs and for fine-tuned Whisper"
 owner: Joseph Etse
 issue: "#12"
-pr: "#TBD"
+pr: "#33"
 ai-use: "Claude drafted Section A, found and checked every reference, and filled the model numbers; Joseph chose the argument, asked for the additions and reviewed the draft, and the group will review and rewrite it once all results are in"
 ---
 
