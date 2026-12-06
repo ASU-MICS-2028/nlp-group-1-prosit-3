@@ -78,7 +78,12 @@ def main() -> None:
     which = sys.argv[3] if len(sys.argv) > 3 else "ABCD"
     device = "cuda" if torch.cuda.is_available() else "cpu"
     data = clips("dev", seed=0)
-    items = [a for a in (next(data) for _ in range(30)) if len(a[0]) <= 10 * 16000][:8]
+    items = []
+    for _ in range(30):  # draw 30 dev clips
+        audio, text = next(data)
+        if len(audio) <= 10 * 16000:  # keep clips of 10 s or less (16,000 samples a second)
+            items.append((audio, text))
+    items = items[:8]  # the first 8 kept
     print(f"one fixed batch: {len(items)} dev clips, {steps} steps each, model {model_name}")
     for name, fp16, lr, keep_head in SETUPS:
         if name[0] in which:
