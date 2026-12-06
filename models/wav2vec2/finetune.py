@@ -162,7 +162,7 @@ def make_batch(items, processor, device):
           is never learned as text.
     With --keep-head the tokenizer has capital letters only (no "e" in its vocabulary), so the text is upper-cased.
     """
-    audio, text = zip(*items)
+    audio, text = zip(*items)  # items is a list of (audio, text) pairs: this splits it into all audios and all texts
     if "e" not in processor.tokenizer.get_vocab():
         text = [t.upper() for t in text]
     inputs = processor(list(audio), sampling_rate=16000, padding=True, return_tensors="pt")
@@ -257,7 +257,9 @@ def main() -> None:
     scaler = torch.amp.GradScaler(enabled=use_amp)
     done, best = load_state(last_dir, model, opt, sched, scaler)
 
-    env = environment() | {"command_args": vars(args), "resumed_from_step": done}
+    env = environment()  # machine, library versions, git commit, start time
+    env["command_args"] = vars(args)
+    env["resumed_from_step"] = done
     save_json(results / f"environment-session-{env['started'].replace(':', '')}.json", env)
     log(f"=== session start {env['started']} on {env['device']}, commit {env['git_commit'][:7]}, "
         + (f"resuming from step {done} (best dev WER {best:.3f})" if done else "fresh start"))

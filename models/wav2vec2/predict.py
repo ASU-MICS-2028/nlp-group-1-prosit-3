@@ -84,7 +84,9 @@ def main() -> None:
 
     out = run_dir(name)
     log = RunLog(out / "predict.log")
-    env = environment() | {"model": name, "decoding": "greedy CTC, no language model"}
+    env = environment()  # machine, library versions, git commit, start time
+    env["model"] = name
+    env["decoding"] = "greedy CTC, no language model"
     save_json(out / "environment-predict.json", env)
     log(f"=== predicting with {name} on {env['device']}, commit {env['git_commit'][:7]}")
 
