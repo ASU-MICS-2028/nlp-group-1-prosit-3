@@ -116,7 +116,7 @@ Our four models cover the RNN baseline and the two main pre-trained families. Fo
 
 ## A.3 Our recommendation
 
-We would not build Ayamra's system as an RNN trained from scratch. We recommend fine-tuning a pre-trained transformer, Whisper-small, on AfriSpeech-200, with English output forced. [Final wording after the team agrees; update if M2 or M4 beats M3.]
+We would not build Ayamra's system as an RNN trained from scratch. We recommend fine-tuning a pre-trained transformer, Whisper-small, on AfriSpeech-200, with English output forced.
 
 **Why:**
 1. **Accuracy.** On the same 1,000 test clips, fine-tuned Whisper-small reaches a WER of 0.156, against 0.496 for the BiLSTM-CTC baseline, which is 3.2 times as many errors. Even zero-shot Whisper-small (0.350) beats the trained RNN. Fine-tuned Whisper-small also beats every zero-shot model, including one 3.3 times larger (0.293).
