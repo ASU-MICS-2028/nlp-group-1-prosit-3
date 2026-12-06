@@ -50,7 +50,11 @@ def overfit(model_name, items, fp16, lr, keep_head, steps, device):
     model = load_model(model_name, processor, device, keep_head)
     model.train()
     x, mask, labels = make_batch(items, processor, device)
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
+    trainable = []  # only the weights that are not frozen
+    for p in model.parameters():
+        if p.requires_grad:
+            trainable.append(p)
+    opt = torch.optim.AdamW(trainable, lr=lr)
     scaler = torch.amp.GradScaler(enabled=fp16)
     for step in range(1, steps + 1):
         with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=fp16):

@@ -134,7 +134,11 @@ def clips(split: str, seed: int, limit: int | None = None):
         rng.shuffle(files)
         for f in files:
             rows = pq.read_table(f, columns=["audio", "transcript", "duration"]).to_pylist()
-            rows = [r for r in rows if r["duration"] <= MAX_SECONDS and normalize(r["transcript"])]
+            kept = []
+            for r in rows:
+                if r["duration"] <= MAX_SECONDS and normalize(r["transcript"]):  # skip long clips and empty transcripts
+                    kept.append(r)
+            rows = kept
             rng.shuffle(rows)
             for r in rows:
                 audio, _ = librosa.load(io.BytesIO(r["audio"]["bytes"]), sr=16000, mono=True)
@@ -235,7 +239,11 @@ def main() -> None:
     processor = make_processor(args.model, args.keep_head)
     model = load_model(args.model, processor, device, args.keep_head)
 
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    trainable = []  # only the weights that are not frozen
+    for p in model.parameters():
+        if p.requires_grad:
+            trainable.append(p)
+    opt = torch.optim.AdamW(trainable, lr=args.lr)
     warm = max(1, args.warmup)  # at least 1, so the warm-up never divides by zero
 
     def lr_factor(step: int) -> float:
