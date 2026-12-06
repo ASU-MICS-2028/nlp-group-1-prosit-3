@@ -98,20 +98,35 @@ def main() -> None:
     turn MEDICAL_PROMPT into prompt token ids; record the environment and settings; transcribe each clip and write
     one row per clip (prompt text removed), logging progress every 50 clips.
     """
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = []  # the command-line words that are not --options
+    for a in sys.argv[1:]:
+        if not a.startswith("--"):
+            args.append(a)
     name = args[0] if args else "openai/whisper-small"
     fallback = "--fallback" in sys.argv
     detect = "--detect" in sys.argv
     prompt = "--prompt" in sys.argv
     gen = generate_kwargs(fallback, detect)
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"  # NVIDIA GPU
+    elif torch.backends.mps.is_available():
+        device = "mps"  # Apple GPU
+    else:
+        device = "cpu"
     asr = pipeline("automatic-speech-recognition", model=name, device=device, chunk_length_s=30)
     if prompt:
         gen["prompt_ids"] = asr.tokenizer.get_prompt_ids(MEDICAL_PROMPT, return_tensors="pt").to(device)
     out = run_dir(name, fallback, detect, prompt)
     log = RunLog(out / "predict.log")
-    env = environment() | {"model": name, "generate_kwargs": {k: str(v) for k, v in gen.items()},
-                           "prompt": MEDICAL_PROMPT if prompt else None}
+    env = environment()  # machine, library versions, git commit, start time
+    env["model"] = name
+    env["generate_kwargs"] = {}
+    for k, v in gen.items():
+        env["generate_kwargs"][k] = str(v)  # as text, so every setting can be saved as JSON
+    if prompt:
+        env["prompt"] = MEDICAL_PROMPT
+    else:
+        env["prompt"] = None
     save_json(out / "environment-predict.json", env)
     log(f"=== predicting with {name} on {env['device']}, commit {env['git_commit'][:7]}, fallback={fallback}, detect={detect}, prompt={prompt}")
 

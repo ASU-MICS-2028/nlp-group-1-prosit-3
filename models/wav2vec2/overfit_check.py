@@ -50,7 +50,11 @@ def overfit(model_name, items, fp16, lr, keep_head, steps, device):
     model = load_model(model_name, processor, device, keep_head)
     model.train()
     x, mask, labels = make_batch(items, processor, device)
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
+    trainable = []  # only the weights that are not frozen
+    for p in model.parameters():
+        if p.requires_grad:
+            trainable.append(p)
+    opt = torch.optim.AdamW(trainable, lr=lr)
     scaler = torch.amp.GradScaler(enabled=fp16)
     for step in range(1, steps + 1):
         with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=fp16):
@@ -78,7 +82,12 @@ def main() -> None:
     which = sys.argv[3] if len(sys.argv) > 3 else "ABCD"
     device = "cuda" if torch.cuda.is_available() else "cpu"
     data = clips("dev", seed=0)
-    items = [a for a in (next(data) for _ in range(30)) if len(a[0]) <= 10 * 16000][:8]
+    items = []
+    for _ in range(30):  # draw 30 dev clips
+        audio, text = next(data)
+        if len(audio) <= 10 * 16000:  # keep clips of 10 s or less (16,000 samples a second)
+            items.append((audio, text))
+    items = items[:8]  # the first 8 kept
     print(f"one fixed batch: {len(items)} dev clips, {steps} steps each, model {model_name}")
     for name, fp16, lr, keep_head in SETUPS:
         if name[0] in which:

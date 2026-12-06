@@ -7,7 +7,7 @@ How it is run (from the repo root):
     # the recorded runs go through Modal (models/whisper_lora/modal_app.py), which calls e.g.
     python -m models.whisper_lora.finetune --model openai/whisper-small --batch 16 --accumulate 1 --name whisper-small-lora-r32 --lr 1e-3
 
-LoRA (Low-Rank Adaptation, Hu et al. 2021). A weight grid W (d x d) in an attention layer is kept frozen; beside it
+LoRA (Low-Rank Adaptation, Hu et al. 2022). A weight grid W (d x d) in an attention layer is kept frozen; beside it
 sit two small trainable matrices, A (r x d) and B (d x r), and the layer computes W x + (alpha / r) * B A x. The rank
 r (--rank) is much smaller than d (32 against 768 in whisper-small), so the update B A has far fewer numbers than W.
 alpha (--alpha) scales the update; alpha = 2r here, so the scale is 2. B starts at zero, so before training the
@@ -57,7 +57,12 @@ def main() -> None:
     ap.add_argument("--alpha", type=int, default=64)
     ap.add_argument("--targets", default="q_proj,v_proj", help="which weight grids get LoRA (Liu et al. 2024: query and value)")
     args, m3_args = ap.parse_known_args()
-    m3.main(m3_args, wrap_model=lambda model: add_lora(model, args.rank, args.alpha, args.targets.split(",")))
+
+    def wrap(model):
+        """Freeze the loaded Whisper and add LoRA adapters with this run's rank, alpha and target layers."""
+        return add_lora(model, args.rank, args.alpha, args.targets.split(","))
+
+    m3.main(m3_args, wrap_model=wrap)
 
 
 if __name__ == "__main__":

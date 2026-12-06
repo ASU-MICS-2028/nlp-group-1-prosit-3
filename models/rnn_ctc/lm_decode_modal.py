@@ -117,12 +117,21 @@ def experiment() -> dict:
         for f in train_files:
             with fs.open(f) as fh:
                 column = pq.read_table(fh, columns=["transcript"]).column(0).to_pylist()
-                train_text += [normalize(t) for t in column if t]
+                for t in column:
+                    if t:  # skip missing transcripts
+                        train_text.append(normalize(t))
         cached.write_text("\n".join(train_text) + "\n")
-    train_text = [t for t in train_text if t]
+    kept = []
+    for t in train_text:
+        if t:  # drop sentences that are empty after normalize
+            kept.append(t)
+    train_text = kept
     test_rows = load_test_set()
     train_set = set(train_text)
-    overlap = sum(normalize(r["transcript"]) in train_set for r in test_rows)
+    overlap = 0  # test sentences that appear word for word in the train text
+    for r in test_rows:
+        if normalize(r["transcript"]) in train_set:
+            overlap += 1
     log(f"LM text: {len(train_text)} train sentences from {len(train_files)} files; "
         f"{overlap}/{len(test_rows)} test sentences appear verbatim in train text")
     # lmplz: modified Kneser-Ney 4-gram; --discount_fallback copes with the small corpus.
@@ -131,7 +140,11 @@ def experiment() -> dict:
                        shell=True, check=True, stderr=err)
     # No build_binary: its msync fails in Modal's sandbox, and the model is small enough to load as ARPA.
     lm_path = "/tmp/lm4.arpa"
-    unigrams = sorted({w for t in train_text for w in t.split()})
+    words = set()
+    for t in train_text:
+        for w in t.split():
+            words.add(w)
+    unigrams = sorted(words)  # every distinct word, in alphabetical order
     log(f"4-gram built, {len(unigrams)} word types")
 
     # 2. One GPU pass: CTC log-probs (for beam search later) and the greedy text, for dev and test.
@@ -149,14 +162,17 @@ def experiment() -> dict:
         for row in pq.read_table(f, columns=["audio", "transcript"]).to_pylist():
             ref = normalize(row["transcript"] or "")
             if ref:
-                dev.append((ref, *run(decode_audio_bytes(row["audio"]["bytes"]))))
+                log_probs, greedy = run(decode_audio_bytes(row["audio"]["bytes"]))
+                dev.append((ref, log_probs, greedy))
             if len(dev) >= N_DEV:
                 break
         if len(dev) >= N_DEV:
             break
     paths = fetch_test_audio(Path("/tmp/test-audio"))
-    # (audio_id, reference, log-probs, greedy text)
-    test = [(r["audio_id"], normalize(r["transcript"]), *run(load_audio(paths[r["audio_id"]]))) for r in test_rows]
+    test = []  # (audio_id, reference, log-probs, greedy text)
+    for r in test_rows:
+        log_probs, greedy = run(load_audio(paths[r["audio_id"]]))
+        test.append((r["audio_id"], normalize(r["transcript"]), log_probs, greedy))
     g_dev = jiwer.wer([d[0] for d in dev], [d[2] for d in dev])
     g_test = jiwer.wer([t[1] for t in test], [normalize(t[3]) for t in test])
     log(f"greedy: dev{N_DEV} WER {g_dev:.4f} | test WER {g_test:.4f} (recorded: 0.496)")
@@ -190,14 +206,18 @@ def experiment() -> dict:
         with open(out / name, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["audio_id", "hypothesis"])
-            w.writerows((t[0], h) for t, h in zip(test, texts))
+            for t, h in zip(test, texts):
+                w.writerow((t[0], h))  # audio_id, hypothesis
     lm_test = jiwer.wer([t[1] for t in test], [normalize(h) for h in hyps])
 
     # 12% of test sentences are also in the LM text: score them and the unseen ones separately.
     seen = [t[1] in train_set for t in test]
     split = {}
     for name, keep in (("seen_in_train_text", True), ("unseen", False)):
-        idx = [i for i, s in enumerate(seen) if s == keep]
+        idx = []  # positions of the test clips in this group
+        for i, s in enumerate(seen):
+            if s == keep:
+                idx.append(i)
         refs = [test[i][1] for i in idx]
         split[name] = {"n": len(idx),
                        "greedy_wer": round(jiwer.wer(refs, [normalize(test[i][3]) for i in idx]), 4),

@@ -65,16 +65,26 @@ def table(folder: Path, pattern: str, columns: list[str]) -> str:
     each: the title linked to the file, then the requested frontmatter columns ("" when missing).
     A "|" inside a value is escaped so it does not break the table.
     """
-    files = sorted(p for p in folder.glob(pattern) if p.name != "README.md" and not p.name.startswith("TEMPLATE"))
+    files = []
+    for p in folder.glob(pattern):
+        if p.name != "README.md" and not p.name.startswith("TEMPLATE"):  # skip the index itself and templates
+            files.append(p)
+    files.sort()
 
     def cell(s):
+        """Escape every "|" in s, so a value cannot break the table's columns."""
         return s.replace("|", "\\|")
 
-    rows = ["| Title | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
+    header = "| Title | " + " | ".join(columns) + " |"
+    divider = "|---" * (len(columns) + 1) + "|"  # one "|---" per column, e.g. "|---|---|" for two columns
+    rows = [header, divider]
     for p in files:
         meta = read_frontmatter(p)
         link = f"[{cell(meta['title'])}]({p.relative_to(folder).as_posix()})"
-        rows.append("| " + " | ".join([link] + [cell(meta.get(c, "")) for c in columns]) + " |")
+        cells = [link]
+        for c in columns:
+            cells.append(cell(meta.get(c, "")))  # "" when the file has no such frontmatter key
+        rows.append("| " + " | ".join(cells) + " |")
     return "\n".join(rows) + "\n"
 
 
@@ -129,7 +139,10 @@ def main(argv=None) -> int:
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1
-    stale = [p for p, text in new.items() if p.read_text() != text]
+    stale = []  # the indexes whose text would change
+    for p, text in new.items():
+        if p.read_text() != text:
+            stale.append(p)
     if args.check:
         for p in stale:
             print(f"stale index: {p} (run python3 scripts/build_indexes.py)", file=sys.stderr)

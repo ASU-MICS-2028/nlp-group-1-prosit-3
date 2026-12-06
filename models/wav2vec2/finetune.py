@@ -134,7 +134,11 @@ def clips(split: str, seed: int, limit: int | None = None):
         rng.shuffle(files)
         for f in files:
             rows = pq.read_table(f, columns=["audio", "transcript", "duration"]).to_pylist()
-            rows = [r for r in rows if r["duration"] <= MAX_SECONDS and normalize(r["transcript"])]
+            kept = []
+            for r in rows:
+                if r["duration"] <= MAX_SECONDS and normalize(r["transcript"]):  # skip long clips and empty transcripts
+                    kept.append(r)
+            rows = kept
             rng.shuffle(rows)
             for r in rows:
                 audio, _ = librosa.load(io.BytesIO(r["audio"]["bytes"]), sr=16000, mono=True)
@@ -158,7 +162,7 @@ def make_batch(items, processor, device):
           is never learned as text.
     With --keep-head the tokenizer has capital letters only (no "e" in its vocabulary), so the text is upper-cased.
     """
-    audio, text = zip(*items)
+    audio, text = zip(*items)  # items is a list of (audio, text) pairs: this splits it into all audios and all texts
     if "e" not in processor.tokenizer.get_vocab():
         text = [t.upper() for t in text]
     inputs = processor(list(audio), sampling_rate=16000, padding=True, return_tensors="pt")
@@ -223,21 +227,39 @@ def main() -> None:
     name = args.name or f"{args.model.split('/')[-1]}-afrispeech"
     results = Path("eval/results") / f"m2-{name}"
     log = RunLog(results / "train.log")
-    best_dir, last_dir = Path("checkpoints") / name / "best", Path("checkpoints") / name / "last"
+    best_dir = Path("checkpoints") / name / "best"
+    last_dir = Path("checkpoints") / name / "last"
 
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"  # NVIDIA GPU
+    elif torch.backends.mps.is_available():
+        device = "mps"  # Apple GPU
+    else:
+        device = "cpu"
     processor = make_processor(args.model, args.keep_head)
     model = load_model(args.model, processor, device, args.keep_head)
 
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
-    warm = max(1, args.warmup)
-    sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: min((s + 1) / warm, max(0.0, (args.steps - s) / max(1, args.steps - warm))))
+    trainable = []  # only the weights that are not frozen
+    for p in model.parameters():
+        if p.requires_grad:
+            trainable.append(p)
+    opt = torch.optim.AdamW(trainable, lr=args.lr)
+    warm = max(1, args.warmup)  # at least 1, so the warm-up never divides by zero
+
+    def lr_factor(step: int) -> float:
+        """The number the learning rate is multiplied by at this step (1 = the full --lr)."""
+        warm_up = (step + 1) / warm  # rises in a straight line, reaching 1 at the end of the warm-up
+        decay = max(0.0, (args.steps - step) / max(1, args.steps - warm))  # falls in a straight line to 0 at the end
+        return min(warm_up, decay)  # the lower line wins: warm-up first, then decay
+
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_factor)
     use_amp = device == "cuda"
     scaler = torch.amp.GradScaler(enabled=use_amp)
     done, best = load_state(last_dir, model, opt, sched, scaler)
 
-    env = environment() | {"command_args": vars(args), "resumed_from_step": done}
+    env = environment()  # machine, library versions, git commit, start time
+    env["command_args"] = vars(args)
+    env["resumed_from_step"] = done
     save_json(results / f"environment-session-{env['started'].replace(':', '')}.json", env)
     log(f"=== session start {env['started']} on {env['device']}, commit {env['git_commit'][:7]}, "
         + (f"resuming from step {done} (best dev WER {best:.3f})" if done else "fresh start"))

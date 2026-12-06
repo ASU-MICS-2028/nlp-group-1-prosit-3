@@ -37,7 +37,7 @@ COLUMNS = ["audio_id", "audio", "transcript", "duration"]
 # The order is baked into every trained checkpoint (and the LM decoder labels): never change it.
 BLANK_IDX = 0
 CHARS = " abcdefghijklmnopqrstuvwxyz0123456789'"
-VOCAB = ["<blank>", *CHARS]
+VOCAB = ["<blank>"] + list(CHARS)  # the blank, then one entry per character
 CHAR_TO_ID = {ch: idx + 1 for idx, ch in enumerate(CHARS)}
 ID_TO_CHAR = {idx + 1: ch for idx, ch in enumerate(CHARS)}
 
@@ -56,7 +56,11 @@ def text_to_ids(text: str) -> list[int]:
     on; then look each character up in CHAR_TO_ID, dropping any character outside the vocabulary.
     """
     clean = normalize(text)
-    return [CHAR_TO_ID[ch] for ch in clean if ch in CHAR_TO_ID]
+    ids = []
+    for ch in clean:
+        if ch in CHAR_TO_ID:  # drop any character outside the vocabulary
+            ids.append(CHAR_TO_ID[ch])
+    return ids
 
 
 def ids_to_text(ids: Sequence[int]) -> str:
@@ -68,7 +72,11 @@ def ids_to_text(ids: Sequence[int]) -> str:
     Returns:
         The decoded text, e.g. [9, 10] -> "hi".
     """
-    return "".join(ID_TO_CHAR[i] for i in ids if i in ID_TO_CHAR)
+    chars = []
+    for i in ids:
+        if i in ID_TO_CHAR:  # skip the blank (0) and any unknown ID
+            chars.append(ID_TO_CHAR[i])
+    return "".join(chars)
 
 
 def decode_audio_bytes(raw_bytes: bytes) -> np.ndarray:
@@ -312,9 +320,13 @@ class AfriSpeechCTCStreamDataset(IterableDataset):
 
         for parquet_path in files:
             for batch in pq.ParquetFile(parquet_path).iter_batches(batch_size=128, columns=COLUMNS):
-                rows = [s for row in batch.to_pylist() if (s := _parse_row(row, self.subsample_factor))]
-                rng.shuffle(rows)
-                for sample in rows:
+                samples = []
+                for row in batch.to_pylist():
+                    sample = _parse_row(row, self.subsample_factor)
+                    if sample is not None:  # None means the clip is skipped (see _parse_row)
+                        samples.append(sample)
+                rng.shuffle(samples)
+                for sample in samples:
                     yield _to_item(sample, self.augment)
 
 

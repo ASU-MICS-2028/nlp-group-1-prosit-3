@@ -73,13 +73,20 @@ def main() -> None:
     Also records the environment (git commit, device, versions) and logs progress every 50 clips.
     """
     name = sys.argv[1] if len(sys.argv) > 1 else "facebook/wav2vec2-base-960h"
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"  # NVIDIA GPU
+    elif torch.backends.mps.is_available():
+        device = "mps"  # Apple GPU
+    else:
+        device = "cpu"
     processor = Wav2Vec2Processor.from_pretrained(name)
     model = Wav2Vec2ForCTC.from_pretrained(name).to(device).eval()
 
     out = run_dir(name)
     log = RunLog(out / "predict.log")
-    env = environment() | {"model": name, "decoding": "greedy CTC, no language model"}
+    env = environment()  # machine, library versions, git commit, start time
+    env["model"] = name
+    env["decoding"] = "greedy CTC, no language model"
     save_json(out / "environment-predict.json", env)
     log(f"=== predicting with {name} on {env['device']}, commit {env['git_commit'][:7]}")
 
