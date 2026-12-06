@@ -1,0 +1,11 @@
+Using CPython 3.12.14
+Creating virtual environment at: .venv
+Installed 69 packages in 804ms
+overall  WER 0.342  CER 0.174  n=1000
+domain   clinical             WER 0.298  CER 0.142  n=500
+domain   general              WER 0.373  CER 0.199  n=500
+accent   hausa                WER 0.276  CER 0.125  n=35
+accent   igbo                 WER 0.339  CER 0.169  n=49
+accent   swahili              WER 0.330  CER 0.172  n=90
+accent   yoruba               WER 0.371  CER 0.189  n=100
+accent   zulu                 WER 0.445  CER 0.228  n=34

@@ -1,0 +1,11 @@
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/josetseph/Projects/Technical/ashesi/p3-lm/experiments/m1_lm/modal_lm.
+│   py
+├── ✓ Uploaded models/__init__.py
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/common
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/models/rnn_ctc
+└── ✓ Created Function experiment.
+✓ App deployed in 3.007s! 🎉
+
+View Deployment: https://modal.com/apps/josetseph/main/deployed/p3-m1-lm
