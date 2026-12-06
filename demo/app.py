@@ -244,8 +244,11 @@ def build_ui(fns: dict, hardware: str):
                         gr.HTML(card(k))
                         live_out += [gr.Textbox(label="Transcript", lines=5), gr.Markdown()]
             run = make_live_handler(fns, live_keys, hardware)
-            for event in (button.click, audio.stop_recording, audio.upload):
-                event(run, audio, live_out)
+            button.click(run, audio, live_out)
+            # Transcribe when the clip has actually arrived on the server. stop_recording fires before a phone
+            # finishes uploading, which gave "no audio yet"; change fires once the file is in place.
+            auto = lambda path: run(path) if path else [gr.update()] * len(live_out)  # noqa: E731  (cleared: keep text)
+            audio.change(auto, audio, live_out)
 
         with gr.Tab("Test clips: saved results"):
             gr.Markdown("Each model's transcript of a test clip, saved when it was scored. Nothing runs here. "
