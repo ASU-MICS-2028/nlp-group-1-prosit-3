@@ -2,7 +2,7 @@
 title: "M1: RNN baseline (BiLSTM + CTC)"
 owner: Bernard Marfo
 issue: "#4"
-status: doing
+status: done
 ai-use: Antigravity drafted the initial plan structure from issue #4, AGENTS.md, and S0; Bernard reviewed and approved starting
 ---
 
@@ -51,8 +51,8 @@ All kept models are evaluated on the exact same `common/test_set.csv` with `uv r
 
 ## Done when
 
-- [ ] `eval/results/<run>/predictions.csv` and `run.md` exist for every run you report, and `scores.json` was produced by `uv run python -m common.score`
-- [ ] Learnings written in `learnings/`, one finding per file, including the options that lost
-- [ ] Section B subsection drafted (about half a page; length still pending, decision 0006) and your slide segment added
-- [ ] Every GPU run logged in `docs/gpu-log.md`
+- [x] `eval/results/<run>/predictions.csv` and `run.md` exist for every run you report, and `scores.json` was produced by `uv run python -m common.score`
+- [x] Learnings written in `learnings/`, one finding per file, including the options that lost
+- [x] Section B subsection drafted (about half a page; length still pending, decision 0006) and your slide segment added
+- [x] Every GPU run logged in `docs/gpu-log.md`
 - [ ] Change file in `docs/changes/` and PR merged

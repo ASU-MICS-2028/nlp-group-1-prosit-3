@@ -1,0 +1,23 @@
+{
+  "git_commit": "853fe082a9a78d48ed1ecba1b3502b4faed2f750",
+  "device": "cuda: Tesla T4 (16 GB)",
+  "host": "82a43a4e30dd",
+  "python": "3.13.16",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.24.0",
+  "started": "2026-12-03T12:09:12+00:00",
+  "config": {
+    "train_split": "train",
+    "hidden_size": 256,
+    "num_layers": 3,
+    "dropout": 0.2,
+    "subsample": true,
+    "spec_augment": false,
+    "lr": 0.001,
+    "batch_size": 32,
+    "max_duration": 20.0,
+    "max_train_files": null,
+    "max_train_clips": null,
+    "eval_on_train": false
+  }
+}
