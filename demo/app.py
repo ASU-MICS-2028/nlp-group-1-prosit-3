@@ -213,7 +213,7 @@ SANS = 'Calibri, Carlito, "Segoe UI", system-ui, sans-serif'
 KENTE = ("repeating-linear-gradient(90deg, #B3261E 0 14px, #E3A21A 14px 28px, #0E6B45 28px 42px, "
          "#E3A21A 42px 56px, #1A1410 56px 62px)")
 CSS = f"""
-.gradio-container {{background: #F4EDE1 !important; font-family: {SANS};}}
+.gradio-container {{background: #E6D8C1 !important; font-family: {SANS};}}
 .header {{background: #1A1410; color: #F4EDE1; border-radius: 14px; overflow: hidden;}}
 .header .kente {{height: 10px; background: {KENTE};}}
 .header .body {{padding: 18px 22px 16px;}}
@@ -222,12 +222,13 @@ CSS = f"""
 .header p {{margin: 0; color: #D9CDB8;}}
 .header .adinkra {{color: #E3A21A; font-style: italic; font-size: .8rem; margin-top: .6rem;}}
 .card {{border: 1px solid #D9CDB8; border-left: 5px solid #E3A21A; border-radius: 10px; padding: 12px 14px;
-       background: #FFFDF8; color: #1A1410;}}
+       background: #FFFDF8; color: #1A1410; min-height: 132px; box-sizing: border-box;}}
 .card .tag {{font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #7A4A2A; font-weight: 700;}}
 .card .name {{font-family: {SERIF}; font-weight: 700; font-size: 1.1rem; margin: 2px 0;}}
 .card .meta {{font-size: .9rem; color: #5E4E40;}}
 .card .about {{font-size: .8rem; color: #5E4E40; margin-top: 4px;}}
-.footer {{border-top: 6px solid transparent; border-image: {KENTE} 1; padding-top: 8px; color: #5E4E40;}}
+.footer .kente {{height: 6px; background: {KENTE}; margin-bottom: 8px;}}
+.footer {{color: #5E4E40; font-size: .9rem;}}
 """
 HEADER = """<div class="header"><div class="kente"></div><div class="body">
 <div class="eyebrow">ICS554 NLP &middot; GROUP 1 &middot; PROSIT 3</div>
@@ -246,7 +247,7 @@ def theme():
         primary_hue=gr.themes.colors.amber, neutral_hue=gr.themes.colors.stone,
         font=[gr.themes.Font("Calibri"), gr.themes.Font("Carlito"), "system-ui", "sans-serif"],
     ).set(
-        body_background_fill="#F4EDE1", body_text_color="#1A1410",
+        body_background_fill="#E6D8C1", body_text_color="#1A1410",
         block_background_fill="#FFFDF8", block_border_color="#D9CDB8", block_label_text_color="#5E4E40",
         input_background_fill="#FFFFFF", color_accent="#E3A21A", color_accent_soft="#F6E3B8",
         button_primary_background_fill="#7A4A2A", button_primary_background_fill_hover="#5E3A20",
@@ -301,8 +302,8 @@ def build_ui(fns: dict, hardware: str):
             pick.change(show, pick, [ref, clip_audio, note, *clip_out])
             demo.load(show, pick, [ref, clip_audio, note, *clip_out])
 
-        gr.Markdown("ICS554 NLP, Ashesi University, group 1, Prosit 3. First version by Michael Boadi "
-                    "(`demo/colab_demo.ipynb`). Code: `demo/app.py`.", elem_classes="footer")
+        gr.HTML('<div class="footer"><div class="kente"></div>ICS554 NLP, Ashesi University, group 1, Prosit 3. '
+                'First version by Michael Boadi (<code>demo/colab_demo.ipynb</code>). Code: <code>demo/app.py</code>.</div>')
     return demo
 
 
