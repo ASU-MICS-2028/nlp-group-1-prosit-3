@@ -2,7 +2,7 @@
 title: "M1: BiLSTM + CTC baseline trained from scratch on AfriSpeech-200"
 owner: Bernard Marfo
 issue: "#4"
-pr: ""
+pr: "#34"
 ai-use: "Antigravity helped write the PyTorch BiLSTM + CTC pipeline, streaming Parquet loader, Kaggle notebook, unit tests, run records, learnings, and Section B/slide draft; Bernard directed each step, ran local verification and both Kaggle T4 training sessions, checked every number against scores.json, and reviewed the drafts"
 ---
 
