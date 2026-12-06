@@ -1,18 +1,29 @@
-"""Ayamra dictation demo (issue #8): the six headline models side by side, from our fine-tuned Whisper (M3) to the consultant's RNN (M1).
+"""Ayamra dictation demo (issue #8): one web page that transcribes the same clip with our six headline models.
+
+The project compares speech recognisers on African-accented clinical English (AfriSpeech-200), from the
+consultant's RNN (M1) to our fine-tuned Whisper (M3). The tables in eval/results/ give the numbers; this page
+lets a listener hear and see the difference on their own voice.
+
+Run it from the repo root (see demo/README.md for downloading the models and the VM setup):
 
     M3_DIR=~/models/m3-whisper-small-afrispeech-4k M1_CKPT=~/models/m1-bilstm4-h512-sub-specaug/best.pt \
-    M1_LM=~/models/m1-bilstm4-h512-lm4/lm4.arpa python -m demo.app    # from the repo root; see demo/README.md
+    M1_LM=~/models/m1-bilstm4-h512-lm4/lm4.arpa python -m demo.app
 
-Optional: PORT (default 7860), SHARE=1 for a public https link. Each of these, unset, hides its column:
-M1_LM (KenLM file), M2_DIR (wav2vec2 folder), M4_DIR (LoRA adapter folder), M3_ZEROSHOT (e.g. openai/whisper-small).
+Environment variables:
+- M3_DIR, M1_CKPT (required): the fine-tuned Whisper folder and the BiLSTM checkpoint.
+- M1_LM, M2_DIR, M4_DIR, M3_ZEROSHOT (optional; unset hides that column): the KenLM 4-gram file,
+  the wav2vec 2.0 folder, the LoRA adapter folder, a Hub Whisper name such as openai/whisper-small.
+- PORT (default 7860), SHARE=1 for a public https gradio.live link (phones only allow the mic over https).
 
 Two tabs:
-- Live: record or upload a clip; once it has uploaded, every loaded model transcribes it in turn, with its time.
-  The button label shows the state: Recording, Uploading audio, Transcribing.
-- Test clips: pick a clip from common/test_set.csv and see each model's saved transcript from
-  eval/results/<run>/predictions.csv, its mistakes highlighted. No model runs, so it cannot fail.
+- Live: speak or upload. Once the clip has uploaded, every loaded model transcribes it in turn and its column
+  fills in with the transcript and the time taken. The button label shows the state:
+  Recording... -> Uploading audio... -> Transcribing... -> Transcribe.
+- Test clips: saved results. Pick a clip from common/test_set.csv and see each model's saved transcript from
+  eval/results/<run>/predictions.csv, its mistakes highlighted, and that clip's WER. No model runs here,
+  so this tab still works if the live models fail.
 
-Gradio, torch and the models are imported only inside load_models and build_ui, so tests/test_demo.py can
+Gradio, torch and the models are imported only inside the functions that need them, so tests/test_demo.py can
 check the helpers without them. Michael's first version is demo/colab_demo.ipynb.
 """
 
@@ -64,14 +75,25 @@ COLORS = {"wrong": "#f87171", "missed": "#fbbf24", "extra": "#a78bfa"}
 # ---------- helpers (no models, tested in tests/test_demo.py) ----------
 
 def saved_wer(run: str, results: Path = RESULTS) -> float | None:
-    """Overall test WER from eval/results/<run>/scores.json, or None when that run is not on this branch."""
+    """Return a model's overall test WER, read from eval/results/<run>/scores.json.
+
+    Args: run, the results folder name (MODELS[key]["run"]); results, the folder that holds the runs.
+    Returns the WER as a fraction (0.25 = 25% of words wrong), or None when that run is not on this branch,
+    so the card can say "not saved" instead of crashing. The number is read, never typed in, so the page
+    always agrees with the scored results.
+    """
     path = results / run / "scores.json"
     return json.loads(path.read_text())["overall"]["wer"] if path.exists() else None
 
 
 @lru_cache
 def predictions(run: str, results: Path = RESULTS) -> dict[str, str]:
-    """audio_id -> saved hypothesis from eval/results/<run>/predictions.csv ({} when missing)."""
+    """Return {audio_id: saved transcript} from eval/results/<run>/predictions.csv, or {} when it is missing.
+
+    These are the transcripts each model wrote for the test set when it was scored. lru_cache reads each CSV
+    once per process, so switching clips in the Test clips tab does not re-read the file.
+    "utf-8-sig" drops the byte-order mark some tools write at the start of a CSV.
+    """
     path = results / run / "predictions.csv"
     if not path.exists():
         return {}
@@ -80,19 +102,26 @@ def predictions(run: str, results: Path = RESULTS) -> dict[str, str]:
 
 
 def word_diff(ref: str, hyp: str) -> tuple[list[tuple[str, str | None]], float]:
-    """Hypothesis words labelled against the reference, for gr.HighlightedText, and the clip's WER.
+    """Label each word of a model's transcript against the reference, for gr.HighlightedText.
 
-    Uses jiwer's alignment on common.score.normalize text, so the marks agree with how WER is scored:
-    "wrong" = substituted word, "extra" = inserted word, "missed" = reference word the model left out.
+    Args: ref, what the speaker read; hyp, what the model wrote (None or "" counts as no words).
+    Returns (spans, wer): spans is a list of (text, label) where label is None (correct), "wrong"
+    (substituted), "extra" (inserted) or "missed" (a reference word the model left out, shown so the
+    listener sees what was dropped); wer is this clip's word error rate.
+
+    Steps: both texts go through common.score.normalize (lower case, no punctuation), the same cleaning
+    used for scoring. jiwer.process_words then aligns the two word lists (minimum edit distance), the same
+    alignment that computes WER, so the colours always add up to the WER shown. Each aligned chunk becomes
+    one span; a trailing space keeps the words apart on screen.
     """
     ref, hyp = normalize(ref), normalize(hyp or "")
-    if not ref:
+    if not ref:  # nothing to compare against
         return [(hyp, None)], 0.0
     out = jiwer.process_words(ref, hyp)
     r, h = out.references[0], out.hypotheses[0]
     spans = []
     for c in out.alignments[0]:
-        if c.type == "delete":
+        if c.type == "delete":  # the words exist only in the reference, so take them from there
             spans.append((" ".join(r[c.ref_start_idx:c.ref_end_idx]), "missed"))
         else:
             label = {"equal": None, "substitute": "wrong", "insert": "extra"}[c.type]
@@ -101,7 +130,13 @@ def word_diff(ref: str, hyp: str) -> tuple[list[tuple[str, str | None]], float]:
 
 
 def clip_choices(rows: list[dict], per_domain: int = 15, max_seconds: float = 15.0) -> list[tuple[str, str]]:
-    """(label, audio_id) for the dropdown: the first short clips of each domain, in test-set order."""
+    """Pick the clips offered in the Test clips dropdown.
+
+    Args: rows, the test set (common.data.load_test_set); per_domain, how many clips per domain (clinical,
+    general); max_seconds, the longest clip allowed, so the demo stays quick to listen to.
+    Returns (label, audio_id) pairs in test-set order: the first short clips of each domain. The label
+    shows domain, accent, length and the start of the transcript; Gradio returns the audio_id when picked.
+    """
     picked, count = [], Counter()
     for r in rows:
         if float(r["duration"]) <= max_seconds and count[r["domain"]] < per_domain:
@@ -112,13 +147,24 @@ def clip_choices(rows: list[dict], per_domain: int = 15, max_seconds: float = 15
 
 
 def local_clip(audio_id: str, cache: Path = CLIP_CACHE) -> str | None:
-    """Path of the clip if fetch_test_audio already saved it here; never downloads."""
+    """Return the path of a test clip's .wav if fetch_test_audio already saved it in cache, else None.
+
+    The page never downloads audio: the tab must work offline and instantly, so a missing clip just
+    shows a note instead of a player.
+    """
     path = cache / f"{audio_id}.wav"
     return str(path) if path.exists() else None
 
 
 def show_clip(audio_id: str, rows: dict[str, dict], keys: list[str], cache: Path = CLIP_CACHE) -> list:
-    """Outputs of the test-clip tab: reference, audio path, audio note, then (diff, WER line) per model."""
+    """Build everything the Test clips tab shows for one clip.
+
+    Args: audio_id, the picked clip ("" or None when nothing is picked); rows, {audio_id: test-set row};
+    keys, the MODELS keys that have saved predictions (one column each); cache, where clips may be saved.
+    Returns a flat list in the order of the tab's output components: reference text, audio path (or None),
+    a note on how to get the audio, then two values per model: the word_diff spans and a "WER on this clip"
+    line. A model with no saved transcript for this clip says so instead of showing a diff.
+    """
     if not audio_id:
         return ["", None, ""] + [[], ""] * len(keys)
     ref = rows[audio_id]["transcript"]
@@ -137,13 +183,29 @@ def show_clip(audio_id: str, rows: dict[str, dict], keys: list[str], cache: Path
 
 
 def make_live_handler(fns: dict, keys: list[str], hardware: str):
-    """The Live tab's callback, a generator: audio path -> (transcript, time) per model, one model at a time,
-    so each column fills in as soon as its model finishes. A friendly message if there is no usable audio."""
+    """Build the Live tab's transcription function.
+
+    Args: fns, {model key: function that takes 16 kHz mono audio and returns text} (from load_models);
+    keys, the models to show, in screen order; hardware, "CPU" or "GPU", printed next to each time.
+    Returns run(path), a generator. Each value it yields is a flat list with two entries per model
+    (transcript, time line), matching the output boxes on the page.
+
+    Why a generator: Gradio updates the page every time a handler yields, so the columns fill in one model
+    at a time instead of all appearing only after the slowest model finishes.
+    """
     def run(path):
+        """Transcribe the clip at path with every model in turn, yielding the page's text after each one.
+
+        Steps: no path -> yield the STILL_UPLOADING message and stop. Load the audio (any format, rate or
+        channels become mono 16 kHz). Under 8,000 samples (half a second) -> yield TOO_SHORT and stop.
+        Otherwise yield WAITING in every column, then for each model: time it, put its transcript
+        (or "(no words recognised)" if empty) and "x.xx s on CPU" in its two slots, and yield.
+        A copy of the list is yielded each time so Gradio never sees a list that changes later.
+        """
         if not path:  # phones fire the event before the recording has finished uploading
             yield [STILL_UPLOADING, ""] * len(keys)
             return
-        audio = load_audio(path)  # librosa: any rate, any channels -> mono 16 kHz
+        audio = load_audio(path)
         if len(audio) < 8000:
             yield [TOO_SHORT, ""] * len(keys)
             return
@@ -159,6 +221,7 @@ def make_live_handler(fns: dict, keys: list[str], hardware: str):
 
 
 def card(key: str) -> str:
+    """Return the HTML card above a model's column: tag, name, size, saved test WER and a one-line description."""
     m, wer = MODELS[key], saved_wer(MODELS[key]["run"])
     score = f"test WER <b>{wer:.1%}</b>" if wer is not None else "test WER not saved on this branch"
     return (f'<div class="card"><div class="tag">{m["tag"]}</div><div class="name">{m["name"]}</div>'
@@ -168,6 +231,10 @@ def card(key: str) -> str:
 # ---------- models (loaded once, at startup) ----------
 
 def need(var: str) -> Path:
+    """Return the path in environment variable var, or stop the app with a clear message if unset or missing.
+
+    Failing at start with the variable's name is easier to fix than a crash deep inside a model loader.
+    """
     value = os.environ.get(var)
     if not value or not Path(value).expanduser().exists():
         raise SystemExit(f"{var} must point to an existing path (got {value!r}). See demo/README.md.")
@@ -175,7 +242,17 @@ def need(var: str) -> Path:
 
 
 def load_models() -> tuple[dict, str]:
-    """Load M3 and M1 (and the LM if M1_LM is set and pyctcdecode/kenlm import). Returns ({key: audio -> text}, hardware)."""
+    """Load every model the environment variables point to, once, at startup.
+
+    Returns (fns, hardware): fns maps a MODELS key to a function audio -> text (audio is a mono 16 kHz
+    float array); hardware is "GPU" if CUDA is available, else "CPU".
+
+    Steps: M3 (fine-tuned Whisper) and M1 (BiLSTM + CTC, greedy) are required. M3 zero-shot, M4 (LoRA) and
+    M2 (wav2vec 2.0) are added when their variables are set. M1 + LM is added when M1_LM is set and
+    pyctcdecode and kenlm import; otherwise the reason is printed and the column is hidden. Each model is
+    decoded exactly as in its scored test run, so the live page matches the WER on its card.
+    torch and transformers are imported here, not at the top, so the tests can import this file without them.
+    """
     import torch
     from transformers import pipeline
 
@@ -187,25 +264,36 @@ def load_models() -> tuple[dict, str]:
     m3_dir, m1_ckpt = need("M3_DIR"), need("M1_CKPT")
     cuda = torch.cuda.is_available()
     device = torch.device("cuda" if cuda else "cpu")
+    hardware = "GPU" if cuda else "CPU"
+    gen = generate_kwargs(fallback=True, detect=False)  # forced English, temperature fallback, like the M3 test run
 
-    # Same decoding as the M3 test run: forced English, temperature fallback (eval/results/m3-whisper-small-afrispeech)
-    whisper = pipeline("automatic-speech-recognition", model=str(m3_dir), device=device,
+    def whisper_fn(name):
+        """Load a Whisper model (local folder, LoRA adapter folder or Hub name) and return audio -> text.
+
+        All Whisper columns decode like the M3 test run (gen above). chunk_length_s=30 lets clips longer than
+        Whisper's 30 s window be split and joined. Half precision on GPU only, since CPUs are slow at it.
+        A LoRA folder loads its base model plus the adapter (needs peft installed).
+        """
+        asr = pipeline("automatic-speech-recognition", model=name, device=device,
                        dtype=torch.float16 if cuda else torch.float32, chunk_length_s=30)
-    gen = generate_kwargs(fallback=True, detect=False)
+        return lambda audio: asr(audio, generate_kwargs=gen)["text"]
+
     rnn = load_model(m1_ckpt, device)
 
     @torch.no_grad()
     def rnn_log_probs(audio):
-        feats = waveform_to_log_mel(audio).unsqueeze(0).to(device)
+        """Run the BiLSTM on one clip: audio -> log-mel features -> (per-frame letter log-probabilities, lengths).
+
+        Shared by the greedy and LM columns. no_grad skips gradient bookkeeping: faster, less memory.
+        """
+        feats = waveform_to_log_mel(audio).unsqueeze(0).to(device)  # add a batch dimension of 1
         return rnn(feats, torch.tensor([feats.shape[1]], device=device))
 
-    fns = {"m3": lambda audio: whisper(audio, generate_kwargs=gen)["text"],
-           "m1": lambda audio: greedy_decode(*rnn_log_probs(audio))[0]}
+    def rnn_greedy(audio):
+        """M1 greedy CTC decoding: take the likeliest letter per frame, merge repeats, drop blanks."""
+        return greedy_decode(*rnn_log_probs(audio))[0]
 
-    def whisper_fn(name):  # same decoding as M3; a LoRA folder loads its base model plus the adapter (needs peft)
-        asr = pipeline("automatic-speech-recognition", model=name, device=device,
-                       dtype=torch.float16 if cuda else torch.float32, chunk_length_s=30)
-        return lambda audio: asr(audio, generate_kwargs=gen)["text"]
+    fns = {"m3": whisper_fn(str(m3_dir)), "m1": rnn_greedy}
 
     # Optional columns: each env var unset hides its column.
     if os.environ.get("M3_ZEROSHOT"):  # e.g. openai/whisper-small (downloaded from the Hugging Face Hub)
@@ -216,28 +304,42 @@ def load_models() -> tuple[dict, str]:
         from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 
         from models.wav2vec2.predict import transcribe
-        w2v_proc = Wav2Vec2Processor.from_pretrained(str(need("M2_DIR")))
-        w2v = Wav2Vec2ForCTC.from_pretrained(str(need("M2_DIR"))).to(device).eval()
-        fns["m2"] = lambda audio: transcribe(audio, w2v, w2v_proc, device)  # greedy, <unk> -> space, like its test run
+
+        m2_dir = str(need("M2_DIR"))
+        w2v_proc = Wav2Vec2Processor.from_pretrained(m2_dir)
+        w2v = Wav2Vec2ForCTC.from_pretrained(m2_dir).to(device).eval()
+
+        def wav2vec2(audio):
+            """M2 greedy decoding, as in its test run. transcribe turns <unk> (a symbol the model cannot
+            write, mostly digits) into a space, not "", so the words on either side are not glued together."""
+            return transcribe(audio, w2v, w2v_proc, device)
+
+        fns["m2"] = wav2vec2
 
     lm_path = os.environ.get("M1_LM")
     if not lm_path:
         print("M1_LM not set: the language-model column is hidden.")
-        return fns, "GPU" if cuda else "CPU"
+        return fns, hardware
     try:
         import kenlm  # noqa: F401  (pyctcdecode silently skips the LM without it)
         from pyctcdecode import build_ctcdecoder
     except ImportError as e:
         print(f"{e}: the language-model column is hidden (pip install pyctcdecode and kenlm to show it).")
-        return fns, "GPU" if cuda else "CPU"
+        return fns, hardware
+    # The decoder's labels must match the RNN's outputs: index 0 is the CTC blank (""), then the letters.
     decoder = build_ctcdecoder([""] + list(CHARS), kenlm_model_path=str(need("M1_LM")), alpha=LM_ALPHA, beta=LM_BETA)
 
     def rnn_lm(audio):
+        """M1 + LM: beam search over the RNN's letter probabilities, scored with the word 4-gram.
+
+        alpha weights the LM, beta rewards each word, beam is how many partial transcripts are kept (issue #36).
+        Its time includes the shared RNN pass, so it is comparable with the greedy column.
+        """
         log_probs, lengths = rnn_log_probs(audio)
         return decoder.decode(log_probs[: lengths[0], 0].float().cpu().numpy(), beam_width=LM_BEAM)
 
-    fns["m1lm"] = rnn_lm  # its time includes the shared RNN pass, so it is comparable with greedy
-    return fns, "GPU" if cuda else "CPU"
+    fns["m1lm"] = rnn_lm
+    return fns, hardware
 
 
 # ---------- interface ----------
@@ -277,6 +379,7 @@ FORCE_LIGHT = """() => { const u = new URL(location.href);
 
 
 def theme():
+    """Return the Gradio theme in the deck's colours (brown buttons, gold accents, cream background)."""
     import gradio as gr
     return gr.themes.Base(
         primary_hue=gr.themes.colors.amber, neutral_hue=gr.themes.colors.stone,
@@ -291,6 +394,11 @@ def theme():
 
 
 def build_ui(fns: dict, hardware: str):
+    """Lay out the page and connect its events. Returns the gr.Blocks app (not yet launched).
+
+    Args: fns and hardware from load_models. Live columns are the MODELS that loaded; Test clips columns
+    are the MODELS with saved predictions on this branch. Both keep the MODELS order, in rows of three.
+    """
     import gradio as gr
 
     live_keys = [k for k in MODELS if k in fns]
@@ -305,7 +413,7 @@ def build_ui(fns: dict, hardware: str):
             audio = gr.Audio(sources=["microphone", "upload"], type="filepath",
                              label="Dictate a sentence, or upload a clip (any format)")
             button = gr.Button("Transcribe", variant="primary")
-            live_out = []
+            live_out = []  # (transcript box, time line) per model, in live_keys order
             for row in (live_keys[:3], live_keys[3:]):
                 with gr.Row(equal_height=False):
                     for k in row:
@@ -316,9 +424,15 @@ def build_ui(fns: dict, hardware: str):
             idle = gr.update(value="Transcribe", interactive=True)
 
             def busy(label):
+                """Return a button update that shows label and locks the button so it cannot be pressed."""
                 return gr.update(value=label, interactive=False)
 
-            def transcribe(path):  # the button's label is the status: Uploading -> Transcribing -> Transcribe
+            def transcribe(path):
+                """Run every model on the clip, streaming the button state plus all columns to the page.
+
+                The button's label is the status: it reads "Transcribing..." (locked) while models run and
+                goes back to "Transcribe" when done. Without audio, it shows the STILL_UPLOADING message.
+                """
                 if not path:
                     yield [idle, *next(run(None))]
                     return
@@ -326,14 +440,16 @@ def build_ui(fns: dict, hardware: str):
                     yield [busy("Transcribing..."), *out]
                 yield [idle, *out]
 
-            def on_new_audio(path):  # a cleared clip (new recording, X) changes nothing
+            def on_new_audio(path):
+                """Start transcribing by itself when a clip arrives; a cleared clip (new recording, X) changes nothing."""
                 if path:
                     yield from transcribe(path)
                 else:
                     yield [gr.update()] * (1 + len(live_out))
 
-            # Phones fire stop_recording before the clip has reached the server, so the button is locked until
-            # change fires, which happens once the file is in place, and transcription then starts by itself.
+            # Phones fire stop_recording before the clip has reached the server, so pressing Transcribe then
+            # would find no audio. The button is therefore locked until change fires, which happens once the
+            # file is in place, and transcription then starts by itself. queue=False: label changes are instant.
             audio.start_recording(lambda: busy("Recording..."), None, button, queue=False)
             audio.stop_recording(lambda: busy("Uploading audio..."), None, button, queue=False)
             audio.clear(lambda: idle, None, button, queue=False)
@@ -355,9 +471,13 @@ def build_ui(fns: dict, hardware: str):
                         clip_out += [gr.HighlightedText(label="Saved transcript", color_map=COLORS,
                                                         show_legend=True, combine_adjacent=True),
                                      gr.Markdown()]
-            show = lambda audio_id: show_clip(audio_id, by_id, clip_keys)  # noqa: E731
+
+            def show(audio_id):
+                """Fill the tab for the picked clip (show_clip with this page's test set and columns)."""
+                return show_clip(audio_id, by_id, clip_keys)
+
             pick.change(show, pick, [ref, clip_audio, note, *clip_out])
-            demo.load(show, pick, [ref, clip_audio, note, *clip_out])
+            demo.load(show, pick, [ref, clip_audio, note, *clip_out])  # fill the first clip when the page opens
 
         gr.HTML('<div class="footer"><div class="kente"></div>ICS554 NLP, Ashesi University, group 1, Prosit 3. '
                 'First version by Michael Boadi (<code>demo/colab_demo.ipynb</code>). Code: <code>demo/app.py</code>.</div>')
@@ -365,12 +485,18 @@ def build_ui(fns: dict, hardware: str):
 
 
 def main() -> None:
+    """Load the models, warm them up, then serve the page on 0.0.0.0:PORT (all network interfaces).
+
+    Warm-up: each model transcribes one second of silence first, because the first call (especially Whisper
+    on CPU) is several times slower than the rest; without it the first visitor would see a misleading time.
+    .queue() lets generator handlers stream their updates to the page.
+    """
     fns, hardware = load_models()
     import numpy as np
-    for fn in fns.values():  # warm-up: the first Whisper call on CPU is several times slower than the rest
+    for fn in fns.values():
         fn(np.zeros(16000, dtype=np.float32))
     build_ui(fns, hardware).queue().launch(
-        server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)),
+        server_name="0.0.0.0", server_port=int(os.environ.get("PORT", "7860")),
         share=os.environ.get("SHARE") == "1",  # https gradio.live link: phone browsers only allow the mic over https
         theme=theme(), css=CSS, js=FORCE_LIGHT)
 

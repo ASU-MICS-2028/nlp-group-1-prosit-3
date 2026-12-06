@@ -1,14 +1,19 @@
-"""M4 on Modal (decision 0015): copy AfriSpeech-200 to a Modal Volume once, then train on an L40S.
-Run from the repo root, after committing: each run records the git commit it used.
+"""M4 on Modal (decision 0015): copy AfriSpeech-200 to a Modal Volume once, then train LoRA on an L40S GPU.
+
+How it is run (from the repo root, after committing: each run records the git commit it used):
 
     modal run models/whisper_lora/modal_app.py::copy_data    # once, CPU only: all three splits (about 63 GB) + test WAVs
-    modal run models/whisper_lora/modal_app.py::trial        # 50 steps of M3's script and of M4's, same machine
+    modal run models/whisper_lora/modal_app.py::trial        # 50 steps of M3's script and 60 of M4's, same machine
     modal run --detach models/whisper_lora/modal_app.py::train --name lora-lr1e-3 --flags="--lr 1e-3 --steps 1000 --warmup 125" --no-predict
     modal run --detach models/whisper_lora/modal_app.py::train --name whisper-small-lora-r32 --flags="--lr 1e-3"
+    modal run --detach models/whisper_lora/modal_app.py::train --name whisper-small-lora-r8 --flags="--lr 1e-3 --rank 8 --alpha 16"
     modal volume get afrispeech-m4 work/eval/results/m4-<run> eval/results/   # bring the proof files home
 
-Joseph's scripts write checkpoints/ and eval/results/m3-<name>/ under the working folder. Here that folder is on
-the Volume, so a run Modal restarts (preemption) resumes from its last saved step. Finished runs are renamed m4-.
+Pipeline: models/whisper_lora/finetune.py trains (M3's loop with LoRA), models/whisper_full/zero_shot.py --fallback
+predicts the test set, common.score scores it. Those scripts write checkpoints/ and eval/results/m3-<name>/ under the
+working folder; here that folder is on the Volume, so a run Modal restarts (preemption) resumes from its last saved
+step. Finished runs are renamed m4-<name>. Each run folder also gets machine.log (GPU, CPU, memory), gpu-*.csv (GPU
+busy % and memory over time), stdout-*.log and adapter-size.log.
 Only common/, models/ and git's version info are uploaded: never .env, data, notes or personal files.
 """
 
@@ -28,7 +33,7 @@ image = (
 )
 WORK = "/vol/work"
 PY = "python"  # uv_sync puts its environment (/.uv/.venv, with the uv.lock libraries) first on PATH
-L40S = dict(image=image, gpu="L40S", cpu=4, memory=32768, volumes={"/vol": vol})
+L40S = {"image": image, "gpu": "L40S", "cpu": 4, "memory": 32768, "volumes": {"/vol": vol}}
 GPU_CHECK = f"""{PY} -c 'import torch; assert torch.cuda.is_available(), "torch sees no GPU"; print("torch", torch.__version__, "cuda", torch.version.cuda)'"""
 SMALL = "--model openai/whisper-small --batch 16 --accumulate 1"  # 16 clips per update, like M3's 8 x 2
 
@@ -53,6 +58,8 @@ def gpu_monitor(csv: str, every: int):
 # on the L40S machine (about 2.40 USD an hour) 16 min is about 0.64 USD and 3 h about 7.19 USD.
 @app.function(image=image, cpu=2, memory=8192, volumes={"/vol": vol}, timeout=3600)  # cut off? run it again: it resumes
 def copy_data():
+    """Download all three AfriSpeech splits and the test WAVs onto the Volume (HF_HUB_CACHE points there), so the
+    GPU runs never wait on a download. Prints how many files each split has."""
     import os
 
     os.makedirs(WORK, exist_ok=True)
@@ -66,6 +73,9 @@ def copy_data():
 
 @app.function(**L40S, timeout=16 * 60)
 def trial():
+    """Short probe before paying for real runs: check that torch sees the GPU, then run 50 steps of M3's full
+    fine-tune and 60 of M4's LoRA on the same machine, recording GPU use and saved size. Results go to
+    eval/results/m4-trial/; the trial weights are deleted."""
     import os
     import shutil
 
@@ -73,8 +83,8 @@ def trial():
     out = "eval/results/m4-trial"
     sh(f"nvidia-smi; {GPU_CHECK}; nproc; grep -E 'MemTotal|MemAvailable' /proc/meminfo; df -h /vol", f"{out}/machine.log")  # stop here if torch has no GPU
     for name, cmd in (("probe-full", f"{PY} -m models.whisper_full.finetune {SMALL} --steps 50 --eval-clips 0"),
-                      ("probe-lora", f"{PY} -m models.whisper_lora.finetune {SMALL} --lr 1e-3 --steps 60 "
-                                     "--eval-every 60 --eval-clips 20")):
+                      ("probe-lora", (f"{PY} -m models.whisper_lora.finetune {SMALL} --lr 1e-3 --steps 60 "
+                                     "--eval-every 60 --eval-clips 20"))):
         smi = gpu_monitor(f"{out}/gpu-{name}.csv", every=1)
         sh(f"{cmd} --name {name}", f"{out}/stdout-{name}.log")
         smi.terminate()
@@ -85,7 +95,17 @@ def trial():
 
 @app.function(**L40S, timeout=3 * 3600)
 def train(name: str, flags: str = "", predict: bool = True):
-    """Train LoRA, then (unless --no-predict, for runs that are only compared on dev) predict the test set and score."""
+    """Train one LoRA run on the L40S, then predict the test set and score it.
+
+    Args:
+        name: run name (folders checkpoints/<name>/ and eval/results/m4-<name>/).
+        flags: extra options for models/whisper_lora/finetune.py, e.g. "--lr 1e-3 --rank 8 --alpha 16"; they are
+            added after SMALL (whisper-small, 16 clips per update).
+        predict: False (--no-predict) for the learning-rate runs, which are only compared on dev WER.
+
+    Steps: record the machine and stop if torch has no GPU; sample GPU use every 5 s; train; record the adapter's
+    size; predict with zero_shot --fallback and score; rename eval/results/m3-<name> to m4-<name>.
+    """
     import os
     import time
 

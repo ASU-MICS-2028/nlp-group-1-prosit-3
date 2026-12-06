@@ -1,9 +1,15 @@
-"""Run a trained M1 BiLSTM + CTC checkpoint on the shared 1,000-clip test set.
+"""Transcribe the shared 1,000-clip test set with a trained M1 (BiLSTM + CTC) checkpoint, greedy decoding.
 
-Example:
+Run (as in models/rnn_ctc/kaggle_train.ipynb, after training):
     uv run python -m models.rnn_ctc.predict \
-        --checkpoint /content/drive/MyDrive/prosit3-m1/run1/best.pt \
-        --out eval/results/m1-bilstm-ctc-run1/predictions.csv
+        --checkpoint checkpoints/bilstm4-h512-sub-specaug/best.pt \
+        --out eval/results/m1-bilstm4-h512-sub-specaug/predictions.csv
+then score it with `uv run python -m common.score <predictions.csv>`.
+
+Reads: the checkpoint written by models.rnn_ctc.train, and the test clips listed in
+common/test_set.csv (downloaded by common.data.fetch_test_audio).
+Writes: predictions.csv with columns audio_id, hypothesis.
+`load_model` is also used by demo/app.py.
 """
 
 import argparse
@@ -19,6 +25,19 @@ from models.rnn_ctc.train import pick_device
 
 
 def load_model(checkpoint_path: Path, device: torch.device) -> BiLSTMCTC:
+    """Rebuild a trained BiLSTMCTC from a checkpoint, ready for inference.
+
+    Args:
+        checkpoint_path: a best.pt/last.pt written by train.save_checkpoint.
+        device: where to put the model.
+
+    Returns:
+        The model in eval mode (dropout off, BatchNorm uses its stored statistics).
+
+    Steps: load the checkpoint (weights_only=True: tensors and plain values only, no code);
+    build a model with the same settings as at training time, read from its "config"; copy in
+    the trained weights.
+    """
     ckpt = torch.load(checkpoint_path, map_location=device, weights_only=True)
     cfg = ckpt["config"]
     model = BiLSTMCTC(
@@ -34,6 +53,16 @@ def load_model(checkpoint_path: Path, device: torch.device) -> BiLSTMCTC:
 
 @torch.no_grad()
 def predict_test_set(checkpoint_path: Path, out_csv: Path) -> None:
+    """Transcribe every test clip and write predictions.csv.
+
+    Args:
+        checkpoint_path: the trained checkpoint.
+        out_csv: where to write the predictions.
+
+    Steps, one clip at a time (batch of 1, so no padding): load the 16 kHz audio, compute its
+    log-mel features, add a batch axis, run the model, greedy-decode, write one CSV row.
+    Progress is printed every 200 clips.
+    """
     device = pick_device()
     model = load_model(checkpoint_path, device)
     paths = fetch_test_audio()
@@ -44,17 +73,16 @@ def predict_test_set(checkpoint_path: Path, out_csv: Path) -> None:
         writer = csv.writer(f)
         writer.writerow(["audio_id", "hypothesis"])
         for idx, row in enumerate(rows, start=1):
-            audio = load_audio(paths[row["audio_id"]])
-            features = waveform_to_log_mel(audio).unsqueeze(0).to(device)
+            features = waveform_to_log_mel(load_audio(paths[row["audio_id"]])).unsqueeze(0).to(device)
             lengths = torch.tensor([features.shape[1]], dtype=torch.long, device=device)
             log_probs, out_lens = model(features, lengths)
-            hyp = greedy_decode(log_probs, out_lens)[0]
-            writer.writerow([row["audio_id"], hyp])
+            writer.writerow([row["audio_id"], greedy_decode(log_probs, out_lens)[0]])
             if idx % 200 == 0 or idx == len(rows):
                 print(f"Predicted {idx}/{len(rows)} clips")
 
 
 def main() -> None:
+    """Command-line entry point: read --checkpoint and --out, then run `predict_test_set`."""
     ap = argparse.ArgumentParser(description="Predict on common/test_set.csv with an M1 checkpoint.")
     ap.add_argument("--checkpoint", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True, help="Output predictions.csv path.")

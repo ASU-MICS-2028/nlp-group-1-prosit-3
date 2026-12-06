@@ -1,17 +1,26 @@
-"""M3: fine-tune all of Whisper's weights on AfriSpeech-200.
+"""M3: fine-tune all of Whisper's weights on AfriSpeech-200 (full fine-tune). M4 (models/whisper_lora) reuses this loop.
 
-    # smoke test on the laptop: tiny model, a few dev clips, loss should go down
+How it is run (from the repo root):
+
+    # smoke test on the laptop: tiny model, a few dev clips, the loss should go down
     uv run python -m models.whisper_full.finetune --model openai/whisper-tiny --train-split dev --steps 30 --eval-clips 0
-    # the real run, on Kaggle (see knowledge/how-to-train-on-kaggle.md)
-    uv run python -m models.whisper_full.finetune --model openai/whisper-small --steps 4000 --batch 8 --accumulate 2 --max-hours 10
+    # the recorded runs, on a Kaggle T4 (see knowledge/how-to-train-on-kaggle.md and eval/results/m3-*/run.md)
+    uv run python -m models.whisper_full.finetune --name whisper-small-afrispeech --model openai/whisper-small --steps 4000 --batch 8 --accumulate 2 --max-hours 10
 
-Trains on --train-split, checks WER on --eval-clips dev clips every --eval-every steps.
-Proof of the run (committed): eval/results/m3-<name>/ holds train.log (every printed line),
-train_log.csv (one row per logged step) and environment.json (git commit, GPU, versions, settings).
-Weights (never committed): checkpoints/<name>/best is the best dev WER, checkpoints/<name>/last is the
-state to resume from. Running the same command again resumes from last; --max-hours stops cleanly
-before a time-limited session (Kaggle: 12 h) is killed. Predict with:
-    uv run python -m models.whisper_full.zero_shot checkpoints/<name>/best --fallback
+The model. Whisper is an encoder-decoder Transformer. The encoder reads 30 s of audio as a log-mel spectrogram; the
+decoder writes the transcript one token (word piece) at a time, each time looking at the encoder's output
+(cross-attention) and at the tokens written so far. Its output starts with special tokens that say what to do:
+<|startoftranscript|><|en|><|transcribe|><|notimestamps|>, then the text, then <|endoftext|>.
+Fine-tuning uses the ordinary next-token cross-entropy loss ("teacher forcing": the decoder is fed the true
+previous tokens). Every weight is trained (about 244 M for whisper-small).
+
+Reads: the AfriSpeech Parquet files (common.data.split_files). Writes:
+- eval/results/m3-<name>/: train.log (every printed line), train_log.csv (step, loss, lr, time, dev WER) and one
+  environment-session-*.json per session (git commit, GPU, library versions, command arguments). Committed as proof.
+- checkpoints/<name>/best (best dev WER) and checkpoints/<name>/last (trainer.pt, to resume). Never committed.
+Running the same command again resumes from last; --max-hours stops cleanly before a time-limited session
+(Kaggle: 12 h) is killed. Next step in the pipeline:
+    uv run python -m models.whisper_full.zero_shot checkpoints/<name>/best --fallback    # then common.score
 """
 
 import argparse
@@ -33,11 +42,22 @@ from common.runlog import RunLog, environment, save_json
 from common.score import normalize
 
 MAX_SECONDS = 30  # Whisper hears 30 s at most; longer training clips would be cut mid-sentence
-MAX_LABEL_TOKENS = 448  # Whisper's decoder length
+MAX_LABEL_TOKENS = 448  # the longest output Whisper's decoder can write
 
 
 def pad_labels(labels: list[list[int]], start_token: int | None = None) -> torch.Tensor:
-    """Pad token lists with -100, which the loss ignores. The model adds the start token itself, so drop it."""
+    """Make one rectangular label tensor out of token lists of different lengths.
+
+    Args:
+        labels: one list of token ids per clip.
+        start_token: id of <|startoftranscript|>. If a list begins with it, it is dropped: the model builds the
+            decoder input by shifting the labels right and putting this start token in front itself, so keeping it
+            would make the decoder see it twice and learn to predict it.
+
+    Returns:
+        A (batch, longest) tensor, shorter lists padded with -100. The cross-entropy loss ignores positions whose
+        label is -100, so padding is never learned as text and never counts in the loss.
+    """
     if start_token is not None:
         labels = [l[1:] if l and l[0] == start_token else l for l in labels]
     width = max(len(l) for l in labels)
@@ -45,8 +65,11 @@ def pad_labels(labels: list[list[int]], start_token: int | None = None) -> torch
 
 
 def save_state(path: Path, model, opt, sched, scaler, step: int, best: float) -> None:
-    """Everything needed to carry on after a disconnect. Written to a temporary file first, so a kill mid-save
-    leaves the previous state intact."""
+    """Save everything needed to carry on after a stop: weights, optimizer, scheduler, scaler, step and best WER.
+
+    Written to trainer.pt.tmp first, then renamed to trainer.pt (a rename is atomic), so a kill mid-save leaves
+    the previous state intact. Also used by models/wav2vec2/finetune.py.
+    """
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
     state = {"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
@@ -56,7 +79,11 @@ def save_state(path: Path, model, opt, sched, scaler, step: int, best: float) ->
 
 
 def load_state(path: Path, model, opt, sched, scaler) -> tuple[int, float]:
-    """Restore a saved state into the given objects; returns (step, best dev WER), or (0, inf) when there is none."""
+    """Restore what save_state wrote into the given objects.
+
+    Returns:
+        (step, best dev WER) of the saved run, or (0, inf) when path holds no trainer.pt (a fresh start).
+    """
     file = Path(path) / "trainer.pt"
     if not file.exists():
         return 0, float("inf")
@@ -69,7 +96,17 @@ def load_state(path: Path, model, opt, sched, scaler) -> tuple[int, float]:
 
 
 def clips(split: str, seed: int, limit: int | None = None):
-    """Yield (audio, transcript) forever, in shuffled order, reading one Parquet chunk at a time (train is 55 GB)."""
+    """Yield (audio, transcript) pairs forever, in a shuffled order.
+
+    Args:
+        split: "train", "dev" or "test" (AfriSpeech-200 Parquet files).
+        seed: seed for the shuffle, so a run is repeatable (a resumed session passes a new one).
+        limit: use only the first `limit` Parquet files (disk limit, smoke tests); None means all.
+
+    Steps: shuffle the files; read one file at a time in chunks of 64 rows (train is 55 GB); keep clips of at most
+    MAX_SECONDS with a non-empty transcript; shuffle; decode each clip to a 16 kHz mono waveform; yield it with its
+    transcript (spaces tidied, case and punctuation kept: Whisper learns to write them). Repeats when done.
+    """
     rng = random.Random(seed)
     files = split_files(split, limit)
     while True:
@@ -85,6 +122,20 @@ def clips(split: str, seed: int, limit: int | None = None):
 
 
 def make_batch(items, processor, device):
+    """Turn a list of (audio, transcript) pairs into Whisper inputs and labels (the data collator).
+
+    Args:
+        items: list of (waveform, transcript) from clips().
+        processor: a WhisperProcessor made with language="en", task="transcribe", so the tokenizer puts
+            <|startoftranscript|><|en|><|transcribe|><|notimestamps|> before the text and <|endoftext|> after it.
+        device: where to put the tensors.
+
+    Returns:
+        (input_features, labels):
+        - input_features: log-mel spectrograms, each padded or cut to 30 s (shape batch x 80 x 3000).
+        - labels: token ids cut to MAX_LABEL_TOKENS, start token removed and padded with -100 (see pad_labels).
+          The model computes the cross-entropy loss from these labels itself.
+    """
     audio, text = zip(*items)
     features = processor.feature_extractor(list(audio), sampling_rate=16000, return_tensors="pt").input_features
     labels = [l[:MAX_LABEL_TOKENS] for l in processor.tokenizer(list(text)).input_ids]
@@ -93,9 +144,15 @@ def make_batch(items, processor, device):
 
 
 def dev_wer(model, processor, device, n: int) -> float:
+    """Word error rate on the first n dev clips (the same clips every time, so numbers compare across steps).
+
+    Decodes with model.generate, forcing English transcription (language="en", task="transcribe") and allowing up
+    to MAX_LABEL_TOKENS - 8 new tokens (room for the special tokens at the start). Greedy, no temperature fallback,
+    to keep the check quick. Both texts are normalised as the scorer does. The model goes back to train mode after.
+    """
     model.eval()
     refs, hyps = [], []
-    data = clips("dev", seed=0)  # same dev clips every time, so the numbers compare
+    data = clips("dev", seed=0)
     with torch.no_grad():
         for _ in range(n):
             audio, text = next(data)
@@ -107,7 +164,24 @@ def dev_wer(model, processor, device, n: int) -> float:
     return jiwer.wer(refs, hyps)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None, wrap_model=lambda model: model) -> None:
+    """Parse the options, then fine-tune Whisper, checking dev WER and saving as it goes.
+
+    Args:
+        argv: command-line options; None reads them from the real command line.
+        wrap_model: applied to the loaded Whisper before training. Identity here (every weight trains);
+            models/whisper_lora/finetune.py passes a function that freezes Whisper and adds LoRA adapters.
+
+    Steps:
+    1. Load processor and model. forced_decoder_ids is cleared because language and task are passed to
+       generate() instead. AdamW; the learning rate rises linearly for --warmup steps, then falls linearly to 0.
+    2. Resume from checkpoints/<name>/last if it exists.
+    3. Each step: --accumulate batches of --batch clips, each loss divided by --accumulate so the gradients add up
+       to one batch of batch x accumulate clips. On a GPU the forward pass runs in float16 (autocast) and a
+       GradScaler stops small gradients rounding to zero. Gradients are clipped to norm 1, then one update.
+    4. Every --eval-every steps: dev WER on --eval-clips clips, save to best if it improved, save last.
+    5. Stop and save after --max-hours; the same command resumes.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="openai/whisper-small")
     ap.add_argument("--train-split", default="train")
@@ -122,7 +196,7 @@ def main() -> None:
     ap.add_argument("--max-hours", type=float, default=None, help="save and stop after this long (resume later)")
     ap.add_argument("--name", default=None)
     ap.add_argument("--seed", type=int, default=42)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     name = args.name or f"{args.model.split('/')[-1]}-afrispeech"
     results = Path("eval/results") / f"m3-{name}"
@@ -131,12 +205,12 @@ def main() -> None:
 
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     processor = WhisperProcessor.from_pretrained(args.model, language="en", task="transcribe")
-    model = WhisperForConditionalGeneration.from_pretrained(args.model).to(device)
-    model.generation_config.forced_decoder_ids = None  # language and task are passed to generate() instead
+    model = wrap_model(WhisperForConditionalGeneration.from_pretrained(args.model)).to(device)
+    model.generation_config.forced_decoder_ids = None
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
     warm = max(1, args.warmup)
-    sched = torch.optim.lr_scheduler.LambdaLR(  # linear warm-up, then linear decay to 0
+    sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min((s + 1) / warm, max(0.0, (args.steps - s) / max(1, args.steps - warm))))
     use_amp = device == "cuda"
     scaler = torch.amp.GradScaler(enabled=use_amp)
@@ -151,51 +225,49 @@ def main() -> None:
     data = clips(args.train_split, args.seed + done, args.train_files)  # a resumed session sees a new shuffle
 
     new_csv = not (results / "train_log.csv").exists()
-    table = open(results / "train_log.csv", "a", newline="", encoding="utf-8")
-    rows = csv.writer(table)
-    if new_csv:
-        rows.writerow(["step", "loss", "lr", "session_seconds", "dev_wer"])
+    with open(results / "train_log.csv", "a", newline="", encoding="utf-8") as table:
+        rows = csv.writer(table)
+        if new_csv:
+            rows.writerow(["step", "loss", "lr", "session_seconds", "dev_wer"])
 
-    model.train()
-    start = time.time()
-    step = done
-    for step in range(done + 1, args.steps + 1):
-        for _ in range(args.accumulate):
-            feats, labels = make_batch([next(data) for _ in range(args.batch)], processor, device)
-            with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=use_amp):
-                loss = model(input_features=feats, labels=labels).loss / args.accumulate
-            scaler.scale(loss).backward()
-        scaler.unscale_(opt)
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        scaler.step(opt)
-        scaler.update()
-        opt.zero_grad()
-        sched.step()
-        wer = ""
-        if args.eval_clips and (step % args.eval_every == 0 or step == args.steps):
-            wer = dev_wer(model, processor, device, args.eval_clips)
-            log(f"step {step}  dev WER {wer:.3f} on {args.eval_clips} clips")
-            if wer < best:
-                best = wer
-                model.save_pretrained(best_dir)
-                processor.save_pretrained(best_dir)
-                log(f"  saved best to {best_dir}")
-        if step % 10 == 0 or wer != "":
-            lr = sched.get_last_lr()[0]
-            log(f"step {step}  loss {loss.item() * args.accumulate:.3f}  lr {lr:.2e}  {time.time() - start:.0f}s")
-            rows.writerow([step, f"{loss.item() * args.accumulate:.4f}", f"{lr:.3e}", f"{time.time() - start:.0f}",
-                           f"{wer:.4f}" if wer != "" else ""])
-            table.flush()
-        if step % args.eval_every == 0:
-            save_state(last_dir, model, opt, sched, scaler, step, best)
-        if args.max_hours and time.time() - start > args.max_hours * 3600:
-            save_state(last_dir, model, opt, sched, scaler, step, best)
-            log(f"=== stopped at step {step} after {args.max_hours} h; run the same command again to resume")
-            table.close()
-            return
-    table.close()
+        model.train()
+        start = time.time()
+        step = done
+        for step in range(done + 1, args.steps + 1):
+            for _ in range(args.accumulate):
+                feats, labels = make_batch([next(data) for _ in range(args.batch)], processor, device)
+                with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=use_amp):
+                    loss = model(input_features=feats, labels=labels).loss / args.accumulate
+                scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(opt)
+            scaler.update()
+            opt.zero_grad()
+            sched.step()
+            wer = ""
+            if args.eval_clips and (step % args.eval_every == 0 or step == args.steps):
+                wer = dev_wer(model, processor, device, args.eval_clips)
+                log(f"step {step}  dev WER {wer:.3f} on {args.eval_clips} clips")
+                if wer < best:
+                    best = wer
+                    model.save_pretrained(best_dir)
+                    processor.save_pretrained(best_dir)
+                    log(f"  saved best to {best_dir}")
+            if step % 10 == 0 or wer != "":
+                lr, full_loss = sched.get_last_lr()[0], loss.item() * args.accumulate
+                log(f"step {step}  loss {full_loss:.3f}  lr {lr:.2e}  {time.time() - start:.0f}s")
+                rows.writerow([step, f"{full_loss:.4f}", f"{lr:.3e}", f"{time.time() - start:.0f}",
+                               f"{wer:.4f}" if wer != "" else ""])
+                table.flush()
+            if step % args.eval_every == 0:
+                save_state(last_dir, model, opt, sched, scaler, step, best)
+            if args.max_hours and time.time() - start > args.max_hours * 3600:
+                save_state(last_dir, model, opt, sched, scaler, step, best)
+                log(f"=== stopped at step {step} after {args.max_hours} h; run the same command again to resume")
+                return
     save_state(last_dir, model, opt, sched, scaler, step, best)
-    if not args.eval_clips:
+    if not args.eval_clips:  # no dev checks (smoke test): the final weights are the "best"
         model.save_pretrained(best_dir)
         processor.save_pretrained(best_dir)
     log(f"=== done: step {step}, {time.time() - start:.0f}s this session; best dev WER {best:.3f}; checkpoint {best_dir}")

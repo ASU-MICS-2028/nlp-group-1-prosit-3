@@ -1,10 +1,16 @@
-"""Regenerate every folder index (README.md) from the files' frontmatter.
+"""Regenerate every folder index (README.md) from the frontmatter of the files in that folder.
+
+Run (plain python3, no project dependencies):
 
     python3 scripts/build_indexes.py           # rewrite the indexes
-    python3 scripts/build_indexes.py --check   # exit 1 if any index is stale (hook and CI)
+    python3 scripts/build_indexes.py --check   # exit 1 if any index is stale (pre-commit hook and CI)
 
-Everything above the `<!-- index -->` line in a README is kept; everything below is replaced.
-Nobody edits below that line by hand, so parallel PRs never fight over an index.
+Reads: the README.md of each folder in FOLDERS, and the `---` frontmatter block at the top of every
+note, decision, change, plan and eval/results/<run>/run.md.
+Writes: the part of each README.md below the `<!-- index -->` line (a markdown table of the folder's files).
+
+Everything above the marker line is kept; everything below is replaced. Nobody edits below that line by
+hand, so two pull requests that each add a note never conflict over the index: each just reruns this.
 """
 
 import argparse
@@ -26,10 +32,22 @@ FOLDERS = [
 
 
 def read_frontmatter(path: Path) -> dict[str, str]:
+    """Read the `key: value` lines between the opening and closing `---` lines at the top of a file.
+
+    This is a deliberately tiny parser, not a YAML library, so the script needs nothing installed.
+    Each value is stripped of spaces and surrounding double quotes; lists like `[asr, rnn]` stay plain text.
+
+    Returns:
+        Dict of frontmatter keys to values.
+
+    Raises:
+        ValueError: when the file has no frontmatter block or no title (every indexed file needs one).
+    """
     lines = path.read_text().splitlines()
-    if not lines or lines[0].strip() != "---" or "---" not in [l.strip() for l in lines[1:]]:
+    stripped = [line.strip() for line in lines[1:]]
+    if not lines or lines[0].strip() != "---" or "---" not in stripped:
         raise ValueError(f"{path}: no frontmatter (the file must start with a --- block)")
-    end = [l.strip() for l in lines[1:]].index("---") + 1
+    end = stripped.index("---") + 1
     meta = {}
     for line in lines[1:end]:
         if ":" in line:
@@ -41,8 +59,17 @@ def read_frontmatter(path: Path) -> dict[str, str]:
 
 
 def table(folder: Path, pattern: str, columns: list[str]) -> str:
+    """Build the markdown index table for one folder.
+
+    Lists the files matching pattern (sorted by path, skipping README.md and TEMPLATE files), one row
+    each: the title linked to the file, then the requested frontmatter columns ("" when missing).
+    A "|" inside a value is escaped so it does not break the table.
+    """
     files = sorted(p for p in folder.glob(pattern) if p.name != "README.md" and not p.name.startswith("TEMPLATE"))
-    cell = lambda s: s.replace("|", "\\|")
+
+    def cell(s):
+        return s.replace("|", "\\|")
+
     rows = ["| Title | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
     for p in files:
         meta = read_frontmatter(p)
@@ -52,6 +79,7 @@ def table(folder: Path, pattern: str, columns: list[str]) -> str:
 
 
 def check_decision_numbers(folder: Path) -> None:
+    """Raise ValueError if two decision records share a number (e.g. two people both made 0012-*.md)."""
     seen = {}
     for p in sorted(folder.glob("[0-9]*.md")):
         number = re.match(r"\d+", p.name).group()
@@ -61,6 +89,17 @@ def check_decision_numbers(folder: Path) -> None:
 
 
 def build(root: Path) -> dict[Path, str]:
+    """Compute the new text of every index under root, without writing anything.
+
+    For each folder in FOLDERS that has a README.md: check decision numbers (decisions folder only),
+    keep the README's text up to the marker, and append a fresh table.
+
+    Returns:
+        Dict from README path to its new full text.
+
+    Raises:
+        ValueError: when a README lacks the marker line, or a file's frontmatter is invalid.
+    """
     out = {}
     for name, pattern, columns in FOLDERS:
         readme = root / name / "README.md"
@@ -76,6 +115,11 @@ def build(root: Path) -> dict[Path, str]:
 
 
 def main(argv=None) -> int:
+    """Command-line entry: rewrite stale indexes, or with --check only report them.
+
+    --root picks the repo folder (tests point it at a temporary folder). Only files whose text changed
+    are written. Returns the exit code: 0 when all is well, 1 on an error or (with --check) a stale index.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
