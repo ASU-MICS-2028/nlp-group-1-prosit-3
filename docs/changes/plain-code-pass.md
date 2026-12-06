@@ -2,7 +2,7 @@
 title: Plain-code pass - dense one-liners rewritten as step-by-step code, behaviour unchanged
 owner: Eric Sunu
 issue: "none (second pass on the submission clean-up, #44)"
-pr: "pending"
+pr: "#46"
 ai-use: Claude Code rewrote the lines and ran the checks; Eric asked for the pass and set its aim (basic code, no shortcuts)
 ---
 
