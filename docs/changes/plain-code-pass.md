@@ -57,7 +57,7 @@ The shortcuts removed: `lambda` (a nameless one-line function), comprehensions w
 
 - **What AI did:** Claude Code found the shortcuts, rewrote them, wrote the old-vs-new checks and ran every check above.
 - **What the owner did themselves:** Eric asked for the pass after Joseph's clean-up, and set its aim: basic code, no shortcuts.
-- **How the owner checked the AI's part:** [ERIC'S ANSWER: what you checked yourself, in your own words]
+- **How the owner checked the AI's part:** Eric ran `uv run pytest -q` (62 passed), re-ran `eval/error_analysis.py` and saw `git status --short eval/results` show no change, and read the diff of his own file, `models/whisper_lora/finetune.py`.
 
 ## Produced
 
