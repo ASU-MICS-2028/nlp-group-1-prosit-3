@@ -3,7 +3,7 @@
 import numpy as np
 import soundfile as sf
 
-from demo.app import (MODELS, STILL_UPLOADING, TOO_SHORT, clip_choices, local_clip, make_live_handler,
+from demo.app import (MODELS, STILL_UPLOADING, TOO_SHORT, WAITING, clip_choices, local_clip, make_live_handler,
                       predictions, saved_wer, show_clip, word_diff)
 
 
@@ -55,13 +55,20 @@ def test_show_clip_uses_saved_predictions_without_audio(tmp_path):
     assert len(out) == 3 + 2 * 2 and out[4].startswith("WER on this clip")
 
 
-def test_live_handler_is_friendly_while_the_phone_is_still_uploading(tmp_path):
+def test_live_handler_streams_one_model_at_a_time_and_is_friendly_without_audio(tmp_path):
     fake = {"a": lambda audio: " hello ", "b": lambda audio: ""}
     run = make_live_handler(fake, ["a", "b"], "CPU")
-    assert run(None) == [STILL_UPLOADING, ""] * 2
+    assert list(run(None)) == [[STILL_UPLOADING, ""] * 2]
     short, long = tmp_path / "short.wav", tmp_path / "long.wav"
     sf.write(short, np.zeros(1000, dtype=np.float32), 16000)
     sf.write(long, np.zeros(44100, dtype=np.float32), 44100)  # another sample rate is resampled
-    assert run(str(short)) == [TOO_SHORT, ""] * 2
-    out = run(str(long))
-    assert out[0] == "hello" and out[2] == "(no words recognised)" and out[1].endswith("s on CPU")
+    assert list(run(str(short))) == [[TOO_SHORT, ""] * 2]
+    steps = list(run(str(long)))
+    assert steps[0] == [WAITING, ""] * 2  # every column says it is queued before the first model runs
+    assert steps[1][0] == "hello" and steps[1][1].endswith("s on CPU") and steps[1][2] == WAITING
+    assert steps[-1][2] == "(no words recognised)" and len(steps) == 3
+
+
+def test_every_headline_model_has_a_saved_score():
+    assert list(MODELS) == ["m3", "m4", "m3zs", "m2", "m1lm", "m1"]
+    assert all(saved_wer(m["run"]) is not None for m in MODELS.values())

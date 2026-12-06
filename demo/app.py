@@ -1,12 +1,14 @@
-"""Ayamra dictation demo (issue #8): the consultant's RNN (M1) against our fine-tuned Whisper (M3), side by side.
+"""Ayamra dictation demo (issue #8): the six headline models side by side, from our fine-tuned Whisper (M3) to the consultant's RNN (M1).
 
     M3_DIR=~/models/m3-whisper-small-afrispeech-4k M1_CKPT=~/models/m1-bilstm4-h512-sub-specaug/best.pt \
     M1_LM=~/models/m1-bilstm4-h512-lm4/lm4.arpa python -m demo.app    # from the repo root; see demo/README.md
 
-Optional: PORT (default 7860), SHARE=1 for a public https link. M1_LM unset hides the language-model column.
+Optional: PORT (default 7860), SHARE=1 for a public https link. Each of these, unset, hides its column:
+M1_LM (KenLM file), M2_DIR (wav2vec2 folder), M4_DIR (LoRA adapter folder), M3_ZEROSHOT (e.g. openai/whisper-small).
 
 Two tabs:
-- Live: record or upload a clip, every loaded model transcribes it, with its time.
+- Live: record or upload a clip; once it has uploaded, every loaded model transcribes it in turn, with its time.
+  The button label shows the state: Recording, Uploading audio, Transcribing.
 - Test clips: pick a clip from common/test_set.csv and see each model's saved transcript from
   eval/results/<run>/predictions.csv, its mistakes highlighted. No model runs, so it cannot fail.
 
@@ -31,20 +33,30 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "eval" / "results"
 CLIP_CACHE = ROOT / "data" / "afrispeech-test"  # where common.data.fetch_test_audio writes the test clips
 
-MODELS = {  # column order on screen; "run" is the eval/results folder its WER and saved predictions come from
+MODELS = {  # screen order (two rows of three); "run" is the eval/results folder its WER and saved predictions come from
     "m3": {"tag": "M3, our recommendation", "name": "Fine-tuned Whisper-small", "params": "242M parameters",
            "run": "m3-whisper-small-afrispeech",
            "about": "Transformer pre-trained on 680,000 hours of speech, then fine-tuned 4,000 steps on AfriSpeech-200."},
+    "m4": {"tag": "M4, the light alternative", "name": "Whisper-small + LoRA r32", "params": "242M + 3.5M adapter",
+           "run": "m4-whisper-small-lora-r32",
+           "about": "The same pre-trained Whisper, frozen, with small rank-32 adapters trained on AfriSpeech-200 (1.5% of the weights)."},
+    "m3zs": {"tag": "M3, day one", "name": "Whisper-small, zero-shot", "params": "242M parameters",
+             "run": "m3-whisper-small-zeroshot-fallback",
+             "about": "Pre-trained Whisper as downloaded, never trained on AfriSpeech. Forced English, temperature fallback."},
+    "m2": {"tag": "M2, self-supervised encoder", "name": "wav2vec 2.0 base, fine-tuned", "params": "95M parameters",
+           "run": "m2-wav2vec2-base-960h-keephead-nounk",
+           "about": "Pre-trained on unlabelled speech, fine-tuned on AfriSpeech-200 with its letter layer. Cannot write digits."},
+    "m1lm": {"tag": "M1 + language model", "name": "BiLSTM + CTC + word 4-gram", "params": "23.7M + 4-gram LM",
+             "run": "m1-bilstm4-h512-lm4",
+             "about": "The consultant's RNN, decoded by beam search (width 64) with a KenLM 4-gram of the training transcripts."},
     "m1": {"tag": "M1, the consultant's RNN", "name": "BiLSTM + CTC, greedy", "params": "23.7M parameters",
            "run": "m1-bilstm4-h512-sub-specaug",
            "about": "4-layer bidirectional LSTM trained from scratch on AfriSpeech-200, spelling letter by letter."},
-    "m1lm": {"tag": "M1 + language model", "name": "BiLSTM + CTC + word 4-gram", "params": "23.7M + 4-gram LM",
-             "run": "m1-bilstm4-h512-lm4",
-             "about": "The same RNN, decoded by beam search (width 64) with a KenLM 4-gram of the training transcripts."},
 }
 LM_ALPHA, LM_BETA, LM_BEAM = 0.5, 0.0, 64  # chosen on dev in issue #36 (eval/results/m1-bilstm4-h512-lm4)
-STILL_UPLOADING = ("No audio yet. If you just stopped recording, the clip may still be uploading "
-                   "(slow on phones): wait a second and press Transcribe.")
+STILL_UPLOADING = ("No audio yet. Record or upload a clip; it is transcribed by itself as soon as it has "
+                   "finished uploading.")
+WAITING = "Waiting for its turn..."
 TOO_SHORT = "The clip is shorter than half a second. Record a full sentence and try again."
 COLORS = {"wrong": "#f87171", "missed": "#fbbf24", "extra": "#a78bfa"}
 
@@ -125,19 +137,24 @@ def show_clip(audio_id: str, rows: dict[str, dict], keys: list[str], cache: Path
 
 
 def make_live_handler(fns: dict, keys: list[str], hardware: str):
-    """The Live tab's callback: audio path -> (transcript, time) per model, with a friendly message if no audio."""
+    """The Live tab's callback, a generator: audio path -> (transcript, time) per model, one model at a time,
+    so each column fills in as soon as its model finishes. A friendly message if there is no usable audio."""
     def run(path):
         if not path:  # phones fire the event before the recording has finished uploading
-            return [STILL_UPLOADING, ""] * len(keys)
+            yield [STILL_UPLOADING, ""] * len(keys)
+            return
         audio = load_audio(path)  # librosa: any rate, any channels -> mono 16 kHz
         if len(audio) < 8000:
-            return [TOO_SHORT, ""] * len(keys)
-        out = []
-        for k in keys:
+            yield [TOO_SHORT, ""] * len(keys)
+            return
+        out = [WAITING, ""] * len(keys)
+        yield list(out)
+        for i, k in enumerate(keys):
             start = time.perf_counter()
             text = fns[k](audio)
-            out += [text.strip() or "(no words recognised)", f"{time.perf_counter() - start:.2f} s on {hardware}"]
-        return out
+            out[2 * i: 2 * i + 2] = [text.strip() or "(no words recognised)",
+                                     f"{time.perf_counter() - start:.2f} s on {hardware}"]
+            yield list(out)
     return run
 
 
@@ -184,6 +201,24 @@ def load_models() -> tuple[dict, str]:
 
     fns = {"m3": lambda audio: whisper(audio, generate_kwargs=gen)["text"],
            "m1": lambda audio: greedy_decode(*rnn_log_probs(audio))[0]}
+
+    def whisper_fn(name):  # same decoding as M3; a LoRA folder loads its base model plus the adapter (needs peft)
+        asr = pipeline("automatic-speech-recognition", model=name, device=device,
+                       dtype=torch.float16 if cuda else torch.float32, chunk_length_s=30)
+        return lambda audio: asr(audio, generate_kwargs=gen)["text"]
+
+    # Optional columns: each env var unset hides its column.
+    if os.environ.get("M3_ZEROSHOT"):  # e.g. openai/whisper-small (downloaded from the Hugging Face Hub)
+        fns["m3zs"] = whisper_fn(os.environ["M3_ZEROSHOT"])
+    if os.environ.get("M4_DIR"):
+        fns["m4"] = whisper_fn(str(need("M4_DIR")))
+    if os.environ.get("M2_DIR"):
+        from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+
+        from models.wav2vec2.predict import transcribe
+        w2v_proc = Wav2Vec2Processor.from_pretrained(str(need("M2_DIR")))
+        w2v = Wav2Vec2ForCTC.from_pretrained(str(need("M2_DIR"))).to(device).eval()
+        fns["m2"] = lambda audio: transcribe(audio, w2v, w2v_proc, device)  # greedy, <unk> -> space, like its test run
 
     lm_path = os.environ.get("M1_LM")
     if not lm_path:
@@ -271,17 +306,39 @@ def build_ui(fns: dict, hardware: str):
                              label="Dictate a sentence, or upload a clip (any format)")
             button = gr.Button("Transcribe", variant="primary")
             live_out = []
-            with gr.Row(equal_height=False):
-                for k in live_keys:
-                    with gr.Column(min_width=260):
-                        gr.HTML(card(k))
-                        live_out += [gr.Textbox(label="Transcript", lines=5), gr.Markdown()]
+            for row in (live_keys[:3], live_keys[3:]):
+                with gr.Row(equal_height=False):
+                    for k in row:
+                        with gr.Column(min_width=260):
+                            gr.HTML(card(k))
+                            live_out += [gr.Textbox(label="Transcript", lines=4), gr.Markdown()]
             run = make_live_handler(fns, live_keys, hardware)
-            button.click(run, audio, live_out)
-            # Transcribe when the clip has actually arrived on the server. stop_recording fires before a phone
-            # finishes uploading, which gave "no audio yet"; change fires once the file is in place.
-            auto = lambda path: run(path) if path else [gr.update()] * len(live_out)  # noqa: E731  (cleared: keep text)
-            audio.change(auto, audio, live_out)
+            idle = gr.update(value="Transcribe", interactive=True)
+
+            def busy(label):
+                return gr.update(value=label, interactive=False)
+
+            def transcribe(path):  # the button's label is the status: Uploading -> Transcribing -> Transcribe
+                if not path:
+                    yield [idle, *next(run(None))]
+                    return
+                for out in run(path):
+                    yield [busy("Transcribing..."), *out]
+                yield [idle, *out]
+
+            def on_new_audio(path):  # a cleared clip (new recording, X) changes nothing
+                if path:
+                    yield from transcribe(path)
+                else:
+                    yield [gr.update()] * (1 + len(live_out))
+
+            # Phones fire stop_recording before the clip has reached the server, so the button is locked until
+            # change fires, which happens once the file is in place, and transcription then starts by itself.
+            audio.start_recording(lambda: busy("Recording..."), None, button, queue=False)
+            audio.stop_recording(lambda: busy("Uploading audio..."), None, button, queue=False)
+            audio.clear(lambda: idle, None, button, queue=False)
+            audio.change(on_new_audio, audio, [button, *live_out], show_progress="minimal")
+            button.click(transcribe, audio, [button, *live_out], show_progress="minimal")
 
         with gr.Tab("Test clips: saved results"):
             gr.Markdown("Each model's transcript of a test clip, saved when it was scored. Nothing runs here. "

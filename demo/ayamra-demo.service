@@ -2,7 +2,7 @@
 # Copy to /etc/systemd/system/ayamra-demo.service, replace USER and the paths, then:
 #   sudo systemctl daemon-reload && sudo systemctl enable --now ayamra-demo
 [Unit]
-Description=Ayamra dictation demo (Gradio, RNN vs fine-tuned Whisper)
+Description=Ayamra dictation demo (Gradio, six headline models side by side)
 After=network-online.target
 Wants=network-online.target
 
@@ -12,6 +12,9 @@ WorkingDirectory=/home/USER/nlp-group-1-prosit-3
 Environment=M3_DIR=/home/USER/models/m3-whisper-small-afrispeech-4k
 Environment=M1_CKPT=/home/USER/models/m1-bilstm4-h512-sub-specaug/best.pt
 Environment=M1_LM=/home/USER/models/m1-bilstm4-h512-lm4/lm4.arpa
+Environment=M2_DIR=/home/USER/models/m2-wav2vec2-base-960h-keephead
+Environment=M4_DIR=/home/USER/models/m4-whisper-small-lora-r32
+Environment=M3_ZEROSHOT=openai/whisper-small
 Environment=PORT=7860
 # Environment=SHARE=1
 ExecStart=/home/USER/nlp-group-1-prosit-3/.venv/bin/python -m demo.app

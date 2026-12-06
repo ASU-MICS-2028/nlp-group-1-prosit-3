@@ -3,6 +3,7 @@
 torch
 gradio>=6,<7
 transformers>=5
+peft   # the LoRA (M4) column
 librosa
 soundfile
 jiwer

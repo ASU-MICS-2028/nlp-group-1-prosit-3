@@ -6,8 +6,11 @@ One web page, two tabs, built with Gradio (`demo/app.py`):
   1. **M3, fine-tuned Whisper-small** (our recommendation), decoded exactly like its test run: forced English, temperature fallback (`models/whisper_full/zero_shot.py::generate_kwargs`).
   2. **M1, BiLSTM + CTC, greedy** (the consultant's RNN, 4 layers, hidden 512), through `models/rnn_ctc/`.
   3. **M1 + word 4-gram LM** (beam 64, alpha 0.5, beta 0.0, from issue #36). Shown only when `M1_LM` is set and `pyctcdecode` and `kenlm` are installed.
+  4. **M4, Whisper-small + LoRA r32** (`M4_DIR`, needs `peft`), decoded like M3.
+  5. **M3, Whisper-small zero-shot** (`M3_ZEROSHOT=openai/whisper-small`), decoded like M3.
+  6. **M2, wav2vec 2.0 fine-tuned** (`M2_DIR`), greedy, `<unk>` replaced by a space as in its test run.
 
-  Each column shows the transcript and how long that model took. Transcription starts by itself when you stop recording or finish uploading; the button runs it again.
+  Columns 3 to 6 are optional: an unset variable hides that column. Each column shows the transcript and how long that model took; columns fill in one model at a time. Transcription starts by itself once the clip has finished uploading. While it uploads the button is locked and reads "Uploading audio...", then "Transcribing...", so a slow phone upload no longer gives a "no audio" message.
 - **Test clips: saved results.** Pick one of 30 short test clips: the page shows the reference transcript and each model's saved transcript from `eval/results/<run>/predictions.csv`, with wrong, missed and extra words highlighted, and that clip's WER. No model runs, so this tab still works if the live models fail. The clip plays only if its audio is already on the machine (`data/afrispeech-test/`, written by `common.data.fetch_test_audio`); the page never downloads it.
 
 The test WER on each model card is read from `eval/results/<run>/scores.json` when the page starts, never typed in. The LM column shows "not saved on this branch" until `eval/results/m1-bilstm4-h512-lm4/` (issue #36) is merged.
@@ -23,10 +26,13 @@ From the team Google Drive folder `prosit 3/models/` (link on issue #8), downloa
 | `m3-whisper-small-afrispeech-4k/` (whole folder, about 1 GB) | `~/models/m3-whisper-small-afrispeech-4k/` | `M3_DIR` |
 | `m1-bilstm4-h512-sub-specaug/best.pt` (271 MB) | `~/models/m1-bilstm4-h512-sub-specaug/best.pt` | `M1_CKPT` |
 | `m1-bilstm4-h512-lm4/lm4.arpa.gz` | `~/models/m1-bilstm4-h512-lm4/lm4.arpa` after `gunzip lm4.arpa.gz` | `M1_LM` (optional) |
+| `m2-wav2vec2-base-960h-keephead/` (378 MB; skip the README and try_it files) | `~/models/m2-wav2vec2-base-960h-keephead/` | `M2_DIR` (optional) |
+| `m4-whisper-small-lora-r32/` (14 MB adapter; the base model comes from the Hub) | `~/models/m4-whisper-small-lora-r32/` | `M4_DIR` (optional) |
+| none: downloaded from the Hugging Face Hub | | `M3_ZEROSHOT=openai/whisper-small` (optional) |
 
 On a VM, the simplest way is to download them in your browser and copy them up: `gcloud compute scp --recurse ~/models <vm-name>:~ --zone <zone>`.
 
-## 2. Run it on your laptop (needs about 3 GB of RAM)
+## 2. Run it on your laptop (about 3 GB of RAM with three models, about 6 GB with all six)
 
 ```bash
 uv venv --python 3.12 .venv-demo && source .venv-demo/bin/activate
