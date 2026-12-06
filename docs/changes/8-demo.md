@@ -2,8 +2,8 @@
 title: Dictation demo, RNN vs fine-tuned Whisper side by side
 owner: Michael Boadi (built the Colab prototype); Joseph Etse (finishing touches)
 issue: "#8"
-pr: "#TBD"
-ai-use: "TODO (owners fill in): one line on how AI was used"
+pr: "#39"
+ai-use: Michael built the Colab prototype; Claude rebuilt it into one side-by-side app, set up the VM and ran the real-model test; Joseph set the scope, chose the VM project and tried the live demo
 ---
 
 # Dictation demo, RNN vs fine-tuned Whisper side by side
@@ -18,14 +18,22 @@ ai-use: "TODO (owners fill in): one line on how AI was used"
 
 ## AI use in detail
 
-TODO (owners fill in):
-
-- **What AI did:**
+- **What AI did:** Claude Code:
+  - rebuilt Michael's two Colab apps into `demo/app.py`, with a live tab and a test-clip tab;
+  - wrote the README, requirements, systemd unit and helper tests;
+  - created and set up the Google Compute Engine VM (`ayamra-demo`, project agroconnect-highlanders);
+  - ran the first test with the real models.
 - **What the owners did themselves:**
+  - Michael built the first Colab version (`demo/colab_demo.ipynb`) and tested it with the team.
+  - Joseph set the scope (fix Michael's version, one good-looking page, deployed on a Google VM), chose the VM project, unlocked SSH access and tried the live demo.
 - **How the owners checked the AI's part:**
+  - On the VM, the real-model run matched each model's saved test predictions word for word (`demo/checks/vm-test-2026-12-06.md`).
+  - Joseph tried the live page.
+  - The helper tests pass (`tests/test_demo.py`).
 
 ## Produced
 
 - Learnings: none yet
+- Checks: [demo/checks/vm-test-2026-12-06.md](../../demo/checks/vm-test-2026-12-06.md)
 - Decisions: none
 - Results: none (the demo reads `eval/results/m3-whisper-small-afrispeech`, `m1-bilstm4-h512-sub-specaug` and, once #36 merges, `m1-bilstm4-h512-lm4`)
