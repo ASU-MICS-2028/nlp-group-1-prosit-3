@@ -100,13 +100,20 @@ def word_hits(ref: str, hyp: str) -> list[bool]:
 
 def band(n: float, bands: list[tuple]) -> str:
     """Return the name of the first band (name, low, high) with low <= n <= high (high None: no limit)."""
-    return next(name for name, lo, hi in bands if n >= lo and (hi is None or n <= hi))
+    for name, lo, hi in bands:
+        if n >= lo and (hi is None or n <= hi):
+            return name
+    raise ValueError(f"{n} is in none of the bands")
 
 
 def load_counts(path: Path) -> Counter:
     """Read the gzipped "word<TAB>count" file into a Counter; words never seen in train count as 0."""
+    counts = Counter()
     with gzip.open(path, "rt", encoding="utf-8") as f:
-        return Counter({w: int(c) for w, c in (line.rstrip("\n").split("\t") for line in f)})
+        for line in f:
+            word, count = line.rstrip("\n").split("\t")
+            counts[word] = int(count)
+    return counts
 
 
 def load_predictions(run: str) -> dict[str, str]:
@@ -147,7 +154,8 @@ def analyse(rows: list[dict], preds: dict[str, dict[str, str]], counts: Counter)
         tally = defaultdict(lambda: [0, 0])  # group -> [hits, total]
         dur_refs, dur_hyps = defaultdict(list), defaultdict(list)
         for r in rows:
-            ref, hyp = normalize(r["transcript"]), hyps[r["audio_id"]]
+            ref = normalize(r["transcript"])
+            hyp = hyps[r["audio_id"]]
             d = band(float(r["duration"]), DURATION_BANDS)
             dur_refs[d].append(ref)
             dur_hyps[d].append(hyp)
@@ -162,11 +170,15 @@ def analyse(rows: list[dict], preds: dict[str, dict[str, str]], counts: Counter)
                 for k in keys:
                     tally[k][0] += h
                     tally[k][1] += 1
-        summary["models"][label] = {
-            "word_recall": {k: {"recall": rate(*v), "n": v[1]} for k, v in sorted(tally.items())},
-            "wer_by_duration": {d: {"wer": round(jiwer.wer(dur_refs[d], dur_hyps[d]), 4), "n": len(dur_refs[d])}
-                                for d, *_ in DURATION_BANDS if dur_refs[d]},
-        }
+        word_recall = {}
+        for group, (hit, total) in sorted(tally.items()):
+            word_recall[group] = {"recall": rate(hit, total), "n": total}
+        wer_by_duration = {}
+        for d, _, _ in DURATION_BANDS:
+            if dur_refs[d]:  # skip a band with no clips
+                wer = round(jiwer.wer(dur_refs[d], dur_hyps[d]), 4)
+                wer_by_duration[d] = {"wer": wer, "n": len(dur_refs[d])}
+        summary["models"][label] = {"word_recall": word_recall, "wer_by_duration": wer_by_duration}
     return summary
 
 
@@ -187,13 +199,21 @@ def examples(rows: list[dict], preds: dict[str, dict[str, str]], k: int = 6) -> 
     for r in rows:
         ref = normalize(r["transcript"])
         words = ref.split()
-        if not (any(is_drug(w) for w in words) or any(ch.isdigit() for ch in ref)) or len(words) > 25:
+        has_drug = any(is_drug(w) for w in words)
+        has_number = any(ch.isdigit() for ch in ref)
+        if not (has_drug or has_number) or len(words) > 25:
             continue
-        gap = sum(word_hits(ref, preds[best][r["audio_id"]])) - sum(word_hits(ref, preds[rnn][r["audio_id"]]))
-        picked.append((gap, r))
-    picked.sort(key=lambda t: -t[0])
-    return [{"audio_id": r["audio_id"], "domain": r["domain"], "accent": r["accent"], "reference": r["transcript"],
-             **{label: preds[label][r["audio_id"]] for label in preds}} for _, r in picked[:k]]
+        whisper_hits = sum(word_hits(ref, preds[best][r["audio_id"]]))
+        rnn_hits = sum(word_hits(ref, preds[rnn][r["audio_id"]]))
+        picked.append((whisper_hits - rnn_hits, r))
+    picked.sort(key=lambda pair: pair[0], reverse=True)  # largest gap first; Python's sort keeps ties in order
+    chosen = []
+    for _, r in picked[:k]:
+        example = {"audio_id": r["audio_id"], "domain": r["domain"], "accent": r["accent"], "reference": r["transcript"]}
+        for label in preds:
+            example[label] = preds[label][r["audio_id"]]  # each model's output for this clip
+        chosen.append(example)
+    return chosen
 
 
 def accents(rows: list[dict], preds: dict[str, dict[str, str]]) -> dict:
