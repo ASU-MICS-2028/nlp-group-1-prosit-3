@@ -2,7 +2,7 @@
 title: "Reading note on Jurafsky & Martin ch. 15-17 (mainly ch. 16: RNNs, CTC, ASR), with three atomic notes"
 owner: Bernard Marfo
 issue: "#13"
-pr: ""
+pr: "#35"
 ai-use: "Antigravity drafted the plan, source note, three atomic notes, and this change file from Jurafsky & Martin (3rd ed. draft), Lecture 12, and M1 results; Bernard directed the task and reviewed the notes against the course readings and M1 implementation"
 ---
 
