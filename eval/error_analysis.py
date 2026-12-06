@@ -233,8 +233,10 @@ def accents(rows: list[dict], preds: dict[str, dict[str, str]]) -> dict:
         if len(rs) < MIN_ACCENT_CLIPS:
             continue
         refs = [normalize(r["transcript"]) for r in rs]
-        out[acc] = {"n": len(rs), **{label: round(jiwer.wer(refs, [preds[label][r["audio_id"]] for r in rs]), 4)
-                                     for label in preds}}
+        out[acc] = {"n": len(rs)}
+        for label in preds:
+            hyps = [preds[label][r["audio_id"]] for r in rs]  # this model's output for each clip, in the same order
+            out[acc][label] = round(jiwer.wer(refs, hyps), 4)
     return out
 
 
