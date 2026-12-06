@@ -9,7 +9,7 @@ ai-use: Claude drafted the argument and literature review. The three course read
 # Section A draft: the scholarly case
 
 **Before this is final:**
-- **[M1]** marks the number still to come from Bernard (RNN), on the same 1,000-clip test set.
+- All model numbers (M1–M4) are filled from `eval/results/`, on the same 1,000-clip test set.
 - **The recommendation in A.3 is the M3 evidence so far.** The team must agree it as a decision record before anyone submits ([[team-agrees-on-one-recommendation]]).
 - **One joint report** (the lecturer confirmed it on 2026-12-03, decision 0006), so this is the group's Section A.
 - **Length:** about 2,000 words, or about 3 ACL pages with the table and references. Trim A.2.2 first if the page limit bites.
@@ -89,7 +89,7 @@ Table A1 weighs a BiLSTM-CTC trained from scratch against the pre-trained altern
 
 | Criterion | BiLSTM + CTC from scratch (M1) | wav2vec 2.0 + CTC (M2) | Whisper fine-tuned (M3, M4) |
 |---|---|---|---|
-| Accuracy on our test set (WER) | [M1] | 0.373 fine-tuned (0.759 zero-shot) | 0.156 full fine-tune; 0.174 LoRA (3.5 million weights trained, 1.5% of the model) |
+| Accuracy on our test set (WER) | 0.496 (better of two runs; 0.612 for the smaller model) | 0.373 fine-tuned (0.759 zero-shot) | 0.156 full fine-tune; 0.174 LoRA (3.5 million weights trained, 1.5% of the model) |
 | Knowledge before seeing our data | None: learns sounds, spelling and accents from 173 h | Sounds, from unlabelled audio | Sounds, language and spelling, from 680,000 h |
 | Clinical vocabulary | Learned only from training sentences; CTC has no built-in language model, so rare drug names are misspelled | Same CTC limitation | The decoder is a language model, which helps with spelling; clinical WER is still 0.200 vs 0.123 for general speech |
 | Training cost | Small model, but recurrence is sequential, so it is slow per hour of audio | Moderate | 2.8 h on one free GPU (full fine-tune); LoRA no faster per step on the same GPU (0.40 s each), but 30% less GPU memory and a 14 MB file instead of 967 MB |
@@ -119,7 +119,7 @@ Our four models cover the RNN baseline and the two main pre-trained families. Fo
 We would not build Ayamra's system as an RNN trained from scratch. We recommend fine-tuning a pre-trained transformer, Whisper-small, on AfriSpeech-200, with English output forced. [Final wording after the team agrees; update if M2 or M4 beats M3.]
 
 **Why:**
-1. **Accuracy.** On the same 1,000 test clips, fine-tuned Whisper-small reaches a WER of 0.156, against [M1] for the BiLSTM-CTC baseline. It also beats every zero-shot model, including one 3.3 times larger (0.293).
+1. **Accuracy.** On the same 1,000 test clips, fine-tuned Whisper-small reaches a WER of 0.156, against 0.496 for the BiLSTM-CTC baseline, which is 3.2 times as many errors. Even zero-shot Whisper-small (0.350) beats the trained RNN. It also beats every zero-shot model, including one 3.3 times larger (0.293).
 2. **Data efficiency.** The literature (Liu et al., 2024; Ghimire et al., 2024) and our results agree: a pre-trained model needs hours, not thousands of hours, of in-domain speech to adapt. AfriSpeech's 173 hours are more than enough to fine-tune, but little for learning speech from nothing.
 3. **Cost.** Fine-tuning took 2.8 hours on a free Kaggle GPU. Doubling it to 8,000 steps gained only 0.4 points, so Ayamra would not need large compute. LoRA did not train faster in our trial (0.40 s per step for both on the same GPU), but it used 30% less GPU memory and saves a 14 MB adapter instead of a 967 MB model, so each hospital or accent could get its own small file. The price is accuracy: LoRA reached a WER of 0.174 against 0.156 for full fine-tuning (clinical 0.219 against 0.200).
 4. **Choice of size.** Small is the smallest Whisper we would deploy. Tiny and Base lag well behind at zero-shot (0.571 and 0.464), which agrees with Sharma et al. (2025).
