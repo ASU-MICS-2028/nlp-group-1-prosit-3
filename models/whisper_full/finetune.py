@@ -164,12 +164,17 @@ def dev_wer(model, processor, device, n: int) -> float:
     return jiwer.wer(refs, hyps)
 
 
-def main(argv: list[str] | None = None, wrap_model=lambda model: model) -> None:
+def no_wrap(model):
+    """Return the model unchanged: M3 trains every weight, so it adds nothing to Whisper."""
+    return model
+
+
+def main(argv: list[str] | None = None, wrap_model=no_wrap) -> None:
     """Parse the options, then fine-tune Whisper, checking dev WER and saving as it goes.
 
     Args:
         argv: command-line options; None reads them from the real command line.
-        wrap_model: applied to the loaded Whisper before training. Identity here (every weight trains);
+        wrap_model: applied to the loaded Whisper before training. no_wrap here (every weight trains);
             models/whisper_lora/finetune.py passes a function that freezes Whisper and adds LoRA adapters.
 
     Steps:
@@ -201,17 +206,30 @@ def main(argv: list[str] | None = None, wrap_model=lambda model: model) -> None:
     name = args.name or f"{args.model.split('/')[-1]}-afrispeech"
     results = Path("eval/results") / f"m3-{name}"
     log = RunLog(results / "train.log")
-    best_dir, last_dir = Path("checkpoints") / name / "best", Path("checkpoints") / name / "last"
+    best_dir = Path("checkpoints") / name / "best"
+    last_dir = Path("checkpoints") / name / "last"
 
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"  # NVIDIA GPU
+    elif torch.backends.mps.is_available():
+        device = "mps"  # Apple GPU
+    else:
+        device = "cpu"
     processor = WhisperProcessor.from_pretrained(args.model, language="en", task="transcribe")
-    model = wrap_model(WhisperForConditionalGeneration.from_pretrained(args.model)).to(device)
+    model = WhisperForConditionalGeneration.from_pretrained(args.model)
+    model = wrap_model(model).to(device)
     model.generation_config.forced_decoder_ids = None
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
-    warm = max(1, args.warmup)
-    sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: min((s + 1) / warm, max(0.0, (args.steps - s) / max(1, args.steps - warm))))
+    warm = max(1, args.warmup)  # at least 1, so the warm-up never divides by zero
+
+    def lr_factor(step: int) -> float:
+        """The number the learning rate is multiplied by at this step (1 = the full --lr)."""
+        warm_up = (step + 1) / warm  # rises in a straight line, reaching 1 at the end of the warm-up
+        decay = max(0.0, (args.steps - step) / max(1, args.steps - warm))  # falls in a straight line to 0 at the end
+        return min(warm_up, decay)  # the lower line wins: warm-up first, then decay
+
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_factor)
     use_amp = device == "cuda"
     scaler = torch.amp.GradScaler(enabled=use_amp)
     done, best = load_state(last_dir, model, opt, sched, scaler)

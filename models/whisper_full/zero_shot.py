@@ -104,7 +104,12 @@ def main() -> None:
     detect = "--detect" in sys.argv
     prompt = "--prompt" in sys.argv
     gen = generate_kwargs(fallback, detect)
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"  # NVIDIA GPU
+    elif torch.backends.mps.is_available():
+        device = "mps"  # Apple GPU
+    else:
+        device = "cpu"
     asr = pipeline("automatic-speech-recognition", model=name, device=device, chunk_length_s=30)
     if prompt:
         gen["prompt_ids"] = asr.tokenizer.get_prompt_ids(MEDICAL_PROMPT, return_tensors="pt").to(device)
