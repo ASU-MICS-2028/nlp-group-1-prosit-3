@@ -1,0 +1,153 @@
+✓ Initialized. View run at 
+https://modal.com/apps/josetseph/main/ap-FXpYd8kdU3US5KUW0upCCv
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/josetseph/Projects/Technical/ashesi/p3-lm/experiments/m1_lm/modal_lm.
+│   py
+├── ✓ Uploaded models/__init__.py
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/models/rnn_ctc
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/common
+└── ✓ Created Function experiment.
+[2026-12-06 15:47:13] LM text: 57819 train sentences from 28 files; 121/1000 test sentences appear verbatim in train text
+[2026-12-06 15:47:33] 4-gram built, 58843 word types
+
+[1AFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+[1AFetching 6 files:  17%|█▋        | 1/6 [00:04<00:21,  4.37s/it]
+[1AFetching 6 files:  33%|███▎      | 2/6 [00:06<00:11,  2.84s/it]
+[1AFetching 6 files:  50%|█████     | 3/6 [00:07<00:06,  2.30s/it]
+[1AFetching 6 files:  67%|██████▋   | 4/6 [00:10<00:05,  2.62s/it]
+[1AFetching 6 files:  83%|████████▎ | 5/6 [00:15<00:03,  3.31s/it]
+[1AFetching 6 files: 100%|██████████| 6/6 [00:15<00:00,  2.37s/it]
+[1AFetching 6 files: 100%|██████████| 6/6 [00:15<00:00,  2.66s/it]
+
+[1AFetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+[1AFetching 12 files:   8%|▊         | 1/12 [00:08<01:29,  8.15s/it]
+[1AFetching 12 files:  17%|█▋        | 2/12 [00:08<00:36,  3.68s/it]
+[1AFetching 12 files:  33%|███▎      | 4/12 [00:08<00:11,  1.46s/it]
+[1AFetching 12 files:  42%|████▏     | 5/12 [00:09<00:07,  1.10s/it]
+[1AFetching 12 files:  58%|█████▊    | 7/12 [00:09<00:03,  1.56it/s]
+[1AFetching 12 files:  67%|██████▋   | 8/12 [00:13<00:06,  1.57s/it]
+[1AFetching 12 files:  75%|███████▌  | 9/12 [00:14<00:04,  1.37s/it]
+[1AFetching 12 files: 100%|██████████| 12/12 [00:14<00:00,  1.47it/s]Fetching 12 files: 100%|██████████| 12/12 [00:14<00:00,  1.24s/it]
+[2026-12-06 15:50:04] greedy: dev500 WER 0.4921 | test WER 0.4957 (recorded: 0.496)
+Loading the LM will be faster if you build a binary file.
+Reading /tmp/lm4.arpa
+----5---10---15---20---25---30---35---40---45---50---55---60---65---70---75---80---85---90---95--100
+****************************************************************************************************
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pyctcdecode/decoder.py", line 716, in decode
+    decoded_beams = self.decode_beams(
+                    ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pyctcdecode/decoder.py", line 596, in decode_beams
+    decoded_beams = self._decode_logits(
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pyctcdecode/decoder.py", line 403, in _decode_logits
+    language_model = self._language_model
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pyctcdecode/decoder.py", line 294, in _language_model
+    return BeamSearchDecoderCTC.model_container[self._model_key]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: b'7\xeen\xcf}\xbbs\xb9\x17\x10L\x03Y~\xb0U'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_lm.py", line 119, in experiment
+    hyps = dec.decode_batch(pool, [d[1] for d in dev], beam_width=BEAM)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pyctcdecode/decoder.py", line 777, in decode_batch
+    decoded_text_list: List[str] = valid_pool.map(p_decode, logits_list)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+KeyError: b'7\xeen\xcf}\xbbs\xb9\x17\x10L\x03Y~\xb0U'
+Stopping app - uncaught exception raised locally: KeyError(b'7\xeen\xcf}\xbbs\xb9\x17\x10L\x03Y~\xb0U').
+util/mmap.cc:138 in void util::SyncOrThrow(void*, size_t) threw ErrnoException because `length && msync(start, length, 4)'.
+Runner aborted (SIGABRT), exit code: 134
+Cannot allocate memory Failed to sync mmap╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/josetseph/Projects/Technical/ashesi/p3-lm/experiments/m1_lm/modal_lm. │
+│ py:159 in main                                                               │
+│                                                                              │
+│   158 │   import json                                                        │
+│ ❱ 159 │   print(json.dumps(experiment.remote(), indent=2))                   │
+│   160                                                                        │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_object.py:49 in wrapped                                                 │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:2106 in remote                                             │
+│                                                                              │
+│   2105 │   │                                                                 │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                │
+│   2107                                                                       │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:2041 in _call_function                                     │
+│                                                                              │
+│   2040 │   │                                                                 │
+│ ❱ 2041 │   │   return await invocation.run_function()                        │
+│   2042                                                                       │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:456 in run_function                                        │
+│                                                                              │
+│    455 │   │   │   # No more retries left.                                   │
+│ ❱  456 │   │   │   return await _process_result(                             │
+│    457 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_utils/function_utils.py:588 in _process_result                          │
+│                                                                              │
+│   587 │   │   │                                                              │
+│ ❱ 588 │   │   │   raise exc_with_hints(exc)                                  │
+│   589                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M960ABRWJFBEMR5DA7GWF90R)...      │
+│                                                                              │
+│ /root/modal_lm.py:119 in experiment                                          │
+│                                                                              │
+│ ❱ 119 hyps = dec.decode_batch(pool, [d[1] for d in dev], beam_width=BEAM)    │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/site-packages/pyctcdecode/decoder.py:777 in        │
+│ decode_batch                                                                 │
+│                                                                              │
+│ ❱ 777 decoded_text_list: List[str] = valid_pool.map(p_decode, logits_list)   │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/multiprocessing/pool.py:367 in map                 │
+│                                                                              │
+│ ❱ 367 return self._map_async(func, iterable, mapstar, chunksize).get()       │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/multiprocessing/pool.py:774 in get                 │
+│                                                                              │
+│ ❱ 774 raise self._value                                                      │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+KeyError: b'7\xeen\xcf}\xbbs\xb9\x17\x10L\x03Y~\xb0U'

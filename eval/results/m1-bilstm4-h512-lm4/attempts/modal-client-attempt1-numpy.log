@@ -1,0 +1,965 @@
+✓ Initialized. View run at 
+https://modal.com/apps/josetseph/main/ap-GWUtUUjuz2gLdmgzrHzplY
+Building image im-lXadrfJ0zvweFfBRUcKxtt
+
+=> Step 0: FROM base
+
+=> Step 1: RUN apt-get update
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages.diff/Index [21.8 kB]
+Ign:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages.diff/Index
+Get:6 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+Fetched 9448 kB in 1s (9115 kB/s)
+Reading package lists...
+
+=> Step 2: RUN apt-get install -y build-essential cmake libboost-program-options-dev libboost-system-dev libboost-thread-dev libboost-test-dev zlib1g-dev libbz2-dev liblzma-dev git
+Reading package lists...
+Building dependency tree...
+Reading state information...
+build-essential is already the newest version (12.9).
+The following additional packages will be installed:
+  bzip2-doc cmake-data git-man less libarchive13 libboost-atomic1.74-dev
+  libboost-atomic1.74.0 libboost-chrono1.74-dev libboost-chrono1.74.0
+  libboost-date-time1.74-dev libboost-date-time1.74.0
+  libboost-program-options1.74-dev libboost-program-options1.74.0
+  libboost-serialization1.74-dev libboost-serialization1.74.0
+  libboost-system1.74-dev libboost-system1.74.0 libboost-test1.74-dev
+  libboost-test1.74.0 libboost-thread1.74-dev libboost-thread1.74.0
+  libboost1.74-dev libcbor0.8 libcurl3-gnutls libcurl4 libedit2 liberror-perl
+  libfido2-1 libicu72 libjsoncpp25 liblzma5 libnghttp2-14 libproc2-0 libpsl5
+  librhash0 librtmp1 libssh2-1 libssl3 libuv1 libxext6 libxml2 libxmuu1
+  openssh-client openssl procps psmisc publicsuffix xauth xz-utils zlib1g
+Suggested packages:
+  cmake-doc cmake-format elpa-cmake-mode ninja-build gettext-base
+  git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui gitk gitweb
+  git-cvs git-mediawiki git-svn lrzip libboost1.74-doc
+  libboost-container1.74-dev libboost-context1.74-dev
+  libboost-contract1.74-dev libboost-coroutine1.74-dev
+  libboost-exception1.74-dev libboost-fiber1.74-dev
+  libboost-filesystem1.74-dev libboost-graph1.74-dev
+  libboost-graph-parallel1.74-dev libboost-iostreams1.74-dev
+  libboost-locale1.74-dev libboost-log1.74-dev libboost-math1.74-dev
+  libboost-mpi1.74-dev libboost-mpi-python1.74-dev libboost-numpy1.74-dev
+  libboost-python1.74-dev libboost-random1.74-dev libboost-regex1.74-dev
+  libboost-stacktrace1.74-dev libboost-timer1.74-dev
+  libboost-type-erasure1.74-dev libboost-wave1.74-dev libboost1.74-tools-dev
+  libmpfrc++-dev libntl-dev libboost-nowide1.74-dev liblzma-doc keychain
+  libpam-ssh monkeysphere ssh-askpass
+The following NEW packages will be installed:
+  bzip2-doc cmake cmake-data git git-man less libarchive13
+  libboost-atomic1.74-dev libboost-atomic1.74.0 libboost-chrono1.74-dev
+  libboost-chrono1.74.0 libboost-date-time1.74-dev libboost-date-time1.74.0
+  libboost-program-options-dev libboost-program-options1.74-dev
+  libboost-program-options1.74.0 libboost-serialization1.74-dev
+  libboost-serialization1.74.0 libboost-system-dev libboost-system1.74-dev
+  libboost-system1.74.0 libboost-test-dev libboost-test1.74-dev
+  libboost-test1.74.0 libboost-thread-dev libboost-thread1.74-dev
+  libboost-thread1.74.0 libboost1.74-dev libbz2-dev libcbor0.8 libcurl3-gnutls
+  libcurl4 libedit2 liberror-perl libfido2-1 libicu72 libjsoncpp25 liblzma-dev
+  libnghttp2-14 libproc2-0 libpsl5 librhash0 librtmp1 libssh2-1 libuv1
+  libxext6 libxml2 libxmuu1 openssh-client procps psmisc publicsuffix xauth
+  zlib1g-dev
+The following packages will be upgraded:
+  liblzma5 libssl3 openssl xz-utils zlib1g
+5 upgraded, 54 newly installed, 0 to remove and 67 not upgraded.
+Need to get 54.7 MB of archives.
+After this operation, 331 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 liblzma5 amd64 5.4.1-1+deb12u2 [206 kB]
+Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+Get:3 http://deb.debian.org/debian bookworm/main amd64 less amd64 590-2.1~deb12u2 [132 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 libproc2-0 amd64 2:4.0.2-3 [62.8 kB]
+Get:5 http://deb.debian.org/debian bookworm/main amd64 procps amd64 2:4.0.2-3 [709 kB]
+Get:6 http://deb.debian.org/debian bookworm/main amd64 libedit2 amd64 3.1-20221030-2 [93.0 kB]
+Get:7 http://deb.debian.org/debian bookworm/main amd64 libcbor0.8 amd64 0.8.0-2+b1 [27.4 kB]
+Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+Get:9 http://deb.debian.org/debian bookworm/main amd64 libfido2-1 amd64 1.12.0-2+b1 [77.2 kB]
+Get:10 http://deb.debian.org/debian bookworm/main amd64 openssh-client amd64 1:9.2p1-2+deb12u10 [994 kB]
+Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 xz-utils amd64 5.4.1-1+deb12u2 [471 kB]
+Get:12 http://deb.debian.org/debian bookworm/main amd64 bzip2-doc all 1.0.8-5 [514 kB]
+Get:13 http://deb.debian.org/debian bookworm/main amd64 libicu72 amd64 72.1-3+deb12u1 [9376 kB]
+Get:14 http://deb.debian.org/debian bookworm/main amd64 libxml2 amd64 2.9.14+dfsg-1.3~deb12u6 [689 kB]
+Get:15 http://deb.debian.org/debian-security bookworm-security/main amd64 libarchive13 amd64 3.6.2-1+deb12u5 [345 kB]
+Get:16 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+Get:17 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+Get:18 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+Get:19 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+Get:20 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+Get:21 http://deb.debian.org/debian bookworm/main amd64 libjsoncpp25 amd64 1.9.5-4 [78.6 kB]
+Get:22 http://deb.debian.org/debian bookworm/main amd64 librhash0 amd64 1.4.3-3 [134 kB]
+Get:23 http://deb.debian.org/debian bookworm/main amd64 libuv1 amd64 1.44.2-1+deb12u1 [136 kB]
+Get:24 http://deb.debian.org/debian bookworm/main amd64 cmake-data all 3.25.1-1 [2026 kB]
+Get:25 http://deb.debian.org/debian bookworm/main amd64 cmake amd64 3.25.1-1 [8692 kB]
+Get:26 http://deb.debian.org/debian bookworm/main amd64 libcurl3-gnutls amd64 7.88.1-10+deb12u15 [386 kB]
+Get:27 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]
+Get:28 http://deb.debian.org/debian bookworm/main amd64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+Get:29 http://deb.debian.org/debian bookworm/main amd64 git amd64 1:2.39.5-0+deb12u3 [7264 kB]
+Get:30 http://deb.debian.org/debian bookworm/main amd64 libboost1.74-dev amd64 1.74.0+ds1-21 [9508 kB]
+Get:31 http://deb.debian.org/debian bookworm/main amd64 libboost-atomic1.74.0 amd64 1.74.0+ds1-21 [220 kB]
+Get:32 http://deb.debian.org/debian bookworm/main amd64 libboost-atomic1.74-dev amd64 1.74.0+ds1-21 [221 kB]
+Get:33 http://deb.debian.org/debian bookworm/main amd64 libboost-chrono1.74.0 amd64 1.74.0+ds1-21 [228 kB]
+Get:34 http://deb.debian.org/debian bookworm/main amd64 libboost-chrono1.74-dev amd64 1.74.0+ds1-21 [235 kB]
+Get:35 http://deb.debian.org/debian bookworm/main amd64 libboost-date-time1.74.0 amd64 1.74.0+ds1-21 [217 kB]
+Get:36 http://deb.debian.org/debian bookworm/main amd64 libboost-serialization1.74.0 amd64 1.74.0+ds1-21 [317 kB]
+Get:37 http://deb.debian.org/debian bookworm/main amd64 libboost-serialization1.74-dev amd64 1.74.0+ds1-21 [359 kB]
+Get:38 http://deb.debian.org/debian bookworm/main amd64 libboost-date-time1.74-dev amd64 1.74.0+ds1-21 [226 kB]
+Get:39 http://deb.debian.org/debian bookworm/main amd64 libboost-program-options1.74.0 amd64 1.74.0+ds1-21 [329 kB]
+Get:40 http://deb.debian.org/debian bookworm/main amd64 libboost-program-options1.74-dev amd64 1.74.0+ds1-21 [357 kB]
+Get:41 http://deb.debian.org/debian bookworm/main amd64 libboost-program-options-dev amd64 1.74.0.3 [4340 B]
+Get:42 http://deb.debian.org/debian bookworm/main amd64 libboost-system1.74.0 amd64 1.74.0+ds1-21 [218 kB]
+Get:43 http://deb.debian.org/debian bookworm/main amd64 libboost-system1.74-dev amd64 1.74.0+ds1-21 [219 kB]
+Get:44 http://deb.debian.org/debian bookworm/main amd64 libboost-system-dev amd64 1.74.0.3 [4468 B]
+Get:45 http://deb.debian.org/debian bookworm/main amd64 libboost-test1.74.0 amd64 1.74.0+ds1-21 [453 kB]
+Get:46 http://deb.debian.org/debian bookworm/main amd64 libboost-test1.74-dev amd64 1.74.0+ds1-21 [526 kB]
+Get:47 http://deb.debian.org/debian bookworm/main amd64 libboost-test-dev amd64 1.74.0.3 [4368 B]
+Get:48 http://deb.debian.org/debian bookworm/main amd64 libboost-thread1.74.0 amd64 1.74.0+ds1-21 [257 kB]
+Get:49 http://deb.debian.org/debian bookworm/main amd64 libboost-thread1.74-dev amd64 1.74.0+ds1-21 [267 kB]
+Get:50 http://deb.debian.org/debian bookworm/main amd64 libboost-thread-dev amd64 1.74.0.3 [4356 B]
+Get:51 http://deb.debian.org/debian bookworm/main amd64 libbz2-dev amd64 1.0.8-5+b1 [30.9 kB]
+Get:52 http://deb.debian.org/debian-security bookworm-security/main amd64 liblzma-dev amd64 5.4.1-1+deb12u2 [260 kB]
+Get:53 http://deb.debian.org/debian bookworm/main amd64 libxext6 amd64 2:1.3.4-1+b1 [52.9 kB]
+Get:54 http://deb.debian.org/debian bookworm/main amd64 libxmuu1 amd64 2:1.1.3-3 [23.9 kB]
+Get:55 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+Get:56 http://deb.debian.org/debian bookworm/main amd64 psmisc amd64 23.6-1 [259 kB]
+Get:57 http://deb.debian.org/debian bookworm/main amd64 publicsuffix all 20230209.2326-1 [126 kB]
+Get:58 http://deb.debian.org/debian bookworm/main amd64 xauth amd64 1:1.1.2-1 [36.0 kB]
+Get:59 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g-dev amd64 1:1.2.13.dfsg-1+deb12u1 [916 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 54.7 MB in 0s (121 MB/s)
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%
+[1A(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16439 files and directories currently installed.)
+Preparing to unpack .../liblzma5_5.4.1-1+deb12u2_amd64.deb ...
+Unpacking liblzma5:amd64 (5.4.1-1+deb12u2) over (5.4.1-1) ...
+Setting up liblzma5:amd64 (5.4.1-1+deb12u2) ...
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%
+[1A(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16439 files and directories currently installed.)
+Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+Selecting previously unselected package less.
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%
+[1A(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%
+[1A(Reading database ... 16439 files and directories currently installed.)
+Preparing to unpack .../00-less_590-2.1~deb12u2_amd64.deb ...
+Unpacking less (590-2.1~deb12u2) ...
+Selecting previously unselected package libproc2-0:amd64.
+Preparing to unpack .../01-libproc2-0_2%3a4.0.2-3_amd64.deb ...
+Unpacking libproc2-0:amd64 (2:4.0.2-3) ...
+Selecting previously unselected package procps.
+Preparing to unpack .../02-procps_2%3a4.0.2-3_amd64.deb ...
+Unpacking procps (2:4.0.2-3) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../03-libedit2_3.1-20221030-2_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20221030-2) ...
+Selecting previously unselected package libcbor0.8:amd64.
+Preparing to unpack .../04-libcbor0.8_0.8.0-2+b1_amd64.deb ...
+Unpacking libcbor0.8:amd64 (0.8.0-2+b1) ...
+Preparing to unpack .../05-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+Unpacking libssl3:amd64 (3.0.22-1~deb12u2) over (3.0.16-1~deb12u1) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../06-libfido2-1_1.12.0-2+b1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.12.0-2+b1) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../07-openssh-client_1%3a9.2p1-2+deb12u10_amd64.deb ...
+Unpacking openssh-client (1:9.2p1-2+deb12u10) ...
+Preparing to unpack .../08-xz-utils_5.4.1-1+deb12u2_amd64.deb ...
+Unpacking xz-utils (5.4.1-1+deb12u2) over (5.4.1-1) ...
+Selecting previously unselected package bzip2-doc.
+Preparing to unpack .../09-bzip2-doc_1.0.8-5_all.deb ...
+Unpacking bzip2-doc (1.0.8-5) ...
+Selecting previously unselected package libicu72:amd64.
+Preparing to unpack .../10-libicu72_72.1-3+deb12u1_amd64.deb ...
+Unpacking libicu72:amd64 (72.1-3+deb12u1) ...
+Selecting previously unselected package libxml2:amd64.
+Preparing to unpack .../11-libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb ...
+Unpacking libxml2:amd64 (2.9.14+dfsg-1.3~deb12u6) ...
+Selecting previously unselected package libarchive13:amd64.
+Preparing to unpack .../12-libarchive13_3.6.2-1+deb12u5_amd64.deb ...
+Unpacking libarchive13:amd64 (3.6.2-1+deb12u5) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../13-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+Selecting previously unselected package libpsl5:amd64.
+Preparing to unpack .../14-libpsl5_0.21.2-1_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.2-1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../15-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+Selecting previously unselected package libssh2-1:amd64.
+Preparing to unpack .../16-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+Selecting previously unselected package libcurl4:amd64.
+Preparing to unpack .../17-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+Selecting previously unselected package libjsoncpp25:amd64.
+Preparing to unpack .../18-libjsoncpp25_1.9.5-4_amd64.deb ...
+Unpacking libjsoncpp25:amd64 (1.9.5-4) ...
+Selecting previously unselected package librhash0:amd64.
+Preparing to unpack .../19-librhash0_1.4.3-3_amd64.deb ...
+Unpacking librhash0:amd64 (1.4.3-3) ...
+Selecting previously unselected package libuv1:amd64.
+Preparing to unpack .../20-libuv1_1.44.2-1+deb12u1_amd64.deb ...
+Unpacking libuv1:amd64 (1.44.2-1+deb12u1) ...
+Selecting previously unselected package cmake-data.
+Preparing to unpack .../21-cmake-data_3.25.1-1_all.deb ...
+Unpacking cmake-data (3.25.1-1) ...
+Selecting previously unselected package cmake.
+Preparing to unpack .../22-cmake_3.25.1-1_amd64.deb ...
+Unpacking cmake (3.25.1-1) ...
+Selecting previously unselected package libcurl3-gnutls:amd64.
+Preparing to unpack .../23-libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb ...
+Unpacking libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../24-liberror-perl_0.17029-2_all.deb ...
+Unpacking liberror-perl (0.17029-2) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../25-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+Unpacking git-man (1:2.39.5-0+deb12u3) ...
+Selecting previously unselected package git.
+Preparing to unpack .../26-git_1%3a2.39.5-0+deb12u3_amd64.deb ...
+Unpacking git (1:2.39.5-0+deb12u3) ...
+Selecting previously unselected package libboost1.74-dev:amd64.
+Preparing to unpack .../27-libboost1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-atomic1.74.0:amd64.
+Preparing to unpack .../28-libboost-atomic1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-atomic1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-atomic1.74-dev:amd64.
+Preparing to unpack .../29-libboost-atomic1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-atomic1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-chrono1.74.0:amd64.
+Preparing to unpack .../30-libboost-chrono1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-chrono1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-chrono1.74-dev:amd64.
+Preparing to unpack .../31-libboost-chrono1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-chrono1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-date-time1.74.0:amd64.
+Preparing to unpack .../32-libboost-date-time1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-date-time1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-serialization1.74.0:amd64.
+Preparing to unpack .../33-libboost-serialization1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-serialization1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-serialization1.74-dev:amd64.
+Preparing to unpack .../34-libboost-serialization1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-serialization1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-date-time1.74-dev:amd64.
+Preparing to unpack .../35-libboost-date-time1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-date-time1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-program-options1.74.0:amd64.
+Preparing to unpack .../36-libboost-program-options1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-program-options1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-program-options1.74-dev:amd64.
+Preparing to unpack .../37-libboost-program-options1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-program-options1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-program-options-dev:amd64.
+Preparing to unpack .../38-libboost-program-options-dev_1.74.0.3_amd64.deb ...
+Unpacking libboost-program-options-dev:amd64 (1.74.0.3) ...
+Selecting previously unselected package libboost-system1.74.0:amd64.
+Preparing to unpack .../39-libboost-system1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-system1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-system1.74-dev:amd64.
+Preparing to unpack .../40-libboost-system1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-system1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-system-dev:amd64.
+Preparing to unpack .../41-libboost-system-dev_1.74.0.3_amd64.deb ...
+Unpacking libboost-system-dev:amd64 (1.74.0.3) ...
+Selecting previously unselected package libboost-test1.74.0:amd64.
+Preparing to unpack .../42-libboost-test1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-test1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-test1.74-dev:amd64.
+Preparing to unpack .../43-libboost-test1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-test1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-test-dev:amd64.
+Preparing to unpack .../44-libboost-test-dev_1.74.0.3_amd64.deb ...
+Unpacking libboost-test-dev:amd64 (1.74.0.3) ...
+Selecting previously unselected package libboost-thread1.74.0:amd64.
+Preparing to unpack .../45-libboost-thread1.74.0_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-thread1.74.0:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-thread1.74-dev:amd64.
+Preparing to unpack .../46-libboost-thread1.74-dev_1.74.0+ds1-21_amd64.deb ...
+Unpacking libboost-thread1.74-dev:amd64 (1.74.0+ds1-21) ...
+Selecting previously unselected package libboost-thread-dev:amd64.
+Preparing to unpack .../47-libboost-thread-dev_1.74.0.3_amd64.deb ...
+Unpacking libboost-thread-dev:amd64 (1.74.0.3) ...
+Selecting previously unselected package libbz2-dev:amd64.
+Preparing to unpack .../48-libbz2-dev_1.0.8-5+b1_amd64.deb ...
+Unpacking libbz2-dev:amd64 (1.0.8-5+b1) ...
+Selecting previously unselected package liblzma-dev:amd64.
+Preparing to unpack .../49-liblzma-dev_5.4.1-1+deb12u2_amd64.deb ...
+Unpacking liblzma-dev:amd64 (5.4.1-1+deb12u2) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../50-libxext6_2%3a1.3.4-1+b1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1+b1) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../51-libxmuu1_2%3a1.1.3-3_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3) ...
+Preparing to unpack .../52-openssl_3.0.22-1~deb12u2_amd64.deb ...
+Unpacking openssl (3.0.22-1~deb12u2) over (3.0.16-1~deb12u1) ...
+Selecting previously unselected package psmisc.
+Preparing to unpack .../53-psmisc_23.6-1_amd64.deb ...
+Unpacking psmisc (23.6-1) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../54-publicsuffix_20230209.2326-1_all.deb ...
+Unpacking publicsuffix (20230209.2326-1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../55-xauth_1%3a1.1.2-1_amd64.deb ...
+Unpacking xauth (1:1.1.2-1) ...
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack .../56-zlib1g-dev_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+Unpacking zlib1g-dev:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+Setting up libboost-chrono1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up libboost-system1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up bzip2-doc (1.0.8-5) ...
+Setting up libpsl5:amd64 (0.21.2-1) ...
+Setting up libboost1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up libicu72:amd64 (72.1-3+deb12u1) ...
+Setting up libboost-atomic1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up psmisc (23.6-1) ...
+Setting up libboost-program-options1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up libcbor0.8:amd64 (0.8.0-2+b1) ...
+Setting up libedit2:amd64 (3.1-20221030-2) ...
+Setting up libboost-chrono1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+Setting up less (590-2.1~deb12u2) ...
+Setting up libxext6:amd64 (2:1.3.4-1+b1) ...
+Setting up libboost-program-options1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up liberror-perl (0.17029-2) ...
+Setting up libuv1:amd64 (1.44.2-1+deb12u1) ...
+Setting up libboost-test1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up libboost-program-options-dev:amd64 (1.74.0.3) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+Setting up libboost-system1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up xz-utils (5.4.1-1+deb12u2) ...
+Setting up libproc2-0:amd64 (2:4.0.2-3) ...
+Setting up libjsoncpp25:amd64 (1.9.5-4) ...
+Setting up libboost-atomic1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up liblzma-dev:amd64 (5.4.1-1+deb12u2) ...
+Setting up libboost-serialization1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up zlib1g-dev:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+Setting up librhash0:amd64 (1.4.3-3) ...
+Setting up procps (2:4.0.2-3) ...
+Setting up git-man (1:2.39.5-0+deb12u3) ...
+Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+Setting up cmake-data (3.25.1-1) ...
+Setting up libboost-date-time1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up libfido2-1:amd64 (1.12.0-2+b1) ...
+Setting up libboost-test1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up openssl (3.0.22-1~deb12u2) ...
+Setting up publicsuffix (20230209.2326-1) ...
+Setting up libxml2:amd64 (2.9.14+dfsg-1.3~deb12u6) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3) ...
+Setting up libboost-thread1.74.0:amd64 (1.74.0+ds1-21) ...
+Setting up libbz2-dev:amd64 (1.0.8-5+b1) ...
+Setting up libarchive13:amd64 (3.6.2-1+deb12u5) ...
+Setting up openssh-client (1:9.2p1-2+deb12u10) ...
+Setting up libboost-system-dev:amd64 (1.74.0.3) ...
+Setting up libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+Setting up libboost-test-dev:amd64 (1.74.0.3) ...
+Setting up git (1:2.39.5-0+deb12u3) ...
+Setting up libboost-serialization1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up xauth (1:1.1.2-1) ...
+Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+Setting up libboost-date-time1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up cmake (3.25.1-1) ...
+Setting up libboost-thread1.74-dev:amd64 (1.74.0+ds1-21) ...
+Setting up libboost-thread-dev:amd64 (1.74.0.3) ...
+Processing triggers for libc-bin (2.36-9+deb12u10) ...
+Saving image...
+Image saved, took 2.60s
+
+Built image im-lXadrfJ0zvweFfBRUcKxtt in 23.08s
+
+
+Building image im-Zn5XFhKeycxbNmkkDQe1De
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install https://github.com/kpu/kenlm/archive/master.zip huggingface_hub jiwer librosa 'numpy<2.3' pyarrow pyctcdecode==0.5.0 soundfile torch==2.5.1
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting https://github.com/kpu/kenlm/archive/master.zip
+  Downloading https://github.com/kpu/kenlm/archive/master.zip
+     - 553.6 kB 1.5 MB/s 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting huggingface_hub
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting jiwer
+  Downloading http://pypi-mirror.modal.local:5555/simple/jiwer/jiwer-4.0.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting librosa
+  Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-1.0.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting numpy<2.3
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting pyarrow
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting pyctcdecode==0.5.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyctcdecode/pyctcdecode-0.5.0-py2.py3-none-any.whl.metadata (20 kB)
+Collecting soundfile
+  Downloading http://pypi-mirror.modal.local:5555/simple/soundfile/soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting torch==2.5.1
+  Downloading http://pypi-mirror.modal.local:5555/simple/torch/torch-2.5.1-cp312-cp312-manylinux1_x86_64.whl.metadata (28 kB)
+Collecting numpy<2.3
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting pygtrie<3.0,>=2.1 (from pyctcdecode==0.5.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pygtrie/pygtrie-2.6.2-py3-none-any.whl.metadata (12 kB)
+Collecting hypothesis<7,>=6.14 (from pyctcdecode==0.5.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/hypothesis/hypothesis-6.170.29-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.6 kB)
+Collecting filelock (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.8.0 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting networkx (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/networkx/networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/jinja2/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-nvrtc-cu12/nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-runtime-cu12/nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cupti-cu12/nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cudnn-cu12/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.4.5.8 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cublas-cu12/nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.2.1.3 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufft-cu12/nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.5.147 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-curand-cu12/nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.6.1.9 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.3.1.170 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparse-cu12/nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.21.5 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nccl-cu12/nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvtx-cu12/nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-nvjitlink-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvjitlink-cu12/nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting triton==3.1.0 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/triton/triton-3.1.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.3 kB)
+Collecting setuptools (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/setuptools/setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/sympy/sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/mpmath/mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis<7,>=6.14->pyctcdecode==0.5.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/sortedcontainers/sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
+Collecting packaging>=20.9 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.0 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting rapidfuzz>=3.9.7 (from jiwer)
+  Downloading http://pypi-mirror.modal.local:5555/simple/rapidfuzz/rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting numba>=0.61.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/numba/numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+INFO: pip is looking at multiple versions of librosa to determine which version is compatible with other requirements. This could take a while.
+Collecting librosa
+  Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-1.0.0-py3-none-any.whl.metadata (6.7 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-0.11.0-py3-none-any.whl.metadata (8.7 kB)
+Collecting audioread>=2.1.9 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/audioread/audioread-3.1.0-py3-none-any.whl.metadata (9.0 kB)
+Collecting scipy>=1.6.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting scikit-learn>=1.1.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scikit-learn/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting joblib>=1.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/joblib/joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting decorator>=4.3.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/decorator/decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)
+Collecting pooch>=1.1 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pooch/pooch-1.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting soxr>=0.3.2 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/soxr/soxr-1.2.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+Collecting lazy_loader>=0.1 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/lazy-loader/lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting msgpack>=1.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/msgpack/msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting cffi>=1.0 (from soundfile)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cffi/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=1.0->soundfile)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pycparser/pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cloudpickle/cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba>=0.61.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/llvmlite/llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting platformdirs>=2.5.0 (from pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/platformdirs/platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting requests>=2.19.0 (from pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.19.0->pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.19.0->pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests>=2.19.0->pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn>=1.1.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/narwhals/narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.1.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/threadpoolctl/threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+INFO: pip is looking at multiple versions of scipy to determine which version is compatible with other requirements. This could take a while.
+Collecting scipy>=1.6.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/markupsafe/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyctcdecode/pyctcdecode-0.5.0-py2.py3-none-any.whl (39 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/torch/torch-2.5.1-cp312-cp312-manylinux1_x86_64.whl (906.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 906.4/906.4 MB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cublas-cu12/nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl (363.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 363.4/363.4 MB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cupti-cu12/nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (13.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.8/13.8 MB 1.4 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-nvrtc-cu12/nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (24.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.6/24.6 MB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-runtime-cu12/nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (883 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 883.7/883.7 kB 784.2 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cudnn-cu12/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 1.3 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufft-cu12/nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl (211.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.5/211.5 MB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-curand-cu12/nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl (56.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl (127.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 MB 1.4 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparse-cu12/nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl (207.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 207.5/207.5 MB 1.1 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nccl-cu12/nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl (188.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.7/188.7 MB 1.6 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvjitlink-cu12/nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (21.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.1/21.1 MB 1.3 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvtx-cu12/nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (99 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/sympy/sympy-1.13.1-py3-none-any.whl (6.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 1.2 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/triton/triton-3.1.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (209.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.6/209.6 MB 1.4 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 968.8 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/hypothesis/hypothesis-6.170.29-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 101.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/mpmath/mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.2 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pygtrie/pygtrie-2.6.2-py3-none-any.whl (33 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/sortedcontainers/sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 1.4 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl (126 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 1.1 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.0-py3-none-any.whl (99 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.0-py3-none-any.whl (87 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/jiwer/jiwer-4.0.0-py3-none-any.whl (23 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-0.11.0-py3-none-any.whl (260 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 1.2 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/soundfile/soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/audioread/audioread-3.1.0-py3-none-any.whl (23 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cffi/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/decorator/decorator-5.3.2-py3-none-any.whl (11 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl (69 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/joblib/joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cloudpickle/cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/lazy-loader/lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/msgpack/msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numba/numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 1.3 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/llvmlite/llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 1.2 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl (140 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pooch/pooch-1.9.0-py3-none-any.whl (67 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/platformdirs/platformdirs-4.14.9-py3-none-any.whl (94 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/rapidfuzz/rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 1.4 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/scikit-learn/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 1.2 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/narwhals/narwhals-2.30.0-py3-none-any.whl (510 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.2/35.2 MB 972.1 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/soxr/soxr-1.2.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/threadpoolctl/threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/jinja2/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/markupsafe/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/networkx/networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.6 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pycparser/pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/setuptools/setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 1.4 GB/s eta 0:00:00
+Building wheels for collected packages: kenlm
+  Building wheel for kenlm (pyproject.toml): started
+  Building wheel for kenlm (pyproject.toml): finished with status 'done'
+  Created wheel for kenlm: filename=kenlm-0.2.0-cp312-cp312-linux_x86_64.whl size=580857 sha256=a9ff063b733865c61a2c25a9da825c4527eaaf3181141797f21a3abcdcf22305
+  Stored in directory: /tmp/pip-ephem-wheel-cache-zo1uhspd/wheels/92/c8/12/56d187154e078f0eaa74d059017fc1afe1c4d91fbce02ce8d9
+Successfully built kenlm
+Installing collected packages: sortedcontainers, mpmath, kenlm, urllib3, typing-extensions, truststore, tqdm, threadpoolctl, sympy, setuptools, rapidfuzz, pyyaml, pygtrie, pycparser, pyarrow, platformdirs, packaging, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, narwhals, msgpack, MarkupSafe, llvmlite, idna, hypothesis, hf-xet, h11, fsspec, filelock, decorator, cloudpickle, click, charset_normalizer, certifi, audioread, triton, soxr, scipy, requests, pyctcdecode, nvidia-cusparse-cu12, nvidia-cudnn-cu12, numba, lazy_loader, joblib, jiwer, jinja2, httpcore2, cffi, anyio, soundfile, scikit-learn, pooch, nvidia-cusolver-cu12, httpx2, torch, librosa, huggingface_hub
+
+Successfully installed MarkupSafe-3.0.4 anyio-4.16.0 audioread-3.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 decorator-5.3.2 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.0 httpx2-2.18.0 huggingface_hub-2.6.0 hypothesis-6.170.29 idna-3.21 jinja2-3.1.6 jiwer-4.0.0 joblib-1.6.0 kenlm-0.2.0 lazy_loader-0.6 librosa-0.11.0 llvmlite-0.50.0 mpmath-1.3.0 msgpack-1.2.4 narwhals-2.30.0 networkx-3.7 numba-0.68.1 numpy-1.26.4 nvidia-cublas-cu12-12.4.5.8 nvidia-cuda-cupti-cu12-12.4.127 nvidia-cuda-nvrtc-cu12-12.4.127 nvidia-cuda-runtime-cu12-12.4.127 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.2.1.3 nvidia-curand-cu12-10.3.5.147 nvidia-cusolver-cu12-11.6.1.9 nvidia-cusparse-cu12-12.3.1.170 nvidia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 packaging-26.4 platformdirs-4.14.9 pooch-1.9.0 pyarrow-26.0.1 pycparser-3.12 pyctcdecode-0.5.0 pygtrie-2.6.2 pyyaml-6.0.4 rapidfuzz-3.14.7 requests-2.34.2 scikit-learn-1.9.1 scipy-1.17.1 setuptools-84.2.1 sortedcontainers-2.4.0 soundfile-0.14.0 soxr-1.2.0 sympy-1.13.1 threadpoolctl-3.8.0 torch-2.5.1 tqdm-4.70.1 triton-3.1.0 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.0
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 5.38s
+
+Built image im-Zn5XFhKeycxbNmkkDQe1De in 90.14s
+
+
+Building image im-rbChapxh61qHMqBpwYDiar
+
+=> Step 0: FROM base
+
+=> Step 1: RUN git clone -q --depth 1 https://github.com/kpu/kenlm /opt/kenlm
+
+=> Step 2: RUN cmake -S /opt/kenlm -B /opt/kenlm/build -DCMAKE_BUILD_TYPE=Release >/dev/null
+
+=> Step 3: RUN cmake --build /opt/kenlm/build --target lmplz build_binary -j 8 >/dev/null
+In file included from /opt/kenlm/lm/search_trie.cc:11:
+/opt/kenlm/lm/trie_sort.hh:31:34: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   31 | class EntryCompare : public std::binary_function<const void*, const void*, bool> {
+      |                                  ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/../util/exception.hh:4,
+                 from /opt/kenlm/lm/lm_exception.hh:6,
+                 from /opt/kenlm/lm/config.hh:4,
+                 from /opt/kenlm/lm/search_trie.hh:4,
+                 from /opt/kenlm/lm/search_trie.cc:2:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/search_trie.cc:19:
+/opt/kenlm/lm/../util/sized_iterator.hh:130:86: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  130 | template <class Delegate, class Proxy = SizedProxy> class SizedCompare : public std::binary_function<const Proxy &, const Proxy &, bool> {
+      |                                                                                      ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/../util/sized_iterator.hh:157:71: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  157 | template <class Delegate, unsigned Size> class JustPODDelegate : std::binary_function<const JustPOD<Size> &, const JustPOD<Size> &, bool> {
+      |                                                                       ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/trie_sort.cc:1:
+/opt/kenlm/lm/trie_sort.hh:31:34: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   31 | class EntryCompare : public std::binary_function<const void*, const void*, bool> {
+      |                                  ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/../util/exception.hh:4,
+                 from /opt/kenlm/lm/../util/file.hh:4,
+                 from /opt/kenlm/lm/trie_sort.hh:9:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/trie_sort.cc:13:
+/opt/kenlm/lm/../util/sized_iterator.hh:130:86: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  130 | template <class Delegate, class Proxy = SizedProxy> class SizedCompare : public std::binary_function<const Proxy &, const Proxy &, bool> {
+      |                                                                                      ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/../util/sized_iterator.hh:157:71: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  157 | template <class Delegate, unsigned Size> class JustPODDelegate : std::binary_function<const JustPOD<Size> &, const JustPOD<Size> &, bool> {
+      |                                                                       ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/vocab.cc:11:
+/opt/kenlm/lm/../util/joint_sort.hh:104:68: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  104 | template <class Proxy, class Less> class LessWrapper : public std::binary_function<const typename Proxy::value_type &, const typename Proxy::value_type &, bool> {
+      |                                                                    ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/enumerate_vocab.hh:5,
+                 from /opt/kenlm/lm/vocab.hh:4,
+                 from /opt/kenlm/lm/vocab.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/common/model_buffer.cc:3:
+/opt/kenlm/lm/common/compare.hh:15:55: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   15 | template <class Child> class Comparator : public std::binary_function<const void *, const void *, bool> {
+      |                                                       ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/common/../../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/common/../../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/common/../../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/common/../../util/exception.hh:4,
+                 from /opt/kenlm/lm/common/../../util/file.hh:4,
+                 from /opt/kenlm/lm/common/model_buffer.hh:8,
+                 from /opt/kenlm/lm/common/model_buffer.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/common/compare.hh:173:69: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  173 | template <class Range> struct SuffixLexicographicLess : public std::binary_function<const Range, const Range, bool> {
+      |                                                                     ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/builder/combine_counts.hh:6,
+                 from /opt/kenlm/lm/builder/pipeline.cc:4:
+/opt/kenlm/lm/builder/../common/compare.hh:15:55: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   15 | template <class Child> class Comparator : public std::binary_function<const void *, const void *, bool> {
+      |                                                       ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/builder/../../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/builder/../../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/builder/../../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/exception.hh:4,
+                 from /opt/kenlm/lm/builder/../lm_exception.hh:6,
+                 from /opt/kenlm/lm/builder/adjust_counts.hh:5,
+                 from /opt/kenlm/lm/builder/pipeline.hh:4,
+                 from /opt/kenlm/lm/builder/pipeline.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../common/compare.hh:173:69: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  173 | template <class Range> struct SuffixLexicographicLess : public std::binary_function<const Range, const Range, bool> {
+      |                                                                     ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/builder/interpolate.cc:5:
+/opt/kenlm/lm/builder/../common/compare.hh:15:55: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   15 | template <class Child> class Comparator : public std::binary_function<const void *, const void *, bool> {
+      |                                                       ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/builder/../../util/stream/../string_piece.hh:55,
+                 from /opt/kenlm/lm/builder/../../util/stream/../fake_ostream.hh:6,
+                 from /opt/kenlm/lm/builder/../../util/stream/../string_stream.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/stream/../exception.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/stream/../scoped.hh:5,
+                 from /opt/kenlm/lm/builder/../../util/stream/../fixed_array.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/stream/multi_stream.hh:4,
+                 from /opt/kenlm/lm/builder/interpolate.hh:6,
+                 from /opt/kenlm/lm/builder/interpolate.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../common/compare.hh:173:69: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  173 | template <class Range> struct SuffixLexicographicLess : public std::binary_function<const Range, const Range, bool> {
+      |                                                                     ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/corpus_count.cc:25:32: warning: ‘template<class _Arg, class _Result> struct std::unary_function’ is deprecated [-Wdeprecated-declarations]
+   25 | class DedupeHash : public std::unary_function<const WordIndex *, bool> {
+      |                                ^~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/builder/../../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/builder/../../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/builder/../../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/exception.hh:4,
+                 from /opt/kenlm/lm/builder/../lm_exception.hh:6,
+                 from /opt/kenlm/lm/builder/corpus_count.hh:4,
+                 from /opt/kenlm/lm/builder/corpus_count.cc:1:
+/usr/include/c++/12/bits/stl_function.h:117:12: note: declared here
+  117 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/corpus_count.cc:37:34: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   37 | class DedupeEquals : public std::binary_function<const WordIndex *, const WordIndex *, bool> {
+      |                                  ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/builder/../../util/stream/sort.hh:29,
+                 from /opt/kenlm/lm/builder/combine_counts.hh:8:
+/opt/kenlm/lm/builder/../../util/stream/../sized_iterator.hh:130:86: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  130 | template <class Delegate, class Proxy = SizedProxy> class SizedCompare : public std::binary_function<const Proxy &, const Proxy &, bool> {
+      |                                                                                      ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../../util/stream/../sized_iterator.hh:157:71: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  157 | template <class Delegate, unsigned Size> class JustPODDelegate : std::binary_function<const JustPOD<Size> &, const JustPOD<Size> &, bool> {
+      |                                                                       ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../../util/stream/sort.hh:203:33: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  203 |     class Greater : public std::binary_function<const Entry &, const Entry &, bool> {
+      |                                 ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+Saving image...
+Image saved, took 675.74ms
+
+Built image im-rbChapxh61qHMqBpwYDiar in 17.72s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/josetseph/Projects/Technical/ashesi/p3-lm/experiments/m1_lm/modal_lm.
+│   py
+├── ✓ Uploaded models/__init__.py
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/common
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/models/rnn_ctc
+└── ✓ Created Function experiment.
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_lm.py", line 46, in experiment
+    import jiwer, numpy as np, pyarrow.parquet as pq, torch
+  File "/usr/local/lib/python3.12/site-packages/pyarrow/__init__.py", line 59, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+  File "pyarrow/lib.pyx", line 42, in init pyarrow.lib
+ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4
+Stopping app - uncaught exception raised locally: ImportError('pyarrow requires NumPy 2.0 or newer, found 1.26.4').
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/josetseph/Projects/Technical/ashesi/p3-lm/experiments/m1_lm/modal_lm. │
+│ py:149 in main                                                               │
+│                                                                              │
+│   148 │   import json                                                        │
+│ ❱ 149 │   print(json.dumps(experiment.remote(), indent=2))                   │
+│   150                                                                        │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_object.py:49 in wrapped                                                 │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:2106 in remote                                             │
+│                                                                              │
+│   2105 │   │                                                                 │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                │
+│   2107                                                                       │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:2041 in _call_function                                     │
+│                                                                              │
+│   2040 │   │                                                                 │
+│ ❱ 2041 │   │   return await invocation.run_function()                        │
+│   2042                                                                       │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:456 in run_function                                        │
+│                                                                              │
+│    455 │   │   │   # No more retries left.                                   │
+│ ❱  456 │   │   │   return await _process_result(                             │
+│    457 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_utils/function_utils.py:588 in _process_result                          │
+│                                                                              │
+│   587 │   │   │                                                              │
+│ ❱ 588 │   │   │   raise exc_with_hints(exc)                                  │
+│   589                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M95Z7FCE8X6FNBVGP2C8Z49R)...      │
+│                                                                              │
+│ /root/modal_lm.py:46 in experiment                                           │
+│                                                                              │
+│ ❱ 46 import jiwer, numpy as np, pyarrow.parquet as pq, torch                 │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/site-packages/pyarrow/__init__.py:59 in <module>   │
+│                                                                              │
+│ ❱ 59 from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_time │
+│                                                                              │
+│                                                                              │
+│ pyarrow/lib.pyx:42 in init pyarrow.lib                                       │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4
