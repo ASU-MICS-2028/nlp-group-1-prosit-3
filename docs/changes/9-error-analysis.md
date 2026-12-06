@@ -17,7 +17,7 @@ ai-use: Claude Code wrote the analysis script, tables, figures and report text; 
   - Figure 1 (WER per model; words recovered by frequency), drawn by `report/figures/make_figures.py` from the result files.
   - B.8 describes the demo.
   - The author line uses Joseph's full name.
-- `report/ProSit3_Technical_Report.pdf`: the compiled report (8 pages).
+- `report/ProSit-3-Technical-Report-Group-1.pdf`: the compiled report (8 pages).
 - `tests/test_error_analysis.py`: 3 tests for word alignment and drug-name matching.
 
 ## AI use in detail
