@@ -1,0 +1,14 @@
+# Demo only (the repo's pyproject.toml stays light). Install torch first from the CPU index, see demo/README.md:
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+gradio>=6,<7
+transformers>=5
+librosa
+soundfile
+jiwer
+huggingface_hub
+# pyctcdecode 0.5.0 needs numpy<2, and pyarrow newer than 15 needs numpy>=2 (issue #36, attempt 1)
+numpy<2
+pyarrow==15.0.2
+pyctcdecode==0.5.0
+https://github.com/kpu/kenlm/archive/master.zip
