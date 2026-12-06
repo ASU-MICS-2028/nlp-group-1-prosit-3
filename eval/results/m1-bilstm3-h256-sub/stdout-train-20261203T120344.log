@@ -1,0 +1,68 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Device: cuda | Loading AfriSpeech-200 (train)...
+Fetching 28 files:   0%|          | 0/28 [00:00<?, ?it/s]Fetching 28 files:   4%|▎         | 1/28 [00:57<25:49, 57.41s/it]Fetching 28 files:   7%|▋         | 2/28 [01:48<23:16, 53.73s/it]Fetching 28 files:  21%|██▏       | 6/28 [02:31<07:31, 20.52s/it]Fetching 28 files:  43%|████▎     | 12/28 [03:32<03:45, 14.08s/it]Fetching 28 files:  64%|██████▍   | 18/28 [04:04<01:39,  9.99s/it]Fetching 28 files:  68%|██████▊   | 19/28 [04:35<01:49, 12.12s/it]Fetching 28 files:  86%|████████▌ | 24/28 [04:38<00:29,  7.31s/it]Fetching 28 files:  93%|█████████▎| 26/28 [04:42<00:12,  6.30s/it]Fetching 28 files:  96%|█████████▋| 27/28 [05:00<00:07,  7.70s/it]Fetching 28 files: 100%|██████████| 28/28 [05:00<00:00, 10.74s/it]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:17<01:26, 17.38s/it]Fetching 6 files: 100%|██████████| 6/6 [00:17<00:00,  2.90s/it]
+Streaming 28 train shard(s) and 3036 eval clips.
+BiLSTMCTC parameters: 5,023,751
+Epoch 01/20 | train_loss=2.0918 | eval_loss=1.6802 | eval_WER=0.9196 | eval_CER=0.4636 | 1296.5s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wihil be askin arsus wetde y hen he hev handethar proge or en hamd red ectionalprog he aded
+Epoch 02/20 | train_loss=1.3849 | eval_loss=1.4170 | eval_WER=0.8483 | eval_CER=0.3895 | 1287.4s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wihoild be asking a suls weathermiy one thi heav handethar proce or ar ham redactionap proch she addad
+Epoch 03/20 | train_loss=1.1707 | eval_loss=1.2693 | eval_WER=0.8107 | eval_CER=0.3418 | 1293.5s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wichild be asking arsls werher y one tha havy hand dethar proch or a hame reductiona proch she aded
+Epoch 04/20 | train_loss=1.0371 | eval_loss=1.2562 | eval_WER=0.7789 | eval_CER=0.3329 | 1297.4s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wishild be asking asouls weter iy one the heavey handethar procgh or a ham redectional proch she added
+Epoch 05/20 | train_loss=0.9429 | eval_loss=1.2214 | eval_WER=0.7626 | eval_CER=0.3236 | 1290.7s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wich old be asking asauls whet erway wane tha heavey hendert ar proach or a ham redactional proch she added
+Epoch 06/20 | train_loss=0.8684 | eval_loss=1.1808 | eval_WER=0.7372 | eval_CER=0.3080 | 1288.2s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wi hold be asking aslls wetherwy one the havy handet approach or a hamd reductionalpproch she adeed
+Epoch 07/20 | train_loss=0.8085 | eval_loss=1.2058 | eval_WER=0.7338 | eval_CER=0.3082 | 1289.9s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wi hul be asking a sluls wheterwy oane the heavy handed approace or a ham reductionapproach she added
+Epoch 08/20 | train_loss=0.7655 | eval_loss=1.1355 | eval_WER=0.7073 | eval_CER=0.2968 | 1299.0s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wi hould be askingnalcells whete we waneta havy hander approach or a hame reductionapproach she addered
+Epoch 09/20 | train_loss=0.7220 | eval_loss=1.1453 | eval_WER=0.7077 | eval_CER=0.2902 | 1297.4s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we should be asking as sels weterwy wane a heavy hande approch o a harme reduction approch she added
+Epoch 10/20 | train_loss=0.6930 | eval_loss=1.1262 | eval_WER=0.6875 | eval_CER=0.2806 | 1311.4s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we hould be asking arels weterwey wane ta heavy handed approach or a hame reduction approch she added
+Epoch 11/20 | train_loss=0.6573 | eval_loss=1.1606 | eval_WER=0.6953 | eval_CER=0.2946 | 1293.9s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we hould be askingnas sole weterwey wane ha heavy handed approach or a ham reduction approach she added
+Epoch 12/20 | train_loss=0.6329 | eval_loss=1.1197 | eval_WER=0.6773 | eval_CER=0.2774 | 1309.3s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we houd be asking ursels whether re wane tha havy handed approach or a harme reductionapproach she added
+Epoch 13/20 | train_loss=0.6081 | eval_loss=1.1563 | eval_WER=0.6877 | eval_CER=0.2814 | 1292.8s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wi hould be asking aslves whetherwy wone ha heavy handed approach or a harme reduction approach she added
+Epoch 14/20 | train_loss=0.5897 | eval_loss=1.1902 | eval_WER=0.6798 | eval_CER=0.2854 | 1297.2s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: wi should be ausking auselues whether re wante havy handed approch or a harm reductionapproach she added
+Epoch 15/20 | train_loss=0.5709 | eval_loss=1.1818 | eval_WER=0.6709 | eval_CER=0.2795 | 1282.4s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we hould be asking assuls wetherwy wane a heavy handed approach or a harm reductionapproach she added
+Epoch 16/20 | train_loss=0.5047 | eval_loss=1.1425 | eval_WER=0.6544 | eval_CER=0.2676 | 1279.5s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we hould be asking as els whetherwre want a heavy handed approach or a harm reduction approach she added
+Epoch 17/20 | train_loss=0.4744 | eval_loss=1.1513 | eval_WER=0.6541 | eval_CER=0.2640 | 1285.0s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we hould be asking arselves whether re wanet a heavy handed approach or a harm reduction approach she added
+Epoch 18/20 | train_loss=0.4580 | eval_loss=1.1828 | eval_WER=0.6467 | eval_CER=0.2650 | 1284.3s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we should be asking aselves whther re want a heavy handed approach or a harm reduction approach she added
+Epoch 19/20 | train_loss=0.4228 | eval_loss=1.1683 | eval_WER=0.6469 | eval_CER=0.2602 | 1278.9s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we hould be usking arselves whether re want a heavy handed approach or a harm reduction approach she added
+Epoch 20/20 | train_loss=0.4077 | eval_loss=1.1861 | eval_WER=0.6393 | eval_CER=0.2593 | 1304.2s
+  ref: we should be asking ourselves whether we want a heavy handed approach or a harm reduction approach she added
+  hyp: we hould be asking arselves wetherwre want a heavy handed approach or a harm reduction approach she added
+=== done | best eval WER 0.6393 ===

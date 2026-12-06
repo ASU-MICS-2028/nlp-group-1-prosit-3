@@ -6,6 +6,8 @@ Every result we report, one folder per run: `<run-name>/predictions.csv` (`audio
 
 | Title | model | owner | wer |
 |---|---|---|---|
+| [BiLSTM + CTC baseline from scratch (3 layers, hidden 256, 4x subsampling, 20 epochs)](m1-bilstm3-h256-sub/run.md) | BiLSTMCTC (3 layers, hidden 256, dropout 0.2, 4x Conv2d subsampling, 5.0M params, trained from scratch) | Bernard Marfo | 0.612 |
+| [BiLSTM + CTC scaled and regularised (4 layers, hidden 512, SpecAugment, 25 epochs)](m1-bilstm4-h512-sub-specaug/run.md) | BiLSTMCTC (4 layers, hidden 512, dropout 0.3, 4x Conv2d subsampling, SpecAugment, 23.7M params, trained from scratch) | Bernard Marfo | 0.496 |
 | [One-batch overfit check: a new letter layer cannot memorise 8 clips in 200 steps (set-ups A-C)](m2-overfit-check/run.md) | facebook/wav2vec2-base-960h, new 40-symbol letter layer | Alice Kare-Acquah | 1.000 on the batch for A, B and C |
 | [Run 2: wav2vec2-base-960h fine-tuned with a new letter layer: stopped at step 1,500, still blanks](m2-wav2vec2-base-960h-afrispeech/run.md) | facebook/wav2vec2-base-960h, its letter layer replaced by a new 40-symbol one, CTC | Alice Kare-Acquah | 1.000 (dev, 200 clips); not scored on test |
 | [Run 3: wav2vec2-base-960h fine-tuned on AfriSpeech, keeping its own letter layer (5,000 steps, Kaggle T4)](m2-wav2vec2-base-960h-keephead/run.md) | facebook/wav2vec2-base-960h, its own 32-symbol letter layer kept, CTC, all Transformer weights fine-tuned | Alice Kare-Acquah | 0.421 as decoded; 0.373 with the <unk> marks replaced by spaces (m2-wav2vec2-base-960h-keephead-nounk) |
