@@ -207,19 +207,52 @@ def load_models() -> tuple[dict, str]:
 
 # ---------- interface ----------
 
-CSS = """
-.header h1 {margin: 0 0 .25rem; font-size: 1.7rem;}
-.header p {margin: 0; opacity: .8;}
-.card {border: 1px solid var(--border-color-primary); border-radius: 12px; padding: 12px 14px;
-       background: var(--background-fill-secondary);}
-.card .tag {font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7;}
-.card .name {font-weight: 600; font-size: 1.05rem; margin: 2px 0;}
-.card .meta {font-size: .9rem;}
-.card .about {font-size: .8rem; opacity: .75; margin-top: 4px;}
+# Deck palette (Prosit 2/3 slides): brown, kente gold, cream, near-black, green. Fonts fall back where absent.
+SERIF = '"Bookman Old Style", "Bookman", "URW Bookman", Georgia, serif'
+SANS = 'Calibri, Carlito, "Segoe UI", system-ui, sans-serif'
+KENTE = ("repeating-linear-gradient(90deg, #B3261E 0 14px, #E3A21A 14px 28px, #0E6B45 28px 42px, "
+         "#E3A21A 42px 56px, #1A1410 56px 62px)")
+CSS = f"""
+.gradio-container {{background: #E6D8C1 !important; font-family: {SANS};}}
+.header {{background: #1A1410; color: #F4EDE1; border-radius: 14px; overflow: hidden;}}
+.header .kente {{height: 10px; background: {KENTE};}}
+.header .body {{padding: 18px 22px 16px;}}
+.header .eyebrow {{color: #E3A21A; letter-spacing: .18em; font-size: .75rem; font-weight: 700;}}
+.header h1 {{font-family: {SERIF}; color: #F4EDE1; margin: .3rem 0 .4rem; font-size: 1.8rem;}}
+.header p {{margin: 0; color: #D9CDB8;}}
+.header .adinkra {{color: #E3A21A; font-style: italic; font-size: .8rem; margin-top: .6rem;}}
+.card {{border: 1px solid #D9CDB8; border-left: 5px solid #E3A21A; border-radius: 10px; padding: 12px 14px;
+       background: #FFFDF8; color: #1A1410; min-height: 132px; box-sizing: border-box;}}
+.card .tag {{font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #7A4A2A; font-weight: 700;}}
+.card .name {{font-family: {SERIF}; font-weight: 700; font-size: 1.1rem; margin: 2px 0;}}
+.card .meta {{font-size: .9rem; color: #5E4E40;}}
+.card .about {{font-size: .8rem; color: #5E4E40; margin-top: 4px;}}
+.footer .kente {{height: 6px; background: {KENTE}; margin-bottom: 8px;}}
+.footer {{color: #5E4E40; font-size: .9rem;}}
 """
-HEADER = """<div class="header"><h1>Ayamra dictation: RNN vs fine-tuned Whisper</h1>
+HEADER = """<div class="header"><div class="kente"></div><div class="body">
+<div class="eyebrow">ICS554 NLP &middot; GROUP 1 &middot; PROSIT 3</div>
+<h1>Ayamra dictation: RNN vs fine-tuned Whisper</h1>
 <p>African-accented clinical English, transcribed by the consultant's RNN and by our fine-tuned Whisper.
-Test WER = share of words wrong on our 1,000 AfriSpeech-200 test clips (lower is better).</p></div>"""
+Test WER = share of words wrong on our 1,000 AfriSpeech-200 test clips (lower is better).</p>
+<div class="adinkra">Hwemudua &middot; the measuring stick</div></div></div>"""
+# Gradio follows the phone's dark mode; the deck colours are light-only, so pin the light theme.
+FORCE_LIGHT = """() => { const u = new URL(location.href);
+  if (u.searchParams.get('__theme') !== 'light') { u.searchParams.set('__theme', 'light'); location.replace(u); } }"""
+
+
+def theme():
+    import gradio as gr
+    return gr.themes.Base(
+        primary_hue=gr.themes.colors.amber, neutral_hue=gr.themes.colors.stone,
+        font=[gr.themes.Font("Calibri"), gr.themes.Font("Carlito"), "system-ui", "sans-serif"],
+    ).set(
+        body_background_fill="#E6D8C1", body_text_color="#1A1410",
+        block_background_fill="#FFFDF8", block_border_color="#D9CDB8", block_label_text_color="#5E4E40",
+        input_background_fill="#FFFFFF", color_accent="#E3A21A", color_accent_soft="#F6E3B8",
+        button_primary_background_fill="#7A4A2A", button_primary_background_fill_hover="#5E3A20",
+        button_primary_text_color="#F4EDE1",
+    )
 
 
 def build_ui(fns: dict, hardware: str):
@@ -269,14 +302,12 @@ def build_ui(fns: dict, hardware: str):
             pick.change(show, pick, [ref, clip_audio, note, *clip_out])
             demo.load(show, pick, [ref, clip_audio, note, *clip_out])
 
-        gr.Markdown("ICS554 NLP, Ashesi University, group 1, Prosit 3. First version by Michael Boadi "
-                    "(`demo/colab_demo.ipynb`). Code: `demo/app.py`.")
+        gr.HTML('<div class="footer"><div class="kente"></div>ICS554 NLP, Ashesi University, group 1, Prosit 3. '
+                'First version by Michael Boadi (<code>demo/colab_demo.ipynb</code>). Code: <code>demo/app.py</code>.</div>')
     return demo
 
 
 def main() -> None:
-    import gradio as gr
-
     fns, hardware = load_models()
     import numpy as np
     for fn in fns.values():  # warm-up: the first Whisper call on CPU is several times slower than the rest
@@ -284,7 +315,7 @@ def main() -> None:
     build_ui(fns, hardware).queue().launch(
         server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)),
         share=os.environ.get("SHARE") == "1",  # https gradio.live link: phone browsers only allow the mic over https
-        theme=gr.themes.Soft(primary_hue="teal", neutral_hue="slate"), css=CSS)
+        theme=theme(), css=CSS, js=FORCE_LIGHT)
 
 
 if __name__ == "__main__":
