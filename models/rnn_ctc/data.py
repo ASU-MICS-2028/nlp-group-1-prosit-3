@@ -312,9 +312,13 @@ class AfriSpeechCTCStreamDataset(IterableDataset):
 
         for parquet_path in files:
             for batch in pq.ParquetFile(parquet_path).iter_batches(batch_size=128, columns=COLUMNS):
-                rows = [s for row in batch.to_pylist() if (s := _parse_row(row, self.subsample_factor))]
-                rng.shuffle(rows)
-                for sample in rows:
+                samples = []
+                for row in batch.to_pylist():
+                    sample = _parse_row(row, self.subsample_factor)
+                    if sample is not None:  # None means the clip is skipped (see _parse_row)
+                        samples.append(sample)
+                rng.shuffle(samples)
+                for sample in samples:
                     yield _to_item(sample, self.augment)
 
 
