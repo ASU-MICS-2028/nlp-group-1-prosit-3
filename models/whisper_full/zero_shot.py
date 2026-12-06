@@ -118,8 +118,15 @@ def main() -> None:
         gen["prompt_ids"] = asr.tokenizer.get_prompt_ids(MEDICAL_PROMPT, return_tensors="pt").to(device)
     out = run_dir(name, fallback, detect, prompt)
     log = RunLog(out / "predict.log")
-    env = environment() | {"model": name, "generate_kwargs": {k: str(v) for k, v in gen.items()},
-                           "prompt": MEDICAL_PROMPT if prompt else None}
+    env = environment()  # machine, library versions, git commit, start time
+    env["model"] = name
+    env["generate_kwargs"] = {}
+    for k, v in gen.items():
+        env["generate_kwargs"][k] = str(v)  # as text, so every setting can be saved as JSON
+    if prompt:
+        env["prompt"] = MEDICAL_PROMPT
+    else:
+        env["prompt"] = None
     save_json(out / "environment-predict.json", env)
     log(f"=== predicting with {name} on {env['device']}, commit {env['git_commit'][:7]}, fallback={fallback}, detect={detect}, prompt={prompt}")
 

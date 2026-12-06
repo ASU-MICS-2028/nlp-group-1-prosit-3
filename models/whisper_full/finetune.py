@@ -138,7 +138,7 @@ def make_batch(items, processor, device):
         - labels: token ids cut to MAX_LABEL_TOKENS, start token removed and padded with -100 (see pad_labels).
           The model computes the cross-entropy loss from these labels itself.
     """
-    audio, text = zip(*items)
+    audio, text = zip(*items)  # items is a list of (audio, text) pairs: this splits it into all audios and all texts
     features = processor.feature_extractor(list(audio), sampling_rate=16000, return_tensors="pt").input_features
     labels = [l[:MAX_LABEL_TOKENS] for l in processor.tokenizer(list(text)).input_ids]
     sot = processor.tokenizer.convert_tokens_to_ids("<|startoftranscript|>")
@@ -236,7 +236,9 @@ def main(argv: list[str] | None = None, wrap_model=no_wrap) -> None:
     scaler = torch.amp.GradScaler(enabled=use_amp)
     done, best = load_state(last_dir, model, opt, sched, scaler)
 
-    env = environment() | {"command_args": vars(args), "resumed_from_step": done}
+    env = environment()  # machine, library versions, git commit, start time
+    env["command_args"] = vars(args)
+    env["resumed_from_step"] = done
     save_json(results / f"environment-session-{env['started'].replace(':', '')}.json", env)
     log(f"=== session start {env['started']} on {env['device']}, commit {env['git_commit'][:7]}, "
         + (f"resuming from step {done} (best dev WER {best:.3f})" if done else "fresh start"))
