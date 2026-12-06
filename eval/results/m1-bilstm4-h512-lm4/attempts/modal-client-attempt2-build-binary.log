@@ -1,0 +1,586 @@
+✓ Initialized. View run at 
+https://modal.com/apps/josetseph/main/ap-m2liB5YlTxdzD6GXFWx3GK
+Building image im-xMFBsbmWrPIen5oTKoY7qg
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install https://github.com/kpu/kenlm/archive/master.zip huggingface_hub jiwer librosa 'numpy<2' pyarrow==15.0.2 pyctcdecode==0.5.0 soundfile torch==2.5.1
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting https://github.com/kpu/kenlm/archive/master.zip
+  Downloading https://github.com/kpu/kenlm/archive/master.zip
+     - 553.6 kB 1.6 MB/s 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting huggingface_hub
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting jiwer
+  Downloading http://pypi-mirror.modal.local:5555/simple/jiwer/jiwer-4.0.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting librosa
+  Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-1.0.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting numpy<2
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting pyarrow==15.0.2
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-15.0.2-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting pyctcdecode==0.5.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyctcdecode/pyctcdecode-0.5.0-py2.py3-none-any.whl.metadata (20 kB)
+Collecting soundfile
+  Downloading http://pypi-mirror.modal.local:5555/simple/soundfile/soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting torch==2.5.1
+  Downloading http://pypi-mirror.modal.local:5555/simple/torch/torch-2.5.1-cp312-cp312-manylinux1_x86_64.whl.metadata (28 kB)
+Collecting pygtrie<3.0,>=2.1 (from pyctcdecode==0.5.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pygtrie/pygtrie-2.6.2-py3-none-any.whl.metadata (12 kB)
+Collecting hypothesis<7,>=6.14 (from pyctcdecode==0.5.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/hypothesis/hypothesis-6.170.29-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.6 kB)
+Collecting filelock (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.8.0 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting networkx (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/networkx/networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/jinja2/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-nvrtc-cu12/nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-runtime-cu12/nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cupti-cu12/nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cudnn-cu12/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.4.5.8 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cublas-cu12/nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.2.1.3 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufft-cu12/nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.5.147 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-curand-cu12/nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.6.1.9 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.3.1.170 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparse-cu12/nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.21.5 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nccl-cu12/nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvtx-cu12/nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-nvjitlink-cu12==12.4.127 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvjitlink-cu12/nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting triton==3.1.0 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/triton/triton-3.1.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.3 kB)
+Collecting setuptools (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/setuptools/setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/sympy/sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/mpmath/mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis<7,>=6.14->pyctcdecode==0.5.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/sortedcontainers/sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
+Collecting packaging>=20.9 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.0 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting rapidfuzz>=3.9.7 (from jiwer)
+  Downloading http://pypi-mirror.modal.local:5555/simple/rapidfuzz/rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting numba>=0.61.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/numba/numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+INFO: pip is looking at multiple versions of librosa to determine which version is compatible with other requirements. This could take a while.
+Collecting librosa
+  Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-1.0.0-py3-none-any.whl.metadata (6.7 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-0.11.0-py3-none-any.whl.metadata (8.7 kB)
+Collecting audioread>=2.1.9 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/audioread/audioread-3.1.0-py3-none-any.whl.metadata (9.0 kB)
+Collecting scipy>=1.6.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting scikit-learn>=1.1.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scikit-learn/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting joblib>=1.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/joblib/joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting decorator>=4.3.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/decorator/decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)
+Collecting pooch>=1.1 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pooch/pooch-1.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting soxr>=0.3.2 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/soxr/soxr-1.2.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+Collecting lazy_loader>=0.1 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/lazy-loader/lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting msgpack>=1.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/msgpack/msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting cffi>=1.0 (from soundfile)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cffi/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=1.0->soundfile)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pycparser/pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cloudpickle/cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba>=0.61.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/llvmlite/llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting platformdirs>=2.5.0 (from pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/platformdirs/platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting requests>=2.19.0 (from pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.19.0->pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.19.0->pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests>=2.19.0->pooch>=1.1->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn>=1.1.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/narwhals/narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.1.0->librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/threadpoolctl/threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+INFO: pip is looking at multiple versions of scipy to determine which version is compatible with other requirements. This could take a while.
+Collecting scipy>=1.6.0 (from librosa)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1)
+  Downloading http://pypi-mirror.modal.local:5555/simple/markupsafe/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-15.0.2-cp312-cp312-manylinux_2_28_x86_64.whl (38.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.3/38.3 MB 139.1 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pyctcdecode/pyctcdecode-0.5.0-py2.py3-none-any.whl (39 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/torch/torch-2.5.1-cp312-cp312-manylinux1_x86_64.whl (906.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 906.4/906.4 MB 916.1 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cublas-cu12/nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl (363.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 363.4/363.4 MB 941.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cupti-cu12/nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (13.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.8/13.8 MB 911.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-nvrtc-cu12/nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (24.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.6/24.6 MB 900.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-runtime-cu12/nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (883 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 883.7/883.7 kB 762.6 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cudnn-cu12/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 877.9 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufft-cu12/nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl (211.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.5/211.5 MB 943.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-curand-cu12/nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl (56.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 954.9 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl (127.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 MB 900.8 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparse-cu12/nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl (207.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 207.5/207.5 MB 1.0 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nccl-cu12/nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl (188.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.7/188.7 MB 1.0 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvjitlink-cu12/nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (21.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.1/21.1 MB 893.7 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvtx-cu12/nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (99 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/sympy/sympy-1.13.1-py3-none-any.whl (6.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 750.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/triton/triton-3.1.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (209.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.6/209.6 MB 934.2 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 792.8 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/hypothesis/hypothesis-6.170.29-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 191.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/mpmath/mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 591.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pygtrie/pygtrie-2.6.2-py3-none-any.whl (33 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/sortedcontainers/sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 686.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl (126 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 553.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.0-py3-none-any.whl (99 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.0-py3-none-any.whl (87 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/jiwer/jiwer-4.0.0-py3-none-any.whl (23 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-0.11.0-py3-none-any.whl (260 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/soundfile/soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 682.7 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/audioread/audioread-3.1.0-py3-none-any.whl (23 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cffi/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/decorator/decorator-5.3.2-py3-none-any.whl (11 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl (69 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/joblib/joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cloudpickle/cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/lazy-loader/lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/msgpack/msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numba/numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 541.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/llvmlite/llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 962.4 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl (140 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pooch/pooch-1.9.0-py3-none-any.whl (67 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/platformdirs/platformdirs-4.14.9-py3-none-any.whl (94 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 478.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/rapidfuzz/rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 554.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/scikit-learn/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 832.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/narwhals/narwhals-2.30.0-py3-none-any.whl (510 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.2/35.2 MB 882.7 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/soxr/soxr-1.2.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/threadpoolctl/threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/jinja2/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/markupsafe/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/networkx/networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 477.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pycparser/pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/setuptools/setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 606.7 MB/s eta 0:00:00
+Building wheels for collected packages: kenlm
+  Building wheel for kenlm (pyproject.toml): started
+  Building wheel for kenlm (pyproject.toml): finished with status 'done'
+  Created wheel for kenlm: filename=kenlm-0.2.0-cp312-cp312-linux_x86_64.whl size=580858 sha256=b7bb3b46bc162c18c29656b0844c747957ef9e178ba70c5d782727cde18a2d9c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-rgy7a746/wheels/92/c8/12/56d187154e078f0eaa74d059017fc1afe1c4d91fbce02ce8d9
+Successfully built kenlm
+Installing collected packages: sortedcontainers, mpmath, kenlm, urllib3, typing-extensions, truststore, tqdm, threadpoolctl, sympy, setuptools, rapidfuzz, pyyaml, pygtrie, pycparser, platformdirs, packaging, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, narwhals, msgpack, MarkupSafe, llvmlite, idna, hypothesis, hf-xet, h11, fsspec, filelock, decorator, cloudpickle, click, charset_normalizer, certifi, audioread, triton, soxr, scipy, requests, pyctcdecode, pyarrow, nvidia-cusparse-cu12, nvidia-cudnn-cu12, numba, lazy_loader, joblib, jiwer, jinja2, httpcore2, cffi, anyio, soundfile, scikit-learn, pooch, nvidia-cusolver-cu12, httpx2, torch, librosa, huggingface_hub
+
+Successfully installed MarkupSafe-3.0.4 anyio-4.16.0 audioread-3.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 decorator-5.3.2 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.0 httpx2-2.18.0 huggingface_hub-2.6.0 hypothesis-6.170.29 idna-3.21 jinja2-3.1.6 jiwer-4.0.0 joblib-1.6.0 kenlm-0.2.0 lazy_loader-0.6 librosa-0.11.0 llvmlite-0.50.0 mpmath-1.3.0 msgpack-1.2.4 narwhals-2.30.0 networkx-3.7 numba-0.68.1 numpy-1.26.4 nvidia-cublas-cu12-12.4.5.8 nvidia-cuda-cupti-cu12-12.4.127 nvidia-cuda-nvrtc-cu12-12.4.127 nvidia-cuda-runtime-cu12-12.4.127 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.2.1.3 nvidia-curand-cu12-10.3.5.147 nvidia-cusolver-cu12-11.6.1.9 nvidia-cusparse-cu12-12.3.1.170 nvidia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 packaging-26.4 platformdirs-4.14.9 pooch-1.9.0 pyarrow-15.0.2 pycparser-3.12 pyctcdecode-0.5.0 pygtrie-2.6.2 pyyaml-6.0.4 rapidfuzz-3.14.7 requests-2.34.2 scikit-learn-1.9.1 scipy-1.17.1 setuptools-84.2.1 sortedcontainers-2.4.0 soundfile-0.14.0 soxr-1.2.0 sympy-1.13.1 threadpoolctl-3.8.0 torch-2.5.1 tqdm-4.70.1 triton-3.1.0 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.0
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 3.44s
+
+Built image im-xMFBsbmWrPIen5oTKoY7qg in 88.92s
+
+
+Building image im-vTe4U7kjbajguCfq8s9NKH
+
+=> Step 0: FROM base
+
+=> Step 1: RUN git clone -q --depth 1 https://github.com/kpu/kenlm /opt/kenlm
+
+=> Step 2: RUN cmake -S /opt/kenlm -B /opt/kenlm/build -DCMAKE_BUILD_TYPE=Release >/dev/null
+
+=> Step 3: RUN cmake --build /opt/kenlm/build --target lmplz build_binary -j 8 >/dev/null
+In file included from /opt/kenlm/lm/search_trie.cc:11:
+/opt/kenlm/lm/trie_sort.hh:31:34: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   31 | class EntryCompare : public std::binary_function<const void*, const void*, bool> {
+      |                                  ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/../util/exception.hh:4,
+                 from /opt/kenlm/lm/lm_exception.hh:6,
+                 from /opt/kenlm/lm/config.hh:4,
+                 from /opt/kenlm/lm/search_trie.hh:4,
+                 from /opt/kenlm/lm/search_trie.cc:2:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/search_trie.cc:19:
+/opt/kenlm/lm/../util/sized_iterator.hh:130:86: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  130 | template <class Delegate, class Proxy = SizedProxy> class SizedCompare : public std::binary_function<const Proxy &, const Proxy &, bool> {
+      |                                                                                      ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/../util/sized_iterator.hh:157:71: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  157 | template <class Delegate, unsigned Size> class JustPODDelegate : std::binary_function<const JustPOD<Size> &, const JustPOD<Size> &, bool> {
+      |                                                                       ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/trie_sort.cc:1:
+/opt/kenlm/lm/trie_sort.hh:31:34: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   31 | class EntryCompare : public std::binary_function<const void*, const void*, bool> {
+      |                                  ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/../util/exception.hh:4,
+                 from /opt/kenlm/lm/../util/file.hh:4,
+                 from /opt/kenlm/lm/trie_sort.hh:9:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/trie_sort.cc:13:
+/opt/kenlm/lm/../util/sized_iterator.hh:130:86: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  130 | template <class Delegate, class Proxy = SizedProxy> class SizedCompare : public std::binary_function<const Proxy &, const Proxy &, bool> {
+      |                                                                                      ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/../util/sized_iterator.hh:157:71: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  157 | template <class Delegate, unsigned Size> class JustPODDelegate : std::binary_function<const JustPOD<Size> &, const JustPOD<Size> &, bool> {
+      |                                                                       ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/vocab.cc:11:
+/opt/kenlm/lm/../util/joint_sort.hh:104:68: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  104 | template <class Proxy, class Less> class LessWrapper : public std::binary_function<const typename Proxy::value_type &, const typename Proxy::value_type &, bool> {
+      |                                                                    ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/enumerate_vocab.hh:5,
+                 from /opt/kenlm/lm/vocab.hh:4,
+                 from /opt/kenlm/lm/vocab.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/common/model_buffer.cc:3:
+/opt/kenlm/lm/common/compare.hh:15:55: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   15 | template <class Child> class Comparator : public std::binary_function<const void *, const void *, bool> {
+      |                                                       ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/common/../../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/common/../../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/common/../../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/common/../../util/exception.hh:4,
+                 from /opt/kenlm/lm/common/../../util/file.hh:4,
+                 from /opt/kenlm/lm/common/model_buffer.hh:8,
+                 from /opt/kenlm/lm/common/model_buffer.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/common/compare.hh:173:69: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  173 | template <class Range> struct SuffixLexicographicLess : public std::binary_function<const Range, const Range, bool> {
+      |                                                                     ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/builder/combine_counts.hh:6,
+                 from /opt/kenlm/lm/builder/pipeline.cc:4:
+/opt/kenlm/lm/builder/../common/compare.hh:15:55: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   15 | template <class Child> class Comparator : public std::binary_function<const void *, const void *, bool> {
+      |                                                       ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/builder/../../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/builder/../../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/builder/../../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/exception.hh:4,
+                 from /opt/kenlm/lm/builder/../lm_exception.hh:6,
+                 from /opt/kenlm/lm/builder/adjust_counts.hh:5,
+                 from /opt/kenlm/lm/builder/pipeline.hh:4,
+                 from /opt/kenlm/lm/builder/pipeline.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../common/compare.hh:173:69: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  173 | template <class Range> struct SuffixLexicographicLess : public std::binary_function<const Range, const Range, bool> {
+      |                                                                     ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/builder/interpolate.cc:5:
+/opt/kenlm/lm/builder/../common/compare.hh:15:55: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   15 | template <class Child> class Comparator : public std::binary_function<const void *, const void *, bool> {
+      |                                                       ^~~~~~~~~~~~~~~
+In file included from /opt/kenlm/lm/builder/../../util/stream/sort.hh:29,
+                 from /opt/kenlm/lm/builder/combine_counts.hh:8:
+/opt/kenlm/lm/builder/../../util/stream/../sized_iterator.hh:130:86: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  130 | template <class Delegate, class Proxy = SizedProxy> class SizedCompare : public std::binary_function<const Proxy &, const Proxy &, bool> {
+      |                                                                                      ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/builder/../../util/stream/../string_piece.hh:55,
+                 from /opt/kenlm/lm/builder/../../util/stream/../fake_ostream.hh:6,
+                 from /opt/kenlm/lm/builder/../../util/stream/../string_stream.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/stream/../exception.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/stream/../scoped.hh:5,
+                 from /opt/kenlm/lm/builder/../../util/stream/../fixed_array.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/stream/multi_stream.hh:4,
+                 from /opt/kenlm/lm/builder/interpolate.hh:6,
+                 from /opt/kenlm/lm/builder/interpolate.cc:1:
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../../util/stream/../sized_iterator.hh:157:71: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  157 | template <class Delegate, unsigned Size> class JustPODDelegate : std::binary_function<const JustPOD<Size> &, const JustPOD<Size> &, bool> {
+      |                                                                       ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../common/compare.hh:173:69: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  173 | template <class Range> struct SuffixLexicographicLess : public std::binary_function<const Range, const Range, bool> {
+      |                                                                     ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/../../util/stream/sort.hh:203:33: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  203 |     class Greater : public std::binary_function<const Entry &, const Entry &, bool> {
+      |                                 ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/corpus_count.cc:25:32: warning: ‘template<class _Arg, class _Result> struct std::unary_function’ is deprecated [-Wdeprecated-declarations]
+   25 | class DedupeHash : public std::unary_function<const WordIndex *, bool> {
+      |                                ^~~~~~~~~~~~~~
+In file included from /usr/include/c++/12/string:48,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/ios:42,
+                 from /usr/include/c++/12/ostream:38,
+                 from /opt/kenlm/lm/builder/../../util/string_piece.hh:55,
+                 from /opt/kenlm/lm/builder/../../util/fake_ostream.hh:6,
+                 from /opt/kenlm/lm/builder/../../util/string_stream.hh:4,
+                 from /opt/kenlm/lm/builder/../../util/exception.hh:4,
+                 from /opt/kenlm/lm/builder/../lm_exception.hh:6,
+                 from /opt/kenlm/lm/builder/corpus_count.hh:4,
+                 from /opt/kenlm/lm/builder/corpus_count.cc:1:
+/usr/include/c++/12/bits/stl_function.h:117:12: note: declared here
+  117 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/opt/kenlm/lm/builder/corpus_count.cc:37:34: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+   37 | class DedupeEquals : public std::binary_function<const WordIndex *, const WordIndex *, bool> {
+      |                                  ^~~~~~~~~~~~~~~
+/usr/include/c++/12/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+Saving image...
+Image saved, took 3.17s
+
+Built image im-vTe4U7kjbajguCfq8s9NKH in 22.80s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/josetseph/Projects/Technical/ashesi/p3-lm/experiments/m1_lm/modal_lm.
+│   py
+├── ✓ Uploaded models/__init__.py
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/common
+├── ✓ Uploaded /Users/josetseph/Projects/Technical/ashesi/p3-lm/models/rnn_ctc
+└── ✓ Created Function experiment.
+'The read operation timed out' thrown while requesting GET https://huggingface.co/datasets/evie-8/afrispeech-200/resolve/cafdc16d1e1dcfcd2b599c00b1ea44d5624db08f/data/train-00000-of-00028.parquet
+Retrying in 1s [Retry 1/5].
+'The read operation timed out' thrown while requesting GET https://huggingface.co/datasets/evie-8/afrispeech-200/resolve/cafdc16d1e1dcfcd2b599c00b1ea44d5624db08f/data/train-00000-of-00028.parquet
+Retrying in 2s [Retry 2/5].
+'The read operation timed out' thrown while requesting GET https://huggingface.co/datasets/evie-8/afrispeech-200/resolve/cafdc16d1e1dcfcd2b599c00b1ea44d5624db08f/data/train-00000-of-00028.parquet
+Retrying in 1s [Retry 1/5].
+'The read operation timed out' thrown while requesting GET https://huggingface.co/datasets/evie-8/afrispeech-200/resolve/cafdc16d1e1dcfcd2b599c00b1ea44d5624db08f/data/train-00000-of-00028.parquet
+Retrying in 1s [Retry 1/5].
+'The read operation timed out' thrown while requesting GET https://huggingface.co/datasets/evie-8/afrispeech-200/resolve/cafdc16d1e1dcfcd2b599c00b1ea44d5624db08f/data/train-00000-of-00028.parquet
+Retrying in 1s [Retry 1/5].
+'The read operation timed out' thrown while requesting GET https://huggingface.co/datasets/evie-8/afrispeech-200/resolve/cafdc16d1e1dcfcd2b599c00b1ea44d5624db08f/data/train-00001-of-00028.parquet
+Retrying in 1s [Retry 1/5].
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+[2026-12-06 15:36:12] LM text: 57819 train sentences from 28 files; 121/1000 test sentences appear verbatim in train text
+Reading /tmp/lm4.arpa
+----5---10---15---20---25---30---35---40---45---50---55---60---65---70---75---80---85---90---95--100
+****************************************************************************************************
+/opt/kenlm/util/mmap.cc:138 in void util::SyncOrThrow(void*, size_t) threw ErrnoException because `length && msync(start, length, 4)'.
+Cannot allocate memory Failed to sync mmapTraceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_lm.py", line 78, in experiment
+    subprocess.run(["/opt/kenlm/build/bin/build_binary", "/tmp/lm4.arpa", str(out / "lm4.bin")], check=True,
+  File "/usr/local/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/kenlm/build/bin/build_binary', '/tmp/lm4.arpa', '/vol/out/lm4.bin']' died with <Signals.SIGABRT: 6>.
+Stopping app - uncaught exception raised locally: CalledProcessError(-6, ['/opt/kenlm/build/bin/build_binary', '/tmp/lm4.arpa', '/vol/out/lm4.bin']).
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/josetseph/Projects/Technical/ashesi/p3-lm/experiments/m1_lm/modal_lm. │
+│ py:149 in main                                                               │
+│                                                                              │
+│   148 │   import json                                                        │
+│ ❱ 149 │   print(json.dumps(experiment.remote(), indent=2))                   │
+│   150                                                                        │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_object.py:49 in wrapped                                                 │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:2106 in remote                                             │
+│                                                                              │
+│   2105 │   │                                                                 │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                │
+│   2107                                                                       │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:2041 in _call_function                                     │
+│                                                                              │
+│   2040 │   │                                                                 │
+│ ❱ 2041 │   │   return await invocation.run_function()                        │
+│   2042                                                                       │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_functions.py:456 in run_function                                        │
+│                                                                              │
+│    455 │   │   │   # No more retries left.                                   │
+│ ❱  456 │   │   │   return await _process_result(                             │
+│    457 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /Users/josetseph/.local/share/uv/tools/modal/lib/python3.12/site-packages/mo │
+│ dal/_utils/function_utils.py:588 in _process_result                          │
+│                                                                              │
+│   587 │   │   │                                                              │
+│ ❱ 588 │   │   │   raise exc_with_hints(exc)                                  │
+│   589                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M95ZPHT9V838N7D7GJR4DK2R)...      │
+│                                                                              │
+│ /root/modal_lm.py:78 in experiment                                           │
+│                                                                              │
+│ ❱ 78 subprocess.run(["/opt/kenlm/build/bin/build_binary", "/tmp/lm4.arpa", s │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/subprocess.py:571 in run                           │
+│                                                                              │
+│ ❱ 571 raise CalledProcessError(retcode, process.args,                        │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+CalledProcessError: Command '['/opt/kenlm/build/bin/build_binary', 
+'/tmp/lm4.arpa', '/vol/out/lm4.bin']' died with <Signals.SIGABRT: 6>.

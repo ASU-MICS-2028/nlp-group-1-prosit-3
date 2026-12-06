@@ -1,0 +1,27 @@
+[2026-12-06 15:36:12] LM text: 57819 train sentences from 28 files; 121/1000 test sentences appear verbatim in train text
+[2026-12-06 15:41:29] LM text: 57819 train sentences from 28 files; 121/1000 test sentences appear verbatim in train text
+[2026-12-06 15:47:13] LM text: 57819 train sentences from 28 files; 121/1000 test sentences appear verbatim in train text
+[2026-12-06 15:47:33] 4-gram built, 58843 word types
+[2026-12-06 15:50:04] greedy: dev500 WER 0.4921 | test WER 0.4957 (recorded: 0.496)
+[2026-12-06 18:02:12] LM text: 57819 train sentences from 1 files; 121/1000 test sentences appear verbatim in train text
+[2026-12-06 18:02:32] LM text: 57819 train sentences from 1 files; 121/1000 test sentences appear verbatim in train text
+[2026-12-06 18:02:53] 4-gram built, 58843 word types
+[2026-12-06 18:05:26] greedy: dev500 WER 0.4921 | test WER 0.4957 (recorded: 0.496)
+[2026-12-06 18:05:34] alpha=0.3 beta=0.0 dev WER 0.3585
+[2026-12-06 18:05:39] alpha=0.3 beta=1.0 dev WER 0.3642
+[2026-12-06 18:05:44] alpha=0.3 beta=2.0 dev WER 0.3867
+[2026-12-06 18:05:50] alpha=0.5 beta=0.0 dev WER 0.3465
+[2026-12-06 18:05:55] alpha=0.5 beta=1.0 dev WER 0.3491
+[2026-12-06 18:06:00] alpha=0.5 beta=2.0 dev WER 0.3565
+[2026-12-06 18:06:05] alpha=0.8 beta=0.0 dev WER 0.3653
+[2026-12-06 18:06:11] alpha=0.8 beta=1.0 dev WER 0.3499
+[2026-12-06 18:06:16] alpha=0.8 beta=2.0 dev WER 0.3467
+[2026-12-06 18:06:21] alpha=1.0 beta=0.0 dev WER 0.4134
+[2026-12-06 18:06:26] alpha=1.0 beta=1.0 dev WER 0.3847
+[2026-12-06 18:06:31] alpha=1.0 beta=2.0 dev WER 0.3669
+[2026-12-06 18:06:37] alpha=1.5 beta=0.0 dev WER 0.5985
+[2026-12-06 18:06:42] alpha=1.5 beta=1.0 dev WER 0.5618
+[2026-12-06 18:06:47] alpha=1.5 beta=2.0 dev WER 0.5254
+[2026-12-06 18:06:47] best on dev: {'alpha': 0.5, 'beta': 0.0, 'dev_wer': 0.3465}
+[2026-12-06 18:06:55] test split by sentence overlap: {'seen_in_train_text': {'n': 121, 'greedy_wer': 0.4929, 'lm_wer': 0.2752}, 'unseen': {'n': 879, 'greedy_wer': 0.4962, 'lm_wer': 0.3516}}
+[2026-12-06 18:06:55] LM test WER 0.3415 (greedy 0.4957)

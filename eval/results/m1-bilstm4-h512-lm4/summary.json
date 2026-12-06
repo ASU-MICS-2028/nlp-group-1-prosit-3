@@ -1,0 +1,103 @@
+{
+  "greedy_dev": 0.4921,
+  "greedy_test": 0.4957,
+  "best": {
+    "alpha": 0.5,
+    "beta": 0.0,
+    "dev_wer": 0.3465
+  },
+  "lm_test_wer": 0.3415,
+  "beam": 64,
+  "n_dev": 500,
+  "grid": [
+    {
+      "alpha": 0.3,
+      "beta": 0.0,
+      "dev_wer": 0.3585
+    },
+    {
+      "alpha": 0.3,
+      "beta": 1.0,
+      "dev_wer": 0.3642
+    },
+    {
+      "alpha": 0.3,
+      "beta": 2.0,
+      "dev_wer": 0.3867
+    },
+    {
+      "alpha": 0.5,
+      "beta": 0.0,
+      "dev_wer": 0.3465
+    },
+    {
+      "alpha": 0.5,
+      "beta": 1.0,
+      "dev_wer": 0.3491
+    },
+    {
+      "alpha": 0.5,
+      "beta": 2.0,
+      "dev_wer": 0.3565
+    },
+    {
+      "alpha": 0.8,
+      "beta": 0.0,
+      "dev_wer": 0.3653
+    },
+    {
+      "alpha": 0.8,
+      "beta": 1.0,
+      "dev_wer": 0.3499
+    },
+    {
+      "alpha": 0.8,
+      "beta": 2.0,
+      "dev_wer": 0.3467
+    },
+    {
+      "alpha": 1.0,
+      "beta": 0.0,
+      "dev_wer": 0.4134
+    },
+    {
+      "alpha": 1.0,
+      "beta": 1.0,
+      "dev_wer": 0.3847
+    },
+    {
+      "alpha": 1.0,
+      "beta": 2.0,
+      "dev_wer": 0.3669
+    },
+    {
+      "alpha": 1.5,
+      "beta": 0.0,
+      "dev_wer": 0.5985
+    },
+    {
+      "alpha": 1.5,
+      "beta": 1.0,
+      "dev_wer": 0.5618
+    },
+    {
+      "alpha": 1.5,
+      "beta": 2.0,
+      "dev_wer": 0.5254
+    }
+  ],
+  "test_sentences_in_train_text": 121,
+  "test_by_overlap": {
+    "seen_in_train_text": {
+      "n": 121,
+      "greedy_wer": 0.4929,
+      "lm_wer": 0.2752
+    },
+    "unseen": {
+      "n": 879,
+      "greedy_wer": 0.4962,
+      "lm_wer": 0.3516
+    }
+  },
+  "lm": "word 4-gram, KenLM, train transcripts only"
+}
