@@ -183,7 +183,9 @@ def train(args: argparse.Namespace) -> None:
         "lr": args.lr,
         "batch_size": args.batch_size,
     }
-    save_json(log_dir / "environment.json", {**environment(), "config": config})
+    env = environment()  # machine, library versions, git commit, start time
+    env["config"] = config
+    save_json(log_dir / "environment.json", env)
     model = BiLSTMCTC(
         hidden_size=args.hidden_size,
         num_layers=args.num_layers,
