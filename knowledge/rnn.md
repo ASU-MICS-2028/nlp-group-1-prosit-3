@@ -3,7 +3,7 @@ title: An RNN reads a sequence one step at a time, carrying a hidden state forwa
 tags: [asr, architectures, M1]
 source: knowledge/sources/lecture-12.md; Jurafsky and Martin ch. 8 and 16
 author: Joseph Etse
-ai-use: Claude drafted from the source; to be checked against Jurafsky and Martin ch. 16 (issue #13)
+ai-use: Claude drafted from the source; checked against Jurafsky and Martin ch. 14 (§14.4, §14.5) in issue #13
 ---
 
 # An RNN reads a sequence one step at a time, carrying a hidden state forward
@@ -18,4 +18,4 @@ At each time step t, an RNN combines the current input x_t with its previous hid
 
 M1 measures these trade-offs on our test set.
 
-Related: [[ctc]], [[encoder-decoder]], [[data-size-decides-which-model-wins]]
+Related: [[ctc]], [[encoder-decoder]], [[data-size-decides-which-model-wins]], [[vanishing-gradients-and-lstm-gating]], [[jurafsky-martin-ch15-17-asr]]
