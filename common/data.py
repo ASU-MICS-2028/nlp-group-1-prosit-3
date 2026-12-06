@@ -52,8 +52,11 @@ def split_files(split: str, limit: int | None = None) -> list[str]:
     """
     patterns = [f"data/{split}-*"]
     if limit:
-        names = sorted(n for n in list_repo_files(REPO, repo_type="dataset", revision=REVISION)
-                       if n.startswith(f"data/{split}-"))
+        names = []
+        for n in list_repo_files(REPO, repo_type="dataset", revision=REVISION):
+            if n.startswith(f"data/{split}-"):  # this split's files only
+                names.append(n)
+        names.sort()
         patterns = names[:limit]
     root = snapshot_download(REPO, repo_type="dataset", revision=REVISION, allow_patterns=patterns)
     return sorted(glob.glob(f"{root}/data/{split}-*.parquet"))[:limit]
@@ -72,7 +75,10 @@ def read_split(split: str, columns: list[str]) -> list[dict]:
     Returns:
         One dict per clip, mapping column name to value.
     """
-    return [row for f in split_files(split) for row in pq.read_table(f, columns=columns).to_pylist()]
+    rows = []
+    for f in split_files(split):  # one parquet file at a time
+        rows.extend(pq.read_table(f, columns=columns).to_pylist())
+    return rows
 
 
 def load_test_set(path: Path = TEST_SET) -> list[dict]:
@@ -110,15 +116,28 @@ def fetch_test_audio(dest: Path = Path("data/afrispeech-test")) -> dict[str, Pat
     Raises:
         FileNotFoundError: when some test clips were not found in the test split.
     """
-    ids = {r["audio_id"] for r in load_test_set()}
-    paths = {i: Path(dest) / f"{i}.wav" for i in ids}
-    if not all(p.exists() for p in paths.values()):
+    ids = set()  # the test clips' IDs
+    for r in load_test_set():
+        ids.add(r["audio_id"])
+    paths = {}  # clip ID -> where its .wav file goes
+    for i in ids:
+        paths[i] = Path(dest) / f"{i}.wav"
+    all_saved = True
+    for p in paths.values():
+        if not p.exists():
+            all_saved = False
+            break
+    if not all_saved:  # download only when some clip is missing
         for f in split_files("test"):
             for row in pq.read_table(f, columns=["audio_id", "audio"]).to_pylist():
                 if row["audio_id"] in ids:
                     paths[row["audio_id"]].parent.mkdir(parents=True, exist_ok=True)
                     paths[row["audio_id"]].write_bytes(row["audio"]["bytes"])
-    missing = sorted(i for i, p in paths.items() if not p.exists())
+    missing = []
+    for i, p in paths.items():
+        if not p.exists():
+            missing.append(i)
+    missing.sort()
     if missing:
         raise FileNotFoundError(f"{len(missing)} test clips have no audio, e.g. {missing[:5]}")
     return paths
