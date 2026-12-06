@@ -276,7 +276,12 @@ def load_models() -> tuple[dict, str]:
         """
         asr = pipeline("automatic-speech-recognition", model=name, device=device,
                        dtype=torch.float16 if cuda else torch.float32, chunk_length_s=30)
-        return lambda audio: asr(audio, generate_kwargs=gen)["text"]
+
+        def transcribe(audio):
+            """Return the text this Whisper model hears in audio."""
+            return asr(audio, generate_kwargs=gen)["text"]
+
+        return transcribe
 
     rnn = load_model(m1_ckpt, device)
 
