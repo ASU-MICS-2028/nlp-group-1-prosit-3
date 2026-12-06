@@ -28,6 +28,7 @@ New note: copy [`TEMPLATE.md`](TEMPLATE.md), then run `python3 scripts/build_ind
 | [Code is liability: submit the smallest code that does the job](code-is-liability.md) | [rules, viva] | Joseph Etse |
 | [wav2vec2 pre-trains by hiding parts of the audio and picking the true hidden sound out of 100 decoys](contrastive-pretraining-on-masked-audio.md) | [asr, pre-training, M2] | Alice Kare-Acquah |
 | [Cross-entropy loss measures the gap between the predicted distribution and the one-hot truth](cross-entropy-loss.md) | [training, lecture-03-part-2] | NLP Group 1 |
+| [CTC predicts each frame independently with no internal language model, unlike encoder-decoder ASR](ctc-conditional-independence-vs-encoder-decoder.md) | [asr, ctc, architectures, M1, M2, M3] | Bernard Marfo |
 | [A CTC model trained on little labelled data leans heavily on a language model to spell words right](ctc-leans-on-a-language-model-when-labels-are-few.md) | [asr, decoding, M1, M2] | Alice Kare-Acquah |
 | [CTC lets a speech model learn without anyone marking which sound goes with which letter](ctc.md) | [asr, M1, M2] | Joseph Etse |
 | [Simpler models can win on small data; bigger models win once there is enough](data-size-decides-which-model-wins.md) | [modelling, prosit-1] | Joseph Etse |
@@ -69,11 +70,13 @@ New note: copy [`TEMPLATE.md`](TEMPLATE.md), then run `python3 scripts/build_ind
 | [Every number in the report must come from a saved result file](save-every-result-to-a-file.md) | [rules, evaluation] | Joseph Etse |
 | [Pre-training hides part of unlabelled text and learns to predict it, so no human labels are needed](self-supervised-pretraining.md) | [training, lecture-01] | NLP Group 1 |
 | [Sparse retrieval matches word counts; dense retrieval matches meaning with embeddings](sparse-vs-dense-retrieval.md) | [retrieval, lecture-04] | NLP Group 1 |
+| [Sampling rate sets the Nyquist frequency limit, and frame subsampling shrinks long audio sequences for RNNs](speech-frame-subsampling-and-nyquist.md) | [asr, features, M1] | Bernard Marfo |
 | [The whole team must recommend the same approach, because we build it together](team-agrees-on-one-recommendation.md) | [rules, report, prosit-3] | Joseph Etse |
 | [Who is on the team, which slot each owns, and where things live](team.md) | [team, prosit-3] | Joseph Etse |
 | [TF-IDF scores a word in a document by how often it appears there, damped by a log](tf-idf.md) | [retrieval, lecture-04] | NLP Group 1 |
 | [Languages that split into more tokens cost more compute for the same problem](token-cost-across-languages.md) | [multilingual, lecture-03-part-1] | NLP Group 1 |
 | [An agent needs tools because an LLM only produces text; MCP lets services list their tools](tools-and-mcp.md) | [agents, lecture-08] | NLP Group 1 |
 | [Top-5 accuracy is the share of examples whose true label is among the model's five most likely predictions](top-5-accuracy.md) | [evaluation, lecture-09] | NLP Group 1 |
+| [Plain RNNs forget long speech sequences via vanishing gradients; LSTM gates keep memory open](vanishing-gradients-and-lstm-gating.md) | [asr, architectures, M1, rnn] | Bernard Marfo |
 | [Embeddings turn meaningless token IDs into vectors where similar meanings sit close together](word-embeddings.md) | [representations, lecture-03-part-2] | NLP Group 1 |
 | [Word error rate counts the edits needed to turn the model's text into the right text](word-error-rate.md) | [asr, evaluation] | Joseph Etse |
