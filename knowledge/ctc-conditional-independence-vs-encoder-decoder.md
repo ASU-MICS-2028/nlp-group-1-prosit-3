@@ -8,13 +8,13 @@ ai-use: Antigravity drafted this note from Jurafsky & Martin Ch. 16 and M1/M3 te
 
 # CTC predicts each frame independently with no internal language model, unlike encoder-decoder ASR
 
-In **CTC** (Jurafsky & Martin Ch. 16.4), the probability of an alignment path $\pi = (\pi_1, \dots, \pi_T)$ factorises across time frames independently given the encoder states:
+In **CTC** (Jurafsky & Martin §16.5, eq. 16.16), the probability of an alignment path $\pi = (\pi_1, \dots, \pi_T)$ factorises across time frames independently given the encoder states:
 
 $$P(\pi \mid X) = \prod_{t=1}^{T} P(\pi_t \mid h_t)$$
 
 Because the output layer at frame $t$ is not conditioned on the characters emitted at earlier frames, a greedy CTC model has **no built-in language model**. It must rely solely on the encoder's hidden states (or an external n-gram/neural LM during beam search) to spell valid English and medical words.
 
-By contrast, an **attention-based encoder-decoder** (Ch. 16.3, such as Whisper) factorises the transcript autoregressively:
+By contrast, an **attention-based encoder-decoder** (§16.3, such as Whisper) factorises the transcript autoregressively:
 
 $$P(Y \mid X) = \prod_{i=1}^{U} P(y_i \mid y_{<i}, X)$$
 

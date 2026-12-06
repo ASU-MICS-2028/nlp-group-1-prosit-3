@@ -3,7 +3,7 @@ title: Plain RNNs forget long speech sequences via vanishing gradients; LSTM gat
 tags: [asr, architectures, M1, rnn]
 source: knowledge/sources/jurafsky-martin-ch15-17-asr.md
 author: Bernard Marfo
-ai-use: Antigravity drafted this note from Jurafsky & Martin (3rd ed.); Bernard checked it against M1's BiLSTM architecture
+ai-use: Antigravity drafted this note from Jurafsky & Martin (3rd ed.) §14.5; Bernard checked it against M1's BiLSTM architecture
 ---
 
 # Plain RNNs forget long speech sequences via vanishing gradients; LSTM gates keep memory open
@@ -12,7 +12,7 @@ When training a recurrent network with Backpropagation Through Time (BPTT), the 
 
 An **LSTM** fixes vanishing gradients by adding a separate **cell state** $c_t$ that carries information forward through simple addition, regulated by three learned gates (sigmoid layers outputting values in $[0, 1]$):
 - **Forget gate ($f_t$):** decides how much of the old cell state $c_{t-1}$ to keep.
-- **Input gate ($i_t$):** decides how much new acoustic information to write into $c_t$.
+- **Add (input) gate ($i_t$):** decides how much new acoustic information to write into $c_t$.
 - **Output gate ($o_t$):** decides what part of $c_t$ becomes the hidden state $h_t$.
 
 A **Bidirectional LSTM (BiLSTM)** runs one LSTM left-to-right and one right-to-left, concatenating both hidden states so each audio frame sees both preceding and following phonemes (co-articulation).

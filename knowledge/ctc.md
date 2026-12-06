@@ -3,7 +3,7 @@ title: CTC lets a speech model learn without anyone marking which sound goes wit
 tags: [asr, M1, M2]
 source: Jurafsky and Martin ch. 16 (Connectionist Temporal Classification, Graves et al. 2006)
 author: Joseph Etse
-ai-use: Claude drafted from the source; checked against Jurafsky and Martin ch. 16 in issue #13
+ai-use: Claude drafted from the source; checked against Jurafsky and Martin §16.5 in issue #13
 ---
 
 # CTC lets a speech model learn without anyone marking which sound goes with which letter
