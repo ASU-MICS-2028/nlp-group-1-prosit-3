@@ -296,7 +296,9 @@ def load_models() -> tuple[dict, str]:
 
     def rnn_greedy(audio):
         """M1 greedy CTC decoding: take the likeliest letter per frame, merge repeats, drop blanks."""
-        return greedy_decode(*rnn_log_probs(audio))[0]
+        log_probs, lengths = rnn_log_probs(audio)
+        texts = greedy_decode(log_probs, lengths)  # one text per clip in the batch
+        return texts[0]  # the batch holds only this clip
 
     fns = {"m3": whisper_fn(str(m3_dir)), "m1": rnn_greedy}
 
@@ -406,8 +408,13 @@ def build_ui(fns: dict, hardware: str):
     """
     import gradio as gr
 
-    live_keys = [k for k in MODELS if k in fns]
-    clip_keys = [k for k in MODELS if predictions(MODELS[k]["run"])]
+    live_keys = []  # the models that loaded, in MODELS order
+    clip_keys = []  # the models with saved test predictions, in MODELS order
+    for k in MODELS:
+        if k in fns:
+            live_keys.append(k)
+        if predictions(MODELS[k]["run"]):
+            clip_keys.append(k)
     rows = load_test_set()
     by_id = {r["audio_id"]: r for r in rows}
     choices = clip_choices(rows)
