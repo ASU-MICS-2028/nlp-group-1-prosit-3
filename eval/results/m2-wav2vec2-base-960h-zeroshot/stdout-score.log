@@ -1,0 +1,10 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+overall  WER 0.759  CER 0.412  n=1000
+domain   clinical             WER 0.857  CER 0.436  n=500
+domain   general              WER 0.688  CER 0.393  n=500
+accent   hausa                WER 0.733  CER 0.388  n=35
+accent   igbo                 WER 0.822  CER 0.464  n=49
+accent   swahili              WER 0.599  CER 0.345  n=90
+accent   yoruba               WER 0.760  CER 0.415  n=100
+accent   zulu                 WER 0.603  CER 0.305  n=34

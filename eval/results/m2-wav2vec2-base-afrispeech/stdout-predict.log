@@ -1,0 +1,25 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 104/213 [00:00<00:00, 1039.05it/s]Loading weights:  98%|█████████▊| 208/213 [00:00<00:00, 1020.27it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 1044.45it/s]
+=== predicting with checkpoints/wav2vec2-base-afrispeech/best on cuda: Tesla T4 (16 GB), commit a0fce1c
+50/1000  4s
+100/1000  8s
+150/1000  12s
+200/1000  15s
+250/1000  19s
+300/1000  22s
+350/1000  25s
+400/1000  28s
+450/1000  32s
+500/1000  35s
+550/1000  39s
+600/1000  43s
+650/1000  46s
+700/1000  50s
+750/1000  53s
+800/1000  56s
+850/1000  60s
+900/1000  63s
+950/1000  66s
+1000/1000  69s
+=== done in 69s on cuda: eval/results/m2-wav2vec2-base-afrispeech/predictions.csv

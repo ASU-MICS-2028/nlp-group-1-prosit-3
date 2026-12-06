@@ -1,0 +1,22 @@
+=== predicting with checkpoints/whisper-small-lora-r8/best on cuda: NVIDIA L40S (48 GB), commit 1b24bf3, fallback=True, detect=False
+50/1000  44s
+100/1000  90s
+150/1000  143s
+200/1000  193s
+250/1000  234s
+300/1000  269s
+350/1000  308s
+400/1000  353s
+450/1000  395s
+500/1000  437s
+550/1000  498s
+600/1000  539s
+650/1000  581s
+700/1000  625s
+750/1000  678s
+800/1000  716s
+850/1000  759s
+900/1000  802s
+950/1000  841s
+1000/1000  878s
+=== done in 878s on cuda: eval/results/m3-whisper-small-lora-r8/predictions.csv

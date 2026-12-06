@@ -1,0 +1,34 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 2783.09it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key                        | Status  | 
+---------------------------+---------+-
+wav2vec2.masked_spec_embed | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+=== predicting with facebook/wav2vec2-base-960h on cuda: Tesla T4 (16 GB), commit a0fce1c
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:05<01:00,  5.48s/it]Fetching 12 files:  17%|█▋        | 2/12 [00:07<00:35,  3.57s/it]Fetching 12 files:  25%|██▌       | 3/12 [00:10<00:27,  3.02s/it]Fetching 12 files:  33%|███▎      | 4/12 [00:15<00:31,  3.93s/it]Fetching 12 files:  42%|████▏     | 5/12 [00:15<00:18,  2.59s/it]Fetching 12 files:  50%|█████     | 6/12 [00:31<00:42,  7.13s/it]Fetching 12 files: 100%|██████████| 12/12 [00:31<00:00,  2.63s/it]
+50/1000  5s
+100/1000  8s
+150/1000  11s
+200/1000  14s
+250/1000  17s
+300/1000  20s
+350/1000  22s
+400/1000  25s
+450/1000  28s
+500/1000  31s
+550/1000  34s
+600/1000  37s
+650/1000  40s
+700/1000  43s
+750/1000  46s
+800/1000  48s
+850/1000  53s
+900/1000  56s
+950/1000  58s
+1000/1000  61s
+=== done in 61s on cuda: eval/results/m2-wav2vec2-base-960h-zeroshot/predictions.csv

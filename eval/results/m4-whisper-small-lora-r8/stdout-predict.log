@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:  21%|██▏       | 102/479 [00:00<00:00, 1019.02it/s]Loading weights:  43%|████▎     | 207/479 [00:00<00:00, 996.39it/s] Loading weights:  64%|██████▍   | 307/479 [00:00<00:00, 928.83it/s]Loading weights:  85%|████████▍ | 407/479 [00:00<00:00, 929.30it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 1039.65it/s]
+Loading weights:   0%|          | 0/144 [00:00<?, ?it/s]Loading weights: 100%|██████████| 144/144 [00:00<00:00, 4466.02it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+=== predicting with checkpoints/whisper-small-lora-r8/best on cuda: NVIDIA L40S (48 GB), commit 1b24bf3, fallback=True, detect=False
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+50/1000  44s
+100/1000  90s
+150/1000  143s
+200/1000  193s
+250/1000  234s
+300/1000  269s
+350/1000  308s
+400/1000  353s
+450/1000  395s
+500/1000  437s
+550/1000  498s
+600/1000  539s
+650/1000  581s
+700/1000  625s
+750/1000  678s
+800/1000  716s
+850/1000  759s
+900/1000  802s
+950/1000  841s
+1000/1000  878s
+=== done in 878s on cuda: eval/results/m3-whisper-small-lora-r8/predictions.csv

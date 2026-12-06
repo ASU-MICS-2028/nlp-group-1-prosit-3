@@ -1,0 +1,25 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:07<00:35,  7.02s/it]Fetching 6 files:  33%|███▎      | 2/6 [00:11<00:22,  5.69s/it]Fetching 6 files:  50%|█████     | 3/6 [00:14<00:12,  4.11s/it]Fetching 6 files:  67%|██████▋   | 4/6 [00:17<00:08,  4.03s/it]Fetching 6 files: 100%|██████████| 6/6 [00:19<00:00,  2.44s/it]Fetching 6 files: 100%|██████████| 6/6 [00:19<00:00,  3.33s/it]
+one fixed batch: 8 dev clips, 200 steps each, model facebook/wav2vec2-base-960h
+=== D fp16 lr 1e-4, keep base-960h's own letter layer
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 2610.09it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key                        | Status  | 
+---------------------------+---------+-
+wav2vec2.masked_spec_embed | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  step 25  loss 0.302
+  step 50  loss 0.492
+  step 75  loss 0.499
+  step 100  loss 0.406
+  step 125  loss 0.081
+  step 150  loss 0.033
+  step 175  loss 0.167
+  step 200  loss 0.075
+  wrote:    'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'
+  expected: 'be prepared to call a code and institute cardiopulmonary resuscitation if necessary'
+=== D fp16 lr 1e-4, keep base-960h's own letter layer: WER on the batch 0.056

@@ -14,7 +14,7 @@ ai-use: Claude found the lecture quotes and summarised the ACL guidelines; Josep
 - **Lecture 2 part 2 (Prosit 1):** "use a good format for your technical report… a research paper type format."
 - **Lecture 4 (citations):** cite results and claims taken from others, and put anyone's exact words in quotation marks. General knowledge in your own words (for example, what an RNN is) needs no citation. Not every sentence needs one.
 - He named no specific template or section list beyond "ACL".
-- **Still open:** is the report individual or joint? In Lecture 12 the instructor said "the report is individual… Section A that's individual and then section B", but promised to confirm with the brief's author. Whatever the answer, the whole team must recommend the same approach, because we build it together.
+- **Settled (2026-12-03, decision 0006):** one joint technical report per group. The lecturer wrote: "Do not submit a separate section A report. However the one technical report should have a section A which addresses the RNN and speech recognition questions and a section B which details your implementation and results. Thus, one submission per group would suffice." This replaces what was said in Lecture 12 (individual reports).
 
 ## What the ACL format means
 

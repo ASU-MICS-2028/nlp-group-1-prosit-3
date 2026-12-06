@@ -1,0 +1,22 @@
+=== predicting with checkpoints/wav2vec2-base-960h-keephead/best on cuda: Tesla T4 (16 GB), commit 07cf6de
+50/1000  4s
+100/1000  7s
+150/1000  11s
+200/1000  14s
+250/1000  18s
+300/1000  20s
+350/1000  23s
+400/1000  27s
+450/1000  31s
+500/1000  34s
+550/1000  38s
+600/1000  41s
+650/1000  44s
+700/1000  47s
+750/1000  50s
+800/1000  53s
+850/1000  57s
+900/1000  60s
+950/1000  63s
+1000/1000  66s
+=== done in 66s on cuda: eval/results/m2-wav2vec2-base-960h-keephead/predictions.csv
