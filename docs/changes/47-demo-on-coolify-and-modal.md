@@ -2,7 +2,7 @@
 title: Demo page on the class Coolify server, models on Modal
 owner: Joseph Etse
 issue: "#47"
-pr: "#TBD"
+pr: "#48"
 ai-use: Claude Code wrote the Modal endpoint, the page image, the checks and these records, and ran them; Joseph chose Modal, owns the Coolify and Modal accounts, and deletes the VM
 ---
 
