@@ -21,3 +21,4 @@ Numbered decision records (ADRs). Never edit a decision away: write a new one an
 | [The whole deck uses one analogy, a skilled nurse learning a new ward](0013-deck-analogy-nurse-learning-the-ward.md) | Accepted | 2026-11-25 |
 | [peft for M4's LoRA adapters](0014-peft-for-lora.md) | Accepted | 2026-12-01 |
 | [Train M4 on a Modal L40S, paid from Eric's own account](0015-m4-on-modal-l40s.md) | Accepted | 2026-12-01 |
+| [Run the demo page on the class Coolify server and its six models on Modal](0016-demo-page-on-coolify-models-on-modal.md) | Accepted | 2026-12-21 |

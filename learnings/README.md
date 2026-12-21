@@ -14,6 +14,8 @@ What we found while building, **one finding per file**: what was compared, the n
 | [Fine-tuning whisper-small on the Mac crashed and restarted it, so training runs go to Kaggle](dont-fine-tune-on-the-laptop.md) | [M3, whisper, gpu] | Joseph Etse |
 | [Fully fine-tuning whisper-small on AfriSpeech cuts WER from 0.350 to 0.156, beating the 3× larger turbo zero-shot](fine-tuning-whisper-small-halves-wer.md) | [M3, whisper, fine-tuning] | Joseph Etse |
 | [Telling Whisper the speech is English beats letting it guess, by 11 WER points](force-english-for-accented-speech.md) | [M3, whisper, decoding] | Joseph Etse |
+| [In Gradio 6.34, a gr.update object reused across events stops applying after its first use](gradio-update-objects-are-single-use.md) | [demo] | Joseph Etse |
+| [librosa fails at import in a container that runs as a non-root user, unless numba's cache points somewhere writable](librosa-needs-a-writable-numba-cache.md) | [demo, deployment] | Joseph Etse |
 | [On the same L40S, LoRA was no faster than full fine-tuning (0.40 seconds per step each), and the GPU sat idle about a third of the time](lora-is-not-faster-when-the-cpu-feeds-the-gpu.md) | [M4, whisper, lora, speed, gpu] | Eric Sunu |
 | [LoRA on whisper-small needs a learning rate near 1e-3, 100 times M3's 1e-5; at 1e-4 it was 0.021 dev WER behind after 1,000 steps](lora-needs-a-learning-rate-near-1e-3.md) | [M4, whisper, lora, learning-rate] | Eric Sunu |
 | [Dropping LoRA from rank 32 to rank 8 cost 1.1 WER points (0.174 to 0.185), mostly on clinical speech, and saved no time, money or memory](lora-rank-8-vs-32.md) | [M4, whisper, lora, rank] | Eric Sunu |

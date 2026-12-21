@@ -84,10 +84,28 @@ Then open `http://<external-ip>:7860`.
 
 **Microphone on a phone needs https.** Browsers only allow the microphone on `https://` pages (or `localhost`). Over `http://<external-ip>:7860` uploads and the test-clip tab work, but recording does not. For live recording from a phone, set `SHARE=1` (uncomment it in the service file) and use the `https://….gradio.live` link from the logs, or put the app behind any https proxy or tunnel.
 
+## 4. The live copy: page on Coolify, models on Modal
+
+The public copy is at **https://nlp1-ayamra.asumics.online** (decision 0016). The page runs on the class Coolify server (app `ayamra-demo` in project `nlp-group-1`, built from `demo/Dockerfile`, 768 MB limit). It loads no models. Each column sends the clip to the Modal app `ayamra-models` (`demo/modal_models.py`), which holds all six models and stops after 5 idle minutes. The first clip after a quiet spell waits for Modal to wake up (`eval/results/demo-modal/run.md`).
+
+The page talks to Modal when two env vars are set (in Coolify, not in the repo):
+
+| Variable | Value |
+|---|---|
+| `MODELS_URL` | the Modal endpoint, printed by `modal deploy` (`https://<workspace>--ayamra-models-models-transcribe.us-east.modal.run`) |
+| `MODELS_KEY` | the same key as the Modal secret `ayamra-demo-key` (`DEMO_KEY`) |
+
+**Update the models side** (after changing `demo/app.py`'s `load_models` or `demo/modal_models.py`): `modal deploy demo/modal_models.py` from the repo root. The model folders live on the Modal volume `ayamra-models` under the names in `demo/modal_models.py`; `modal volume put ayamra-models <folder> /<name>` replaces one.
+
+**Update the page:** push to the branch the Coolify app builds from and press Deploy in Coolify (auto-deploy is off).
+
+**Check both:** `MODELS_URL=... MODELS_KEY=... python eval/results/demo-modal/check.py` sends 3 test clips to every model on Modal and compares them with the saved predictions; `uv run --with playwright python eval/results/demo-modal/live.py <page url>` does the same through the page.
+
 ## Troubleshooting
 
 - **The gradio.live link gives 504:** first open `http://127.0.0.1:7860` on the machine running the app. If that fails too, the app crashed or is still loading the models (check the terminal or `journalctl`). If it works, the network is blocking the share tunnel: try a phone hotspot. For the talk itself, the local address is enough.
 - **"No audio yet… still uploading":** on a phone, the recording uploads after you press stop. Wait a second and press Transcribe.
+- **Every column says "Error" on the Coolify page:** the page could not reach Modal, or `MODELS_KEY` does not match the secret (Modal answers 401). Run `check.py` above.
 - **No LM column:** `M1_LM` is unset, the file is missing, or `pyctcdecode`/`kenlm` did not install (the startup log says which).
 - **`pyarrow requires NumPy 2.0`:** keep the `numpy<2` and `pyarrow==15.0.2` pins from `demo/requirements.txt`; `pyctcdecode` needs `numpy<2`.
 

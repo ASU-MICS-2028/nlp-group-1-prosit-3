@@ -6,6 +6,7 @@ Every result we report, one folder per run: `<run-name>/predictions.csv` (`audio
 
 | Title | model | owner | wer |
 |---|---|---|---|
+| [Demo on the class Coolify server with its six models on Modal: same transcripts, cold start timed](demo-modal/run.md) | all six demo models (M3, M4, M3 zero-shot, M2, M1 + LM, M1), unchanged, loaded by demo/app.py's load_models on Modal | Joseph Etse |  |
 | [BiLSTM + CTC baseline from scratch (3 layers, hidden 256, 4x subsampling, 20 epochs)](m1-bilstm3-h256-sub/run.md) | BiLSTMCTC (3 layers, hidden 256, dropout 0.2, 4x Conv2d subsampling, 5.0M params, trained from scratch) | Bernard Marfo | 0.612 |
 | [BiLSTM + CTC (hidden 512) decoded with a word 4-gram language model](m1-bilstm4-h512-lm4/run.md) | Bernard's M1 Run 2 checkpoint (4 layers, hidden 512, 23.7M params), unchanged; pyctcdecode beam search + KenLM word 4-gram | Joseph Etse | 0.342 |
 | [BiLSTM + CTC scaled and regularised (4 layers, hidden 512, SpecAugment, 25 epochs)](m1-bilstm4-h512-sub-specaug/run.md) | BiLSTMCTC (4 layers, hidden 512, dropout 0.3, 4x Conv2d subsampling, SpecAugment, 23.7M params, trained from scratch) | Bernard Marfo | 0.496 |
