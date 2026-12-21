@@ -10,6 +10,7 @@ COPY demo/app.py demo/
 COPY eval/results eval/results
 RUN useradd --uid 1000 app
 USER app
-ENV PORT=7860 GRADIO_ANALYTICS_ENABLED=False
+# librosa compiles with numba, which caches next to the package unless told otherwise; uid 1000 cannot write there
+ENV PORT=7860 GRADIO_ANALYTICS_ENABLED=False NUMBA_CACHE_DIR=/tmp/numba
 EXPOSE 7860
 CMD ["python", "-m", "demo.app"]

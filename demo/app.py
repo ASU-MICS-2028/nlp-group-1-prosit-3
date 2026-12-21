@@ -464,7 +464,10 @@ def build_ui(fns: dict, hardware: str):
                             gr.HTML(card(k))
                             live_out += [gr.Textbox(label="Transcript", lines=4), gr.Markdown()]
             run = make_live_handler(fns, live_keys, hardware)
-            idle = gr.update(value="Transcribe", interactive=True)
+
+            def idle():
+                """Return a fresh button update that unlocks it as "Transcribe" (Gradio may consume an update dict once used)."""
+                return gr.update(value="Transcribe", interactive=True)
 
             def busy(label):
                 """Return a button update that shows label and locks the button so it cannot be pressed."""
@@ -477,11 +480,11 @@ def build_ui(fns: dict, hardware: str):
                 goes back to "Transcribe" when done. Without audio, it shows the STILL_UPLOADING message.
                 """
                 if not path:
-                    yield [idle, *next(run(None))]
+                    yield [idle(), *next(run(None))]
                     return
                 for out in run(path):
                     yield [busy("Transcribing..."), *out]
-                yield [idle, *out]
+                yield [idle(), *out]
 
             def on_new_audio(path):
                 """Start transcribing by itself when a clip arrives; a cleared clip (new recording, X) changes nothing."""
@@ -495,7 +498,7 @@ def build_ui(fns: dict, hardware: str):
             # file is in place, and transcription then starts by itself. queue=False: label changes are instant.
             audio.start_recording(lambda: busy("Recording..."), None, button, queue=False)
             audio.stop_recording(lambda: busy("Uploading audio..."), None, button, queue=False)
-            audio.clear(lambda: idle, None, button, queue=False)
+            audio.clear(idle, None, button, queue=False)
             audio.change(on_new_audio, audio, [button, *live_out], show_progress="minimal")
             button.click(transcribe, audio, [button, *live_out], show_progress="minimal")
 
