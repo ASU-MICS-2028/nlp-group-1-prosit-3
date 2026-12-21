@@ -349,6 +349,37 @@ def load_models() -> tuple[dict, str]:
     return fns, hardware
 
 
+def remote_models(url: str, key: str) -> tuple[dict, str]:
+    """The six models on Modal (demo/modal_models.py) instead of on this machine, for a server without them.
+
+    Returns (fns, hardware) like load_models. Each function sends one clip to url and returns the transcript.
+    The time on the page then includes the network; the first request after Modal has been idle also waits
+    while the models load (about a minute).
+
+    Args:
+        url: the endpoint modal deploy printed (MODELS_URL).
+        key: the shared secret (MODELS_KEY), sent as a bearer token so only this page can use the models.
+    """
+    import base64
+    import urllib.request
+
+    import numpy as np
+
+    def call(model):
+        """Return a function audio -> text that asks Modal to run model."""
+        def transcribe(audio):
+            """Send the 16 kHz samples to Modal as float32 bytes and return the text it heard."""
+            body = json.dumps({"model": model,
+                               "audio": base64.b64encode(np.asarray(audio, dtype=np.float32).tobytes()).decode()})
+            req = urllib.request.Request(url, data=body.encode(), method="POST", headers={
+                "Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+            with urllib.request.urlopen(req, timeout=300) as r:  # a cold start loads all six models first
+                return json.loads(r.read())["text"]
+        return transcribe
+
+    return {k: call(k) for k in MODELS}, "CPU (Modal)"
+
+
 # ---------- interface ----------
 
 # Deck palette (Prosit 2/3 slides): brown, kente gold, cream, near-black, green. Fonts fall back where absent.
@@ -497,16 +528,20 @@ def build_ui(fns: dict, hardware: str):
 
 
 def main() -> None:
-    """Load the models, warm them up, then serve the page on 0.0.0.0:PORT (all network interfaces).
+    """Load the models (or, with MODELS_URL set, use them on Modal), warm them up, then serve the page on
+    0.0.0.0:PORT (all network interfaces).
 
     Warm-up: each model transcribes one second of silence first, because the first call (especially Whisper
     on CPU) is several times slower than the rest; without it the first visitor would see a misleading time.
     .queue() lets generator handlers stream their updates to the page.
     """
-    fns, hardware = load_models()
-    import numpy as np
-    for fn in fns.values():
-        fn(np.zeros(16000, dtype=np.float32))
+    if os.environ.get("MODELS_URL"):  # the models run on Modal (demo/modal_models.py), which warms them itself
+        fns, hardware = remote_models(os.environ["MODELS_URL"], os.environ["MODELS_KEY"])
+    else:
+        fns, hardware = load_models()
+        import numpy as np
+        for fn in fns.values():
+            fn(np.zeros(16000, dtype=np.float32))
     build_ui(fns, hardware).queue().launch(
         server_name="0.0.0.0", server_port=int(os.environ.get("PORT", "7860")),
         share=os.environ.get("SHARE") == "1",  # https gradio.live link: phone browsers only allow the mic over https
