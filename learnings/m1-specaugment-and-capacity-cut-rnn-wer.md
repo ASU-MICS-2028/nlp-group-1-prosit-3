@@ -21,4 +21,4 @@ ai-use: Antigravity drafted this note from both runs' train_log.csv and scores.j
 
 **Limits:** Run 2 changed capacity (`3x256 -> 4x512`), regularisation (dropout + SpecAugment), and epochs (`20 -> 25`) together rather than ablating each one separately, and dev loss was still gently falling at epoch 25 (`0.882 -> 0.848`). Both runs used one seed (`42`) and greedy decoding without an external language model.
 
-Related: [[m1-ctc-cer-vs-wer-phonetic-spelling]], [[m1-from-scratch-rnn-trails-pretrained-transformers]], [[ctc]], [[rnn]]
+Related: [[m1-ctc-cer-vs-wer-phonetic-spelling]], [[m1-from-scratch-rnn-trails-pretrained-transformers]], [[ctc]]

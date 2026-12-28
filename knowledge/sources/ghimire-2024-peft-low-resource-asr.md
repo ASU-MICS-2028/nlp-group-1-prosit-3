@@ -57,7 +57,7 @@ Out of the box, Whisper struggles with Nepali, so the authors use a three-stage 
 - **Supports M4's settings:** Ghimire et al. independently landed on the exact same LoRA settings we use in M4 (rank 32, alpha 64, learning rate 1e-3), despite working with a different language and a model roughly six times larger than whisper-small. This matches the learning rate we picked on our own dev clips (`learnings/lora-needs-a-learning-rate-near-1e-3.md`).
 - **Stacking full fine-tuning and LoRA:** While M4 applies LoRA directly to the base Whisper model, their setup stacks LoRA on top of a fully fine-tuned model. That points to a possible next experiment: adding a LoRA adapter on top of M3's full fine-tune to see if it beats both.
 - **Targeting clinical speech:** Our models struggle most with clinical audio (M4 rank 32 gets 0.2185 clinical WER vs. 0.1420 general WER). Training a targeted adapter specifically on missed clinical clips is a practical, untested next step for Ayamra.
-- **Single-model deployment via merging:** Merging adapters lets a hospital combine specialized adapters (for example, per clinic or specialty) while still serving just one model. See [[model-merging]].
+- **Single-model deployment via merging:** Merging adapters lets a hospital combine specialized adapters (for example, per clinic or specialty) while still serving just one model. See model merging.
 - **How to cite it in Sections A and B:** Use it alongside Liu et al. (2024) as a second study supporting our LoRA settings on Whisper for low-resource speech. Avoid comparing their WER directly to ours, since the language, model size, and dataset are all different.
 
-Related: [[lora]], [[peft]], [[model-merging]], [[word-error-rate]]
+Related: [[word-error-rate]]

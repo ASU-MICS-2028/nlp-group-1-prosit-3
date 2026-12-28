@@ -16,4 +16,4 @@ Before an ASR model sees speech, continuous sound is converted into discrete num
 
 **Example:** In M1 (`models/rnn_ctc/model.py`), two stride-2 `Conv2d` + `BatchNorm2d` + `ReLU` layers shrink an 80-band spectrogram from `(T, 80)` to `(T/4, 20 × 32)` before the BiLSTM, enabling 20–25 full epochs across 57,819 AfriSpeech-200 clips on a single Kaggle T4.
 
-Related: [[mel-spectrogram]], [[asr-challenges]], [[cnn-is-cross-correlation]], [[jurafsky-martin-ch15-17-asr]]
+Related: [[jurafsky-martin-ch15-17-asr]]

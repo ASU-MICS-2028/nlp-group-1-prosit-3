@@ -23,4 +23,4 @@ ai-use: "Claude ran the three runs, measured the numbers and wrote this learning
 
 **Limits:** These were 1,000-step runs with their own short schedule, not the 4,000-step one, so the order could change on a longer run. One seed each and only 200 dev clips, so the 5e-4 against 1e-3 difference could be noise. The rank 8 run reused the rate chosen at rank 32 without its own check.
 
-Related: [[lora-vs-full-fine-tuning]], [[lora]]
+Related: [[lora-vs-full-fine-tuning]]

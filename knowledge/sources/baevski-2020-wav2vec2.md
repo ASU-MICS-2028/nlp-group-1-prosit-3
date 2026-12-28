@@ -82,4 +82,4 @@ Two sizes: **Base**, 12 blocks, width 768, **95M** parameters; **Large**, 24 blo
 - **M1 against M2:** both use CTC, so the comparison isolates what **pre-training plus a Transformer** adds over a BiLSTM trained from scratch.
 - **Section A:** with [[fine-tuning-whisper-small-halves-wer]] and the Liu et al. note, this is evidence that pre-trained models adapt with hours, not thousands of hours, of labels.
 
-Related: [[ctc]], [[self-supervised-pretraining]], [[contrastive-pretraining-on-masked-audio]], [[raw-waveform-vs-spectrogram]], [[ctc-leans-on-a-language-model-when-labels-are-few]], [[mel-spectrogram]], [[cnn-is-cross-correlation]], [[liu-2024-whisper-fine-tuning]]
+Related: [[ctc]], [[contrastive-pretraining-on-masked-audio]], [[raw-waveform-vs-spectrogram]], [[ctc-leans-on-a-language-model-when-labels-are-few]], [[liu-2024-whisper-fine-tuning]]

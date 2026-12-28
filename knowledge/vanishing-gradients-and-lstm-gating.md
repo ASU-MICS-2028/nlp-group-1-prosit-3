@@ -19,4 +19,4 @@ A **Bidirectional LSTM (BiLSTM)** runs one LSTM left-to-right and one right-to-l
 
 **Example:** In M1 (`models/rnn_ctc/model.py`), a 10-second AfriSpeech-200 clip has 1,000 mel frames (250 frames after 4x Conv2d subsampling). Using a 3- or 4-layer BiLSTM with gradient norm clipping (`max_norm=5.0`) allows CTC gradients to flow across the full clinical sentence without vanishing or exploding.
 
-Related: [[rnn]], [[backprop-and-gradient-descent]], [[jurafsky-martin-ch15-17-asr]], [[speech-frame-subsampling-and-nyquist]]
+Related: [[jurafsky-martin-ch15-17-asr]], [[speech-frame-subsampling-and-nyquist]]

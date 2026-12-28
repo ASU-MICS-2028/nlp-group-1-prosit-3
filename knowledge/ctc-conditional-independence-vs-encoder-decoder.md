@@ -22,4 +22,4 @@ Every output token is conditioned on all previously generated tokens, so the dec
 
 **Example:** On an AfriSpeech-200 clinical test clip (`he was then transferred to the icu for further stabilization`), M1's greedy BiLSTM + CTC wrote `he was ten transer to the icu for furter stigiaiation` (phonetically close, CER 0.198 overall, but WER 0.496), while fine-tuned Whisper (encoder-decoder) transcribed every word accurately (overall WER 0.156).
 
-Related: [[ctc]], [[encoder-decoder]], [[ctc-leans-on-a-language-model-when-labels-are-few]], [[jurafsky-martin-ch15-17-asr]]
+Related: [[ctc]], [[ctc-leans-on-a-language-model-when-labels-are-few]], [[jurafsky-martin-ch15-17-asr]]

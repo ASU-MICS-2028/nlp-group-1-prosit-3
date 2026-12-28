@@ -10,7 +10,7 @@ ai-use: Claude drafted the argument and literature review. The three course read
 
 **Before this is final:**
 - All model numbers (M1–M4) are filled from `eval/results/`, on the same 1,000-clip test set.
-- **The recommendation in A.3 is the M3 evidence so far.** The team must agree it as a decision record before anyone submits ([[team-agrees-on-one-recommendation]]).
+- **The recommendation in A.3 is the M3 evidence so far.** The team must agree it as a decision record before anyone submits (team agrees on one recommendation).
 - **One joint report** (the lecturer confirmed it on 2026-12-03, decision 0006), so this is the group's Section A.
 - **Length:** about 2,000 words, or about 3 ACL pages with the table and references. Trim A.2.2 first if the page limit bites.
 

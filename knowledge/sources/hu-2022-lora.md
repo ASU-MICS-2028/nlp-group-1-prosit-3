@@ -57,4 +57,4 @@ It also matches or beats full fine-tuning on RoBERTa, DeBERTa (GLUE) and GPT-2 (
 - **Storage:** same story as the paper at a smaller scale: a 14 MB adapter (14,176,064 bytes) instead of a 967 MB model.
 - **For the demo (M5):** the adapter can be merged into Whisper, so dictation would be as fast as with M3's model. We have not measured merged against unmerged speed.
 
-Related: [[lora]], [[peft]], [[liu-2024-whisper-fine-tuning]], [[lora-vs-full-fine-tuning]]
+Related: [[liu-2024-whisper-fine-tuning]], [[lora-vs-full-fine-tuning]]

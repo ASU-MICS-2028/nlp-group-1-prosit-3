@@ -17,12 +17,12 @@ Chapter 16 of Jurafsky & Martin lays out the complete modern pipeline for Automa
 
 - **Sampling & quantization:** A microphone samples continuous air pressure at a fixed **sampling rate** (commonly **16 kHz** for broadband speech or **8 kHz** for narrowband telephony). By the **Nyquist theorem**, a signal sampled at $f_s$ can faithfully represent frequencies only up to $f_s / 2$ (8 kHz for 16 kHz audio; 4 kHz for 8 kHz audio — explaining the "Hz divided by 2" remark in Lecture 12).
 - **Windowing (frames):** Speech is non-stationary overall, but roughly stationary over short windows. Standard ASR slices audio into **25 ms windows** stepping every **10 ms** (100 frames/second), multiplied by a Hamming/Hann window to reduce edge artefacts.
-- **Log-mel filterbank features:** Applying the Short-Time Fourier Transform (STFT) gives power across linear frequencies; passing it through triangular **mel-spaced filterbanks** (the book's Whisper example uses 128 bands; our M1 uses 80) and taking the logarithm compresses frequencies the way human hearing perceives pitch and loudness. See [[mel-spectrogram]] and [[speech-frame-subsampling-and-nyquist]].
+- **Log-mel filterbank features:** Applying the Short-Time Fourier Transform (STFT) gives power across linear frequencies; passing it through triangular **mel-spaced filterbanks** (the book's Whisper example uses 128 bands; our M1 uses 80) and taking the logarithm compresses frequencies the way human hearing perceives pitch and loudness. See mel spectrogram and [[speech-frame-subsampling-and-nyquist]].
 - **Why models subsample frames:** At 100 frames/second, a 15-second clinical sentence has 1,500 frames while its transcript has ~150 characters. Putting strided convolutional layers (or pyramidal RNN layers) before the sequence encoder downsamples time by 2x–4x, speeding up training and improving alignment.
 
 ## 2. ASR task dimensions (Ch. 16.1)
 
-Jurafsky & Martin classify ASR difficulty along the same axes covered in [[asr-challenges]]:
+Jurafsky & Martin classify ASR difficulty along the same axes covered in asr challenges:
 - **Vocabulary size:** small vocabularies (2 words for yes/no, 11 for digits) vs. large-vocabulary continuous speech recognition (LVCSR, 60,000+ words, plus open-ended clinical drug and pathology names).
 - **Speaking style:** read speech (LibriSpeech audiobooks, clean and fluent) vs. spontaneous or dictated conversational speech (disfluencies, hesitations, spoken punctuation like "comma").
 - **Channel, noise & speaker variation:** close-talking studio mics vs. noisy hospital wards, varied recording devices, and diverse regional accents.
@@ -68,4 +68,4 @@ Chapter 17 covers the inverse problem, text-to-speech, using a neural audio code
   3. Training from scratch on ~180 h of AfriSpeech-200 cannot match 680,000 h of weakly supervised pretraining.
 - **Brief Q3–Q4 (Recommendation):** Ch. 16's contrast between CTC and encoder-decoder ASR — combined with our empirical test-set results across M1–M4 — provides the scholarly foundation for recommending fine-tuned `whisper-small` (or `Whisper + LoRA`) over a from-scratch RNN for Ayamra.
 
-Related: [[rnn]], [[ctc]], [[mel-spectrogram]], [[word-error-rate]], [[encoder-decoder]], [[asr-challenges]], [[vanishing-gradients-and-lstm-gating]], [[ctc-conditional-independence-vs-encoder-decoder]], [[speech-frame-subsampling-and-nyquist]]
+Related: [[ctc]], [[word-error-rate]], [[vanishing-gradients-and-lstm-gating]], [[ctc-conditional-independence-vs-encoder-decoder]], [[speech-frame-subsampling-and-nyquist]]

@@ -18,4 +18,4 @@ Freezing the bottom 10–20 layers while fine-tuning gave slightly *better* WER 
 
 **Example:** to adapt Whisper to Nigerian-accented clinical English, the lower layers already hear the sounds correctly. The upper layers need to learn the accent's patterns and the medical words.
 
-Related: [[encoder-decoder]], [[catastrophic-forgetting]], [[liu-2024-whisper-fine-tuning]]
+Related: [[catastrophic-forgetting]], [[liu-2024-whisper-fine-tuning]]

@@ -31,4 +31,4 @@ ai-use: Claude ran both models and wrote the note; Joseph reviews
 
 **Limits:** no medium. Tiny and base ran on a Kaggle T4, small and turbo on the laptop, so their times are not comparable. The laptop timings are rough, and the turbo run shared the GPU with a smoke test for a few minutes.
 
-Related: [[whisper-zero-shot-loops-on-hard-clips]], [[encoder-decoder]]
+Related: [[whisper-zero-shot-loops-on-hard-clips]]
