@@ -1,6 +1,6 @@
 # Knowledge
 
-What everyone on the team should know, **one idea per file** (Zettelkasten style). Each note links to related notes with `[[slug]]` and names its source. Lecture, paper and prosit summaries live in [`sources/`](sources/README.md). Start with [the Prosit 3 brief](sources/prosit-3-brief.md), [team](team.md) and [environment](environment.md).
+What everyone on the team should know, **one idea per file** (Zettelkasten style). Each note links to related notes with `[[slug]]` and names its source. Paper and prosit summaries live in [`sources/`](sources/README.md). Start with [team](team.md) and [environment](environment.md).
 
 New note: copy [`TEMPLATE.md`](TEMPLATE.md), then run `python3 scripts/build_indexes.py`. The table below is generated; don't edit it by hand.
 
@@ -64,7 +64,6 @@ New note: copy [`TEMPLATE.md`](TEMPLATE.md), then run `python3 scripts/build_ind
 | [RAG retrieves relevant documents at answer time and has the model answer from them](rag.md) | [retrieval, lecture-04] | NLP Group 1 |
 | [wav2vec2 reads the raw waveform with a CNN; Whisper reads a mel spectrogram](raw-waveform-vs-spectrogram.md) | [asr, features, architectures, M2, M3] | Alice Kare-Acquah |
 | [Reinforcement learning trains an agent to choose actions that maximise reward in an environment](reinforcement-learning.md) | [learning, lecture-06] | NLP Group 1 |
-| [The Prosit 3 report follows the ACL paper format](report-format.md) | [report, prosit-3] | Joseph Etse |
 | [An RNN reads a sequence one step at a time, carrying a hidden state forward](rnn.md) | [asr, architectures, M1] | Joseph Etse |
 | [Rule-based NLP breaks because every new rule meets a case it gets wrong](rule-based-systems-break.md) | [history, lecture-01] | NLP Group 1 |
 | [Every number in the report must come from a saved result file](save-every-result-to-a-file.md) | [rules, evaluation] | Joseph Etse |

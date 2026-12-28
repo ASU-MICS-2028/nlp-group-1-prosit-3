@@ -1,7 +1,7 @@
 ---
 title: Automatic speech recognition turns a waveform into text, and the use decides the design
 tags: [asr]
-source: knowledge/sources/lecture-12.md
+source: Lecture 12
 author: Joseph Etse
 ai-use: Claude drafted from the lecture; Joseph reviewed
 ---

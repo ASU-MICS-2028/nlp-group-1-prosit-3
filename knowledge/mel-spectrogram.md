@@ -1,7 +1,7 @@
 ---
 title: A mel spectrogram turns raw audio into a time-by-frequency picture that models read
 tags: [asr, features]
-source: knowledge/sources/lecture-12.md; Jurafsky and Martin ch. 16
+source: Lecture 12; Jurafsky and Martin ch. 16
 author: Joseph Etse
 ai-use: Claude drafted from the source; to be checked against Jurafsky and Martin ch. 16 (issue #13)
 ---

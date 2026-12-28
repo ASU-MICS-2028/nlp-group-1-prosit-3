@@ -1,7 +1,7 @@
 ---
 title: Rule-based NLP breaks because every new rule meets a case it gets wrong
 tags: [history, lecture-01]
-source: knowledge/sources/lecture-01.md
+source: Lecture 1
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

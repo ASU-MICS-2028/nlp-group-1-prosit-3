@@ -1,7 +1,7 @@
 ---
 title: Model merging combines two fine-tuned models of the same architecture into one that does both tasks
 tags: [training, lecture-03-part-1]
-source: knowledge/sources/lecture-03-part-1.md
+source: Lecture 3 part 1
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

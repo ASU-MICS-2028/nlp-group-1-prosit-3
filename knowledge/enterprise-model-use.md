@@ -1,7 +1,7 @@
 ---
 title: Enterprises use AI models under licences, in their own cloud, or as open weights to protect their data
 tags: [deployment, lecture-11]
-source: knowledge/sources/lecture-11.md
+source: Lecture 11
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

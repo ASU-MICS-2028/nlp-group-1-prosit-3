@@ -1,7 +1,7 @@
 ---
 title: A CNN slides a small kernel over the input; it is really cross-correlation
 tags: [asr, architectures]
-source: knowledge/sources/lecture-12.md
+source: Lecture 12
 author: Joseph Etse
 ai-use: Claude drafted from the lecture; Joseph reviewed
 ---

@@ -10,7 +10,7 @@ Explain each step to your member as you do it.
 1. **Find the issue.** If they gave no number, run `gh issue list --assignee <their login>` (logins are in `knowledge/team.md`) and ask which one. Read it with `gh issue view N`. If it is not assigned to them, stop and say so.
 2. **Is it unblocked?** Read its "Blocked by". For each `#M`, check that `gh issue view M` is closed, or that the issue says what can start before it (e.g. "train now, score once S0 lands"). Otherwise stop and name what it is waiting on.
 3. **Read before building:**
-   - `knowledge/README.md`: the notes that touch this issue (and `knowledge/sources/prosit-3-brief.md` if they have not read it);
+   - `knowledge/README.md`: the notes that touch this issue;
    - `docs/decisions/README.md`: every decision that touches it;
    - `learnings/README.md`: what others already found on the same problem (for example, another model's data loading).
 4. **Make the branch** from an up-to-date `main`: `git switch main && git pull && git switch -c <N>-<short-slug>`. One branch per issue.
