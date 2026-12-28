@@ -10,7 +10,7 @@ ai-use: Claude found the lecture quotes and checked the ACL guidelines
 
 ## Context
 
-The brief asks for a report "similar to what is used in ACL or other NLP publications", under 10 pages. In Lecture 12 the instructor said the report is individual (Section A individual, then Section B), but promised to confirm this with the brief's author. Joseph understands it to be joint. See `knowledge/report-format.md`.
+The brief asks for a report "similar to what is used in ACL or other NLP publications", under 10 pages. In Lecture 12 the instructor said the report is individual (Section A individual, then Section B), but promised to confirm this with the brief's author. Joseph understands it to be joint.
 
 ## Options considered
 

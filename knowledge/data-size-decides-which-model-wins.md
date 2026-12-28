@@ -12,4 +12,4 @@ In Prosit 1, n-gram models beat neural models below about 10,000 training senten
 
 **For Prosit 3:** compare models at more than one training-data size, not just one, so the report can say *when* an RNN is good enough and when pre-trained transformers pay off. A scaling curve like this is the kind of evidence that earned credit in Prosit 1.
 
-Related: [[rnn]], [[measure-before-adding-complexity]]
+Related: [[measure-before-adding-complexity]]

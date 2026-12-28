@@ -60,4 +60,4 @@ The authors fine-tune **Whisper-large-v2** (1.15B parameters) on seven low-resou
 - **A cheap thing to try:** freezing the lower encoder layers of whisper-small might gain a little and train faster. Optional, only if GPU time allows.
 - **Section A:** this is the main evidence that a pre-trained transformer adapts with hours, not thousands of hours, of speech, unlike an RNN trained from scratch.
 
-Related: [[catastrophic-forgetting]], [[lower-layers-learn-shared-sounds]], [[lora]], [[peft]], [[encoder-decoder]], [[data-size-decides-which-model-wins]]
+Related: [[catastrophic-forgetting]], [[lower-layers-learn-shared-sounds]], [[data-size-decides-which-model-wins]]

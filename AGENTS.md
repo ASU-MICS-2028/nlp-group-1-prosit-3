@@ -10,7 +10,7 @@ A team of five students (ICS554 NLP, Ashesi University) is advising Ayamra, a ne
 
 1. **Find the member's issue.** Run `gh issue list --assignee <their GitHub login>`. Slots and logins are listed in `knowledge/team.md`. Work only on an issue assigned to them. If they ask for something with no issue, help them open one first (`.github/ISSUE_TEMPLATE/task.yml`).
 2. **Read, in this order:**
-   - `knowledge/README.md`: the index of everything the team knows, starting with `knowledge/sources/prosit-3-brief.md`
+   - `knowledge/README.md`: the index of everything the team knows
    - the issue, and its plan file in `docs/plans/` if it has one
    - `docs/decisions/README.md` and every decision that touches the issue
    - `learnings/README.md`, for findings that others already made on the same problem

@@ -25,4 +25,4 @@ ai-use: Antigravity assembled the cross-model numbers from each run's committed 
 
 **Limits:** Comparing M1 (from scratch) against M2–M4 (pretrained) bundles two factors together: architecture (recurrent vs. transformer) and pretraining data (0 hours vs. 960–680,000 hours). Our experiment directly answers Ayamra's practical engineering question ("train an RNN on AfriSpeech-200 vs. adapt an open pretrained transformer"), rather than isolating a from-scratch transformer trained only on AfriSpeech-200.
 
-Related: [[m1-specaugment-and-capacity-cut-rnn-wer]], [[m1-ctc-cer-vs-wer-phonetic-spelling]], [[fine-tuning-whisper-small-halves-wer]], [[team-agrees-on-one-recommendation]]
+Related: [[m1-specaugment-and-capacity-cut-rnn-wer]], [[m1-ctc-cer-vs-wer-phonetic-spelling]], [[fine-tuning-whisper-small-halves-wer]]

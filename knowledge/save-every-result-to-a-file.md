@@ -12,4 +12,4 @@ Any run, comparison or check saves its output in `eval/results/<run>/`: `predict
 
 **Why:** anyone can recheck a number, the report can be written from the results index, and an audit is possible. In Prosit 2, an audit matched all 105 report numbers to files.
 
-Related: [[word-error-rate]], [[code-is-liability]]
+Related: [[word-error-rate]]

@@ -26,4 +26,4 @@ AfriSpeech-200 (Intron Health) is **African-accented English** speech with trans
 
 **Example:** a Yoruba-accented speaker reading a clinical sentence: "His mother is in her 50 s and has hypertension ."
 
-Related: [[asr-challenges]], [[how-to-score-a-model]]
+Related: [[how-to-score-a-model]]

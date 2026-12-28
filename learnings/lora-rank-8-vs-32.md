@@ -23,4 +23,4 @@ Both took about the same time and money (0.80 and 0.83 GPU hours, 1.92 and 2.04 
 
 **Limits:** One seed each. The learning rate was chosen at rank 32, so rank 8 might do better with its own. The dev gap was much smaller than the test gap (0.1832 against 0.1852, 0.2 points), so 200 dev clips were too few to show the difference. Only two ranks were tried.
 
-Related: [[lora-vs-full-fine-tuning]], [[lora]]
+Related: [[lora-vs-full-fine-tuning]]

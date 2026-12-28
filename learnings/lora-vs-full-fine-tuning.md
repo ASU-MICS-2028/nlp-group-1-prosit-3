@@ -26,4 +26,4 @@ Time and money: LoRA's whole run (training, dev checks and prediction) took 0.80
 
 **Limits:** One seed each, so we cannot say how much of the gap is run-to-run noise. The learning rates differ on purpose (1e-5 and 1e-3), because each method needs its own. Both trained 4,000 steps, but M3's dev WER was still falling at the end (0.164 to 0.161) while LoRA's had levelled off (0.1835 to 0.1832), so more steps might help M3 more than LoRA. LoRA's speed advantage (5.6 times in Liu et al. 2024, on a larger model) did not show here: both scripts ran at the same speed with the GPU often idle, consistent with one CPU core preparing the audio (not profiled).
 
-Related: [[lora-needs-a-learning-rate-near-1e-3]], [[lora-rank-8-vs-32]], [[fine-tuning-whisper-small-halves-wer]], [[lora]]
+Related: [[lora-needs-a-learning-rate-near-1e-3]], [[lora-rank-8-vs-32]], [[fine-tuning-whisper-small-halves-wer]]

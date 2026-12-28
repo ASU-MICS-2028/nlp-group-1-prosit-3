@@ -26,4 +26,4 @@ ai-use: Claude ran the analysis and wrote the note; Joseph checked the examples
 
 **Limits:** this is `whisper-small` only. Larger models loop less often. The check is a WER > 1 threshold, which also catches some clips that are wrong but don't loop.
 
-Related: [[word-error-rate]], [[encoder-decoder]], [[whisper-writes-spoken-punctuation-as-words]]
+Related: [[word-error-rate]], [[whisper-writes-spoken-punctuation-as-words]]

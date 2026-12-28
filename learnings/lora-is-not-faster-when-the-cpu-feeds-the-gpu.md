@@ -24,4 +24,4 @@ Memory here is the peak over the trial's 50 to 60 steps; the full LoRA run reach
 
 **Limits:** Only 50 and 60 steps were timed. `nvidia-smi` memory includes PyTorch's cache, so it overstates what the model needs. With several CPU workers preparing audio in parallel, the GPU would become the limit and LoRA could pull ahead; we did not test that.
 
-Related: [[lora-vs-full-fine-tuning]], [[lora]], [[peft]]
+Related: [[lora-vs-full-fine-tuning]]

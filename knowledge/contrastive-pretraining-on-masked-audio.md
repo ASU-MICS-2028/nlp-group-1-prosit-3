@@ -15,8 +15,8 @@ Transcribed audio is scarce, but untranscribed audio is plentiful. wav2vec2 lear
 3. For each hidden spot, the Transformer must pick the **true sound** from a list of it plus **100 decoys** taken from elsewhere in the same clip.
 4. The **contrastive loss** rewards it for being close to the true answer and far from the decoys.
 
-The answers come from the audio itself, so nobody has to label anything. This is [[self-supervised-pretraining]] applied to sound. BERT does the same with hidden words, but BERT **predicts** the word, while wav2vec2 **chooses** among candidates.
+The answers come from the audio itself, so nobody has to label anything. This is self supervised pretraining applied to sound. BERT does the same with hidden words, but BERT **predicts** the word, while wav2vec2 **chooses** among candidates.
 
 **Example:** in a clip of "the patient has a fever", the 300 ms covering "fe" is hidden. The model sees "the patient has a ___ver" and must pick the real "fe" sound out of 100 other sounds from that same clip.
 
-Related: [[self-supervised-pretraining]], [[ctc]], [[raw-waveform-vs-spectrogram]]
+Related: [[ctc]], [[raw-waveform-vs-spectrogram]]

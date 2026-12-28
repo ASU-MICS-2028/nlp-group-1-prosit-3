@@ -20,4 +20,4 @@ The less labelled data the model was fine-tuned on, the more it needs the LM. wa
 
 **For us:** M1 and M2 will likely decode greedily without an LM. Their WER will be higher than an LM-decoded score, and Whisper, whose decoder already acts as a built-in LM, gets this benefit for free. Adding an LM to M2 is an option, at the cost of more code.
 
-Related: [[ctc]], [[decoding-strategies]], [[n-gram-language-model]], [[word-error-rate]]
+Related: [[ctc]], [[word-error-rate]]

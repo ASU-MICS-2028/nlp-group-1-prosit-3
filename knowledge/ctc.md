@@ -15,7 +15,7 @@ Audio has far more frames than the transcript has letters, and nobody labels whi
 3. **Training:** the loss adds up the probability of *every* frame-level path that collapses to the right transcript (computed efficiently with dynamic programming), and the model raises it.
 
 - Used by **M1** (BiLSTM + CTC) and **M2** (wav2vec2 + CTC).
-- **Whisper does not use CTC.** It is an [[encoder-decoder]] that writes the text token by token.
+- **Whisper does not use CTC.** It is an encoder decoder that writes the text token by token.
 - **Weakness:** CTC treats each frame's output as independent, so it has no built-in language model. That can produce misspellings that a decoder or an external language model would fix.
 
-Related: [[rnn]], [[word-error-rate]], [[ctc-conditional-independence-vs-encoder-decoder]], [[jurafsky-martin-ch15-17-asr]]
+Related: [[word-error-rate]], [[ctc-conditional-independence-vs-encoder-decoder]], [[jurafsky-martin-ch15-17-asr]]
